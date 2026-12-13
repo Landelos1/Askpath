@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    # 数据库等本机私有配置，文件不会提交到 Git
+    import: classpath:application-local.yml
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  datasource:
+    url: ${askpath.datasource.url}
+    username: ${askpath.datasource.username}
+    password: ${askpath.datasource.password}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+app:
+  session:
+    cookie-name: ASKPATH_SESSION
+    ttl: 180d
+    secure: ${SESSION_COOKIE_SECURE:false}
+  ai:
+    base-url: ${askpath.ai.base-url:https://api.deepseek.com}
+    api-key: ${askpath.ai.api-key:}
+    model: ${askpath.ai.model:deepseek-chat}
+    vision-base-url: ${askpath.ai.vision-base-url:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    vision-api-key: ${askpath.ai.vision-api-key:}
+    vision-model: ${askpath.ai.vision-model:qwen3-vl-plus}
+  knowledge:
+    enabled: ${askpath.knowledge.enabled:false}
+    import: ${askpath.knowledge.import:false}
+    qdrant-url: ${askpath.knowledge.qdrant-url:http://192.168.100.128:6333}
+    collection: askpath_knowledge
+    embedding-url: ${askpath.knowledge.embedding-url:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    embedding-api-key: ${askpath.knowledge.embedding-api-key:}
+    embedding-model: ${askpath.knowledge.embedding-model:text-embedding-v3}
+    dimensions: 1024
