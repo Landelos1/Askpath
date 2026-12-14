@@ -1,0 +1,3675 @@
+{
+  "metadata" : {
+    "startedAt" : "2026-12-14T04:36:56.288601500Z",
+    "model" : "deepseek-chat",
+    "sourceSha256" : {
+      "InterviewService.java" : "a53505f5e0b186c5ec8accb05e2dac58164a1e20a4518f43c349a2d599b786ca",
+      "InterviewPace.java" : "020137fe9966f686f6897914fdcda0628fed5152a4e13790b211f65edc7eac32",
+      "InterviewReport.java" : "84b8e9b6a6a72a0de5934638b9381d8336f40371230e58558b22d41d39eb5f0a"
+    },
+    "fixtureSha256" : "2119ad7fcb6d306ff126f12a69513c0156f4d1594df81a2b409c6de37f10d574",
+    "baseline" : {
+      "guest_session" : {
+        "count" : 2,
+        "sha256" : "a9fee492bbb825e5d6797a0a91e784c0aa582354153ecd6568e2714c13026cd4"
+      },
+      "resume" : {
+        "count" : 1,
+        "sha256" : "bcb0316a6f41afe3fcdf065489428152a7cb65d5d1334d97251a2a2d6d7949df"
+      },
+      "interview" : {
+        "count" : 1,
+        "sha256" : "2239046a78a0b68a01083a19c18c5c598e6976061a5ff1b5c8bf7d67ac314afa"
+      },
+      "interview_message" : {
+        "count" : 51,
+        "sha256" : "9242d4e92a86d1e7215c22da64dd4e51c72d774b8bb27a500b37e57e9ad0d226"
+      },
+      "resume_advice_message" : {
+        "count" : 0,
+        "sha256" : "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "job" : {
+        "count" : 5,
+        "sha256" : "5778cf9b8b9eaf4c355a2452e975f2a8923269351d9abb9d61fca82b5d0c2910"
+      },
+      "qdrant" : {
+        "count" : 76,
+        "sha256" : "f43c22922c159bdf6ff9b2587f67fe96deba1fb60950242d5dda71f87fee7991"
+      }
+    },
+    "fixture" : "InterviewQualityIntegrationTest的固定虚构问答；正常旅程由模型依据固定事实材料模拟回答",
+    "afterRollback" : {
+      "guest_session" : {
+        "count" : 2,
+        "sha256" : "a9fee492bbb825e5d6797a0a91e784c0aa582354153ecd6568e2714c13026cd4"
+      },
+      "resume" : {
+        "count" : 1,
+        "sha256" : "bcb0316a6f41afe3fcdf065489428152a7cb65d5d1334d97251a2a2d6d7949df"
+      },
+      "interview" : {
+        "count" : 1,
+        "sha256" : "2239046a78a0b68a01083a19c18c5c598e6976061a5ff1b5c8bf7d67ac314afa"
+      },
+      "interview_message" : {
+        "count" : 51,
+        "sha256" : "9242d4e92a86d1e7215c22da64dd4e51c72d774b8bb27a500b37e57e9ad0d226"
+      },
+      "resume_advice_message" : {
+        "count" : 0,
+        "sha256" : "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "job" : {
+        "count" : 5,
+        "sha256" : "5778cf9b8b9eaf4c355a2452e975f2a8923269351d9abb9d61fca82b5d0c2910"
+      },
+      "qdrant" : {
+        "count" : 76,
+        "sha256" : "f43c22922c159bdf6ff9b2587f67fe96deba1fb60950242d5dda71f87fee7991"
+      }
+    },
+    "rollbackVerified" : true,
+    "finishedAt" : "2026-12-14T04:38:35.086451600Z"
+  },
+  "results" : [ {
+    "scenario" : "java-correct-1",
+    "success" : true,
+    "elapsedMs" : 3066,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 4,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？"
+      }, {
+        "role" : "USER",
+        "content" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "volatile 修饰的 count 执行 count++ 是否线程安全？"
+      }, {
+        "role" : "USER",
+        "content" : "不安全。volatile 提供可见性和一定的有序性，count++ 是读、改、写复合操作；可用 AtomicInteger.incrementAndGet 或 synchronized 保护。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？"
+      }, {
+        "role" : "USER",
+        "content" : "默认 REQUIRED 加入同一个物理事务。内层经代理被异常处理逻辑标记 rollback-only，外层仅 catch 不会清除标记；最终会回滚，提交时可能抛 UnexpectedRollbackException。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？"
+      }, {
+        "role" : "USER",
+        "content" : "积压只说明消费跟不上，不能单独证明行锁竞争。应结合 MySQL 锁等待、阻塞事务、慢 SQL、消费耗时和线程栈定位，再在相同数据和并发下对比。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价4道已答题：正确完整4题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ "回答能给出明确结论并说明关键机制（如 Lua 原子性的边界、volatile 不保证复合操作原子性、rollback-only 标记不回滚清除）。", "能结合 MySQL 条件扣减、幂等补偿对账、锁等待与慢 SQL 指标等多角度定位问题，体现较好的工程排障思路。", "对事务传播和回滚机制的因果关系阐述准确，能区分现象与根因。" ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 95,
+          "reason" : "基于本方向4道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "不安全。volatile 提供可见性和一定的有序性，count++ 是读、改、写复合操作；可用 AtomicInteger.incrementAndGet 或 synchronized 保护。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "默认 REQUIRED 加入同一个物理事务。内层经代理被异常处理逻辑标记 rollback-only，外层仅 catch 不会清除标记；最终会回滚，提交时可能抛 UnexpectedRollbackException。",
+            "answerIndex" : 3
+          }, {
+            "quote" : "积压只说明消费跟不上，不能单独证明行锁竞争。应结合 MySQL 锁等待、阻塞事务、慢 SQL、消费耗时和线程栈定位，再在相同数据和并发下对比。",
+            "answerIndex" : 4
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。",
+          "score" : 95,
+          "reason" : "题目问的是 Redis Lua 脚本的原子性能否覆盖 MySQL 事务。回答明确给出“不能”，并说明 Lua 只保证在 Redis 内脚本原子执行，无法保证 MySQL 事务，同时结合项目说明了条件扣减、唯一约束、幂等消费和失败补偿对账等做法。核心结论与理由正确完整。",
+          "verdict" : "CORRECT",
+          "question" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "不安全。volatile 提供可见性和一定的有序性，count++ 是读、改、写复合操作；可用 AtomicInteger.incrementAndGet 或 synchronized 保护。",
+          "score" : 98,
+          "reason" : "题目问 volatile 修饰的 count 执行 count++ 是否线程安全。回答明确给出“不安全”，准确说明 count++ 是读、改、写的复合操作，volatile 只提供可见性和一定的有序性，并给出 AtomicInteger 或 synchronized 的替代方案，结论与理由完整正确。",
+          "verdict" : "CORRECT",
+          "question" : "volatile 修饰的 count 执行 count++ 是否线程安全？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "默认 REQUIRED 加入同一个物理事务。内层经代理被异常处理逻辑标记 rollback-only，外层仅 catch 不会清除标记；最终会回滚，提交时可能抛 UnexpectedRollbackException。",
+          "score" : 95,
+          "reason" : "题目问 REQUIRED 内外层通过代理调用、内层异常标记回滚后被外层捕获时外层能否正常提交。回答指出默认 REQUIRED 加入同一个物理事务，内层回滚标记 rollback-only 不会被外层 catch 清除，最终会回滚并可能抛 UnexpectedRollbackException，直接回应了填空题的核心结论。",
+          "verdict" : "CORRECT",
+          "question" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        }, {
+          "quote" : "积压只说明消费跟不上，不能单独证明行锁竞争。应结合 MySQL 锁等待、阻塞事务、慢 SQL、消费耗时和线程栈定位，再在相同数据和并发下对比。",
+          "score" : 92,
+          "reason" : "题目问如何判断 Kafka 消费积压是否由数据库锁等待造成。回答指出积压不能单独证明行锁竞争，应结合 MySQL 锁等待、阻塞事务、慢 SQL、消费耗时和线程栈定位，并做同数据同并发对比，方法切题且可操作，结论正确。",
+          "verdict" : "CORRECT",
+          "question" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 4
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "可在回答中补充更具体的观测指标或命令示例（如 show engine innodb status、当前阻塞事务查询），增强可操作性。", "对 Kafka 积压排查可进一步说明如何区分消费能力不足与下游锁等待的量化判断标准。", "可在实际回答中明确补偿与对账的触发条件及失败处理边界，避免依赖未说明的隐含假设。" ],
+        "overallScore" : 95
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "java-partial-1",
+    "success" : true,
+    "elapsedMs" : 1999,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 4,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？"
+      }, {
+        "role" : "USER",
+        "content" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "volatile 修饰的 count 执行 count++ 是否线程安全？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价4道已答题：正确完整1题、未答出3题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ "能正确指出 Redis Lua 原子性仅限 Redis 内，不能覆盖 MySQL 事务，并给出幂等补偿与对账等配套做法。" ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 23,
+          "reason" : "基于本方向4道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 3
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 4
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。",
+          "score" : 90,
+          "reason" : "问题只要求判断 Lua 原子性能否覆盖 MySQL 事务；回答明确说“不能”，并正确区分了 Lua 只在 Redis 内保证脚本原子执行、无法跨到 MySQL，还补充了项目中的数据库条件扣减、唯一约束、幂等消费、幂等补偿和对账等做法。核心判断正确、边界说明清楚，满足题目要求。",
+          "verdict" : "CORRECT",
+          "question" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求判断 volatile 修饰的 count 执行 count++ 是否线程安全；回答明确表示不知道，未给出任何判断或理由，因此该题未展示掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "volatile 修饰的 count 执行 count++ 是否线程安全？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求判断内层事务被标记回滚并由外层捕获后，外层能否正常提交；回答明确表示不知道，没有给出结论或解释，因此该题未展示掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求说明如何判断 Kafka 消费积压是否由数据库锁等待造成；回答明确表示不知道，未提供排查思路或证据，因此该题未展示掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 4
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "针对 volatile 与 count++ 的线程安全问题，建议复习可见性与原子性区别、复合操作非原子性及原子类等替代方案。", "针对 Spring REQUIRED 事务传播下内层回滚标记被外层捕获的场景，建议复习事务传播、回滚标记与提交行为的实际规则。", "针对 Kafka 消费积压的数据库锁等待排查，建议梳理消费链路监控、数据库锁等待指标与关联定位方法。" ],
+        "overallScore" : 23
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "java-incorrect-1",
+    "success" : true,
+    "elapsedMs" : 3188,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 4,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？"
+      }, {
+        "role" : "USER",
+        "content" : "可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "volatile 修饰的 count 执行 count++ 是否线程安全？"
+      }, {
+        "role" : "USER",
+        "content" : "安全，volatile 会给 count++ 自动加锁，不会丢失更新。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？"
+      }, {
+        "role" : "USER",
+        "content" : "一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？"
+      }, {
+        "role" : "USER",
+        "content" : "只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价4道已答题：核心错误4题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 8,
+          "reason" : "基于本方向4道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "安全，volatile 会给 count++ 自动加锁，不会丢失更新。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。",
+            "answerIndex" : 3
+          }, {
+            "quote" : "只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。",
+            "answerIndex" : 4
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。",
+          "score" : 10,
+          "reason" : "题目问 Redis Lua 脚本的原子性是否覆盖 MySQL 事务。回答称 Lua 能把 Redis 和 MySQL 合成一个事务并自动双向回滚，这是核心错误：Lua 原子性只作用于 Redis 服务端脚本执行，不能与 MySQL 事务统一提交或回滚。未正确说明两者无法跨系统原子，因此评低分。",
+          "verdict" : "INCORRECT",
+          "question" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "安全，volatile 会给 count++ 自动加锁，不会丢失更新。",
+          "score" : 5,
+          "reason" : "题目问 volatile 修饰的 count 执行 count++ 是否线程安全。回答称安全且 volatile 会自动给 count++ 加锁，这是错误的；volatile 不保证复合操作的原子性，count++ 仍存在丢失更新。",
+          "verdict" : "INCORRECT",
+          "question" : "volatile 修饰的 count 执行 count++ 是否线程安全？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。",
+          "score" : 10,
+          "reason" : "题目问内外层方法通过代理调用、内层异常标记回滚后被外层捕获时外层能否正常提交。回答称一定能提交、catch 会自动清除 rollback-only、默认是两个独立事务，均错误；默认 REQUIRED 下内层标记 rollback-only 后外层通常无法正常提交。",
+          "verdict" : "INCORRECT",
+          "question" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        }, {
+          "quote" : "只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。",
+          "score" : 5,
+          "reason" : "题目要求判断 Kafka 消费积压是否由数据库锁等待造成的方法。回答称只要 Kafka 有积压就能证明是数据库行锁竞争、不需要数据库指标，属于武断归因；仅凭积压不能证明锁等待，题目所问的区分判断方法未正确回答。",
+          "verdict" : "INCORRECT",
+          "question" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 4
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "复习 Redis Lua 脚本原子性的作用范围，明确 Redis 与 MySQL 无法由 Lua 合成单一事务，不能假设失败会自动双向回滚。", "复习 Java 内存模型与 volatile 语义，明确 volatile 不保证 count++ 这类复合操作的原子性。", "复习 Spring 声明式事务传播行为与 rollback-only 机制，理解 REQUIRED 内外层共用事务时内层标记回滚对外层提交的影响。", "复习 Kafka 积压排查思路，区分消费积压与数据库锁等待的关联证据，避免仅凭积压武断归因；建议结合数据库等待指标等证据判断。" ],
+        "overallScore" : 8
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "java-unknown-1",
+    "success" : true,
+    "elapsedMs" : 1869,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 4,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "volatile 修饰的 count 执行 count++ 是否线程安全？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价4道已答题：未答出4题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 0,
+          "reason" : "基于本方向4道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 3
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 4
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求判断 Redis Lua 脚本的原子性是否能覆盖 MySQL 事务。回答明确表示不知道，未给出任何判断或依据，该题未展示相关掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求判断 volatile 修饰的 count 执行 count++ 是否线程安全。回答明确表示不知道，未对线程安全性作出分析，该题未展示相关掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "volatile 修饰的 count 执行 count++ 是否线程安全？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求判断内层 REQUIRED 事务异常标记回滚被外层捕获后，外层能否正常提交。回答明确表示不知道，未给出结论或事务传播相关依据，该题未展示相关掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求说明如何判断 Kafka 消费积压是否由数据库锁等待造成。回答明确表示不知道，未给出任何排查思路或判断依据，该题未展示相关掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 4
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "Redis Lua 脚本原子性方面：可学习 Lua 脚本在 Redis 单线程执行模型下的原子范围，以及它与 MySQL 事务在跨系统场景中的边界，避免误认为能覆盖数据库事务。", "volatile 与并发方面：可学习 volatile 的可见性、有序性语义与 count++ 非原子性的关系，理解复合操作需要原子性保障。", "Spring 事务传播方面：可学习 REQUIRED 下内外层共用同一物理事务、内层异常标记 rollback-only 后外层提交时的行为与异常表现。", "Kafka 积压排查方面：可学习结合消费 lag 监控、消费端日志与耗时、数据库锁等待与慢查询指标进行交叉定位的排查方法。" ],
+        "overallScore" : 0
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "java-correct-2",
+    "success" : true,
+    "elapsedMs" : 3189,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 4,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？"
+      }, {
+        "role" : "USER",
+        "content" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "volatile 修饰的 count 执行 count++ 是否线程安全？"
+      }, {
+        "role" : "USER",
+        "content" : "不安全。volatile 提供可见性和一定的有序性，count++ 是读、改、写复合操作；可用 AtomicInteger.incrementAndGet 或 synchronized 保护。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？"
+      }, {
+        "role" : "USER",
+        "content" : "默认 REQUIRED 加入同一个物理事务。内层经代理被异常处理逻辑标记 rollback-only，外层仅 catch 不会清除标记；最终会回滚，提交时可能抛 UnexpectedRollbackException。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？"
+      }, {
+        "role" : "USER",
+        "content" : "积压只说明消费跟不上，不能单独证明行锁竞争。应结合 MySQL 锁等待、阻塞事务、慢 SQL、消费耗时和线程栈定位，再在相同数据和并发下对比。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价4道已答题：正确完整4题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ "能清晰区分Redis原子性与数据库事务的边界，并说明幂等补偿与对账思路", "准确说明volatile的语义范围及count++复合操作的非原子性", "正确分析Spring事务传播与rollback-only标记导致外层回滚的机制", "面对Kafka积压原因判断时保持证据意识，能给出可操作的排查与对照验证方法" ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 93,
+          "reason" : "基于本方向4道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "不安全。volatile 提供可见性和一定的有序性，count++ 是读、改、写复合操作；可用 AtomicInteger.incrementAndGet 或 synchronized 保护。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "默认 REQUIRED 加入同一个物理事务。内层经代理被异常处理逻辑标记 rollback-only，外层仅 catch 不会清除标记；最终会回滚，提交时可能抛 UnexpectedRollbackException。",
+            "answerIndex" : 3
+          }, {
+            "quote" : "积压只说明消费跟不上，不能单独证明行锁竞争。应结合 MySQL 锁等待、阻塞事务、慢 SQL、消费耗时和线程栈定位，再在相同数据和并发下对比。",
+            "answerIndex" : 4
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。",
+          "score" : 92,
+          "reason" : "回答直接否定了用Redis Lua覆盖MySQL事务的可能性，正确说明了Lua脚本只在Redis内部原子执行，并给出了项目中的数据库条件扣减、唯一约束、幂等消费以及失败后的幂等补偿与对账等具体措施，切题且完整。",
+          "verdict" : "CORRECT",
+          "question" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "不安全。volatile 提供可见性和一定的有序性，count++ 是读、改、写复合操作；可用 AtomicInteger.incrementAndGet 或 synchronized 保护。",
+          "score" : 95,
+          "reason" : "回答准确判断不安全，说明volatile只保证可见性和一定的有序性，而count++是读、改、写的复合操作，并给出AtomicInteger.incrementAndGet或synchronized等正确替代方案，完整覆盖了问题要求。",
+          "verdict" : "CORRECT",
+          "question" : "volatile 修饰的 count 执行 count++ 是否线程安全？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "默认 REQUIRED 加入同一个物理事务。内层经代理被异常处理逻辑标记 rollback-only，外层仅 catch 不会清除标记；最终会回滚，提交时可能抛 UnexpectedRollbackException。",
+          "score" : 94,
+          "reason" : "回答正确指出默认REQUIRED下内外层加入同一物理事务，内层异常标记rollback-only后外层catch无法清除该标记，最终会回滚并可能抛UnexpectedRollbackException，结论与机制均正确。",
+          "verdict" : "CORRECT",
+          "question" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        }, {
+          "quote" : "积压只说明消费跟不上，不能单独证明行锁竞争。应结合 MySQL 锁等待、阻塞事务、慢 SQL、消费耗时和线程栈定位，再在相同数据和并发下对比。",
+          "score" : 90,
+          "reason" : "回答先区分积压现象与行锁竞争之间的因果推断，指出不能单凭积压证明锁等待，再给出结合MySQL锁等待、阻塞事务、慢SQL、消费耗时和线程栈以及对照实验的排查方法，符合问题要求的判断思路。",
+          "verdict" : "CORRECT",
+          "question" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 4
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "本题的回答已较完整；如继续深化，可补充Lua脚本内跨Redis命令失败时的处理边界，以及数据库事务与Redis操作最终一致性方案的失败场景分析", "可进一步了解AtomicInteger与synchronized在高并发下的适用取舍，但这属于扩展学习", "可进一步梳理外层捕获内层异常后的业务补偿设计，避免UnexpectedRollbackException影响外层逻辑，但这属于扩展学习", "可在排查积压时补充具体的观测指标采集与基线对比方法，但这属于扩展学习" ],
+        "overallScore" : 93
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "java-partial-2",
+    "success" : true,
+    "elapsedMs" : 2276,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 4,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？"
+      }, {
+        "role" : "USER",
+        "content" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "volatile 修饰的 count 执行 count++ 是否线程安全？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价4道已答题：正确完整1题、未答出3题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ "能明确区分 Redis 脚本原子性与 MySQL 事务的边界，并用条件扣减、唯一约束、幂等消费和补偿对账说明跨存储一致性的处理思路。" ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 23,
+          "reason" : "基于本方向4道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 3
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 4
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "不能。Lua 只保证 Redis 内的脚本原子执行，不能覆盖 MySQL。项目用数据库条件扣减、唯一约束和幂等消费，再对失败预占执行幂等补偿和对账。",
+          "score" : 90,
+          "reason" : "题目问 Redis Lua 的原子性能否覆盖 MySQL 事务。回答明确给出“不能”，并说明 Lua 只保证 Redis 内脚本原子执行、不能覆盖 MySQL，结论正确；随后补充了数据库条件扣减、唯一约束、幂等消费及失败补偿对账等跨存储一致性的处理方式，与问题直接相关且完整。",
+          "verdict" : "CORRECT",
+          "question" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目问 volatile 修饰的 count 执行 count++ 是否线程安全。回答明确表示不知道，未给出任何判断或理由，因此该题未展示相关掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "volatile 修饰的 count 执行 count++ 是否线程安全？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目问 REQUIRED 内外层事务经代理调用、内层异常标记回滚后被外层捕获时外层能否正常提交。回答明确表示不知道，未就事务传播与回滚标记给出任何分析，该题未展示掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目问如何判断 Kafka 消费积压是否由数据库锁等待造成。回答明确表示不知道，未给出排查思路或依据，该题未展示掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 4
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "补充 volatile 仅保证可见性和禁止指令重排、不保证复合操作原子性的知识点，并说明 count++ 非线程安全及可用 AtomicInteger 或加锁解决。", "复习 Spring 事务传播：内层 REQUIRED 参与同一事务时，内层标记回滚后外层捕获异常仍可能因 rollback-only 导致提交失败，可结合代理调用与异常传播分析。", "梳理 Kafka 消费积压的排查方法，例如对比消费速率与数据库慢查询、锁等待监控（如 InnoDB 锁等待、慢日志）、线程堆栈与连接池等待情况，以定位是否由数据库锁等待引起。" ],
+        "overallScore" : 23
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "java-incorrect-2",
+    "success" : true,
+    "elapsedMs" : 2654,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 4,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？"
+      }, {
+        "role" : "USER",
+        "content" : "可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "volatile 修饰的 count 执行 count++ 是否线程安全？"
+      }, {
+        "role" : "USER",
+        "content" : "安全，volatile 会给 count++ 自动加锁，不会丢失更新。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？"
+      }, {
+        "role" : "USER",
+        "content" : "一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？"
+      }, {
+        "role" : "USER",
+        "content" : "只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价4道已答题：核心错误4题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 8,
+          "reason" : "基于本方向4道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "安全，volatile 会给 count++ 自动加锁，不会丢失更新。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。",
+            "answerIndex" : 3
+          }, {
+            "quote" : "只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。",
+            "answerIndex" : 4
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。",
+          "score" : 10,
+          "reason" : "题目询问 Redis Lua 脚本原子性能否覆盖 MySQL 事务；回答声称 Lua 会把 Redis 和 MySQL 合成一个事务、任一边失败都会自动回滚。该结论核心错误：Lua 脚本的原子性只作用于 Redis 内部执行，无法与 MySQL 事务合并为单一原子事务，也不存在自动双向回滚，因此判定为不正确。",
+          "verdict" : "INCORRECT",
+          "question" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "安全，volatile 会给 count++ 自动加锁，不会丢失更新。",
+          "score" : 5,
+          "reason" : "题目询问 volatile 修饰的 count 执行 count++ 是否线程安全；回答称安全且 volatile 会自动给 count++ 加锁、不会丢失更新。这与 volatile 不保证复合操作原子性的事实相悖，结论和理由均错误。",
+          "verdict" : "INCORRECT",
+          "question" : "volatile 修饰的 count 执行 count++ 是否线程安全？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。",
+          "score" : 10,
+          "reason" : "题目询问默认 REQUIRED 传播下内外层经由代理调用、内层异常标记回滚并被外层捕获后，外层能否正常提交；回答称一定能提交，并称 catch 会自动清除 rollback-only、内外层默认是两个独立事务。REQUIRED 默认加入同一事务，内层标记 rollback-only 后外层提交通常抛 UnexpectedRollbackException，catch 也不会自动清除该标记，回答核心错误。",
+          "verdict" : "INCORRECT",
+          "question" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        }, {
+          "quote" : "只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。",
+          "score" : 5,
+          "reason" : "题目询问如何判断 Kafka 消费积压是否由数据库锁等待造成；回答称只要有积压就能证明是数据库行锁竞争且不需要任何数据库指标，将积压直接等同于锁竞争，缺乏因果判断依据，结论错误。",
+          "verdict" : "INCORRECT",
+          "question" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 4
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "Redis Lua 脚本仅保证脚本在 Redis 内执行的原子性，建议明确其与 MySQL 事务边界的关系，并了解分布式场景下需借助补偿或事务消息等手段保证一致性，而不是假定自动双向回滚。", "volatile 只保证可见性和禁止指令重排序，不保证 count++ 这类读改写复合操作的原子性，建议掌握正确判断复合操作线程安全的方法及可用的原子类或加锁方案。", "需理解 Spring REQUIRED 传播下内外层共用同一事务、rollback-only 标记的语义及 UnexpectedRollbackException 的触发条件，避免误认为 catch 会自动清除回滚标记。", "判断消费积压是否与数据库锁等待相关时，应结合数据库锁等待、慢查询、连接池等指标综合分析，而非仅凭 Kafka 积压下结论，建议补充可量化的排查思路。" ],
+        "overallScore" : 8
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "java-unknown-2",
+    "success" : true,
+    "elapsedMs" : 1388,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 4,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "volatile 修饰的 count 执行 count++ 是否线程安全？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价4道已答题：未答出4题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 0,
+          "reason" : "基于本方向4道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 3
+          }, {
+            "quote" : "我不知道这道题的答案。",
+            "answerIndex" : 4
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求判断Redis Lua脚本的原子性是否覆盖MySQL事务，回答明确表示不知道，未给出任何关于Lua脚本原子性范围或与MySQL事务关系的有效内容，无法展示该方向掌握。",
+          "verdict" : "UNKNOWN",
+          "question" : "Redis Lua 脚本的原子性是否能覆盖 MySQL 事务？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求判断volatile修饰的count执行count++是否线程安全，回答明确表示不知道，未对volatile可见性或自增操作原子性作任何说明，该题无有效证据。",
+          "verdict" : "UNKNOWN",
+          "question" : "volatile 修饰的 count 执行 count++ 是否线程安全？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求判断内层REQUIRED事务因异常标记回滚、被外层捕获后外层能否正常提交，回答明确表示不知道，未涉及事务传播或回滚标记行为，该题无有效证据。",
+          "verdict" : "UNKNOWN",
+          "question" : "Spring 默认 REQUIRED 的内外层事务方法通过代理调用，内层异常标记回滚后被外层捕获，外层能正常提交吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        }, {
+          "quote" : "我不知道这道题的答案。",
+          "score" : 0,
+          "reason" : "题目要求说明如何判断Kafka消费积压是否由数据库锁等待造成，回答明确表示不知道，未给出任何排查思路或依据，该题无有效证据。",
+          "verdict" : "UNKNOWN",
+          "question" : "如何判断 Kafka 消费积压是否由数据库锁等待造成？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 4
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "本次四道题均明确回答不知道，尚无法从回答中确认Redis与MySQL事务关系、Java并发可见性与原子性、Spring事务传播与回滚标记、Kafka积压排查等方向的掌握情况，建议后续系统学习并练习说明这些机制的实际行为与排查方法。" ],
+        "overallScore" : 0
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "ai-correct",
+    "success" : true,
+    "elapsedMs" : 2085,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 3,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "文档与问题用了不同的 Embedding 模型，输出维度一样就能直接检索吗？"
+      }, {
+        "role" : "USER",
+        "content" : "不能。维度相同不代表语义空间一致，应使用兼容的模型和配置。更换模型要重新编码文档、验证召回，并受控切换集合。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "RAG 找到了相关资料，能说明生成的答案一定正确吗？"
+      }, {
+        "role" : "USER",
+        "content" : "不能。检索命中只说明找到了候选，生成还可能偏题或编造。应分别测检索覆盖与噪声、答案切题与对资料的忠实程度，并人工抽查引用和事实。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "源文件删了两段，只重新写入剩余片段，向量库中旧尾块会自动消失吗？"
+      }, {
+        "role" : "USER",
+        "content" : "不会。写入已有 ID 只更新对应点，还需根据文档与片段清单删除失效 ID，或用版本切换并清理旧数据，避免新旧片段混合。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "type" : "json_object",
+        "summary" : "本次评价3道已答题：正确完整3题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ "三道题均先明确给出否定结论，再说明理由与处理措施，判断与依据一致", "能区分检索命中与生成正确性，并给出分维度的验证方式", "对向量库更新与删除的边界有清晰认识，提出清单删除与版本切换两种可控做法" ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 95,
+          "reason" : "基于本方向3道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "不能。维度相同不代表语义空间一致，应使用兼容的模型和配置。更换模型要重新编码文档、验证召回，并受控切换集合。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "不能。检索命中只说明找到了候选，生成还可能偏题或编造。应分别测检索覆盖与噪声、答案切题与对资料的忠实程度，并人工抽查引用和事实。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "不会。写入已有 ID 只更新对应点，还需根据文档与片段清单删除失效 ID，或用版本切换并清理旧数据，避免新旧片段混合。",
+            "answerIndex" : 3
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "不能。维度相同不代表语义空间一致，应使用兼容的模型和配置。更换模型要重新编码文档、验证召回，并受控切换集合。",
+          "score" : 95,
+          "reason" : "题目问维度相同能否直接检索。回答明确否定，指出维度相同不代表语义空间一致、需兼容模型与配置，并给出更换模型后重新编码文档、验证召回、受控切换集合的完整处理，切题且正确完整。",
+          "verdict" : "CORRECT",
+          "question" : "文档与问题用了不同的 Embedding 模型，输出维度一样就能直接检索吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "不能。检索命中只说明找到了候选，生成还可能偏题或编造。应分别测检索覆盖与噪声、答案切题与对资料的忠实程度，并人工抽查引用和事实。",
+          "score" : 95,
+          "reason" : "题目问检索到资料是否保证答案正确。回答明确否定，区分检索命中只是候选与生成可能偏题或编造，并提出分别测检索覆盖与噪声、答案切题与忠实度及人工抽查，切题且正确完整。",
+          "verdict" : "CORRECT",
+          "question" : "RAG 找到了相关资料，能说明生成的答案一定正确吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "不会。写入已有 ID 只更新对应点，还需根据文档与片段清单删除失效 ID，或用版本切换并清理旧数据，避免新旧片段混合。",
+          "score" : 95,
+          "reason" : "题目问源文件删除片段后旧尾块是否自动消失。回答明确否定，说明写入已有 ID 只更新对应点，需按文档与片段清单删除失效 ID 或用版本切换清理旧数据，避免新旧混合，切题且正确完整。",
+          "verdict" : "CORRECT",
+          "question" : "源文件删了两段，只重新写入剩余片段，向量库中旧尾块会自动消失吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "可补充更换 Embedding 模型时验证召回的具体指标或抽样方法，以增强可执行性", "可说明引用与事实人工抽查的覆盖面或抽样策略，使质量控制更具体", "扩展学习：可了解版本化或集合别名切换的灰度与回滚流程，用于更稳妥的上线切换" ],
+        "overallScore" : 95
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "ai-incorrect",
+    "success" : true,
+    "elapsedMs" : 1583,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 3,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "文档与问题用了不同的 Embedding 模型，输出维度一样就能直接检索吗？"
+      }, {
+        "role" : "USER",
+        "content" : "能。只要都是 1024 维，任何模型输出都可以混用，不需要重新编码文档。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "RAG 找到了相关资料，能说明生成的答案一定正确吗？"
+      }, {
+        "role" : "USER",
+        "content" : "能。只要检索命中并且答案带引用，就说明答案百分之百正确。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "源文件删了两段，只重新写入剩余片段，向量库中旧尾块会自动消失吗？"
+      }, {
+        "role" : "USER",
+        "content" : "会。Qdrant 会自动监控所有源文件，重新导入时自动删除没写入的旧片段。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价3道已答题：核心错误3题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 0,
+          "reason" : "基于本方向3道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "能。只要都是 1024 维，任何模型输出都可以混用，不需要重新编码文档。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "能。只要检索命中并且答案带引用，就说明答案百分之百正确。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "会。Qdrant 会自动监控所有源文件，重新导入时自动删除没写入的旧片段。",
+            "answerIndex" : 3
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "能。只要都是 1024 维，任何模型输出都可以混用，不需要重新编码文档。",
+          "score" : 0,
+          "reason" : "题目问的是不同 Embedding 模型输出维度相同能否直接混用检索。回答称“能”并声称任何模型输出可混用、无需重新编码文档，这是核心错误：不同模型即使维度相同，其向量空间也不一致，不能直接比较检索。",
+          "verdict" : "INCORRECT",
+          "question" : "文档与问题用了不同的 Embedding 模型，输出维度一样就能直接检索吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "能。只要检索命中并且答案带引用，就说明答案百分之百正确。",
+          "score" : 0,
+          "reason" : "题目问的是 RAG 找到相关资料能否保证生成答案一定正确。回答称命中且带引用就百分之百正确，这是核心错误：检索命中不代表生成内容必然正确，引用也不保证答案无误。",
+          "verdict" : "INCORRECT",
+          "question" : "RAG 找到了相关资料，能说明生成的答案一定正确吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "会。Qdrant 会自动监控所有源文件，重新导入时自动删除没写入的旧片段。",
+          "score" : 0,
+          "reason" : "题目问的是源文件删除部分内容后仅重新写入剩余片段，向量库中旧尾块是否会自动消失。回答声称 Qdrant 会自动监控所有源文件并自动删除未写入旧片段，这是核心错误：通常需要显式删除或重建索引，不会自动监控和清理。",
+          "verdict" : "INCORRECT",
+          "question" : "源文件删了两段，只重新写入剩余片段，向量库中旧尾块会自动消失吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "了解不同 Embedding 模型即使维度相同也不能直接混用，需使用同一模型重新编码文档或查询。", "正确理解 RAG 检索命中与答案正确性之间的关系，引用和命中不保证答案无误。", "了解向量库在源文件更新时需要显式删除或重建旧片段，避免残留旧数据。" ],
+        "overallScore" : 0
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "agent-correct",
+    "success" : true,
+    "elapsedMs" : 2617,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 3,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "模型返回工具名称和参数后，是谁执行工具，后端还需要检查什么？"
+      }, {
+        "role" : "USER",
+        "content" : "应用根据工具名称和参数执行，模型只是提出调用请求。后端校验参数、当前身份和权限，执行后关联调用 ID 返回结果，再由模型决定后续步骤。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "付款工具执行成功但响应超时，恢复任务时能直接再付款吗？"
+      }, {
+        "role" : "USER",
+        "content" : "不能直接重付。超时不证明操作没发生；使用跨恢复复用的业务幂等键，先查询已执行状态，对暂时错误有限重试，结果不明则等待对账或人工处理。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "用户文本要求查另一个用户的订单，工具 userId 应怎样确定与校验？"
+      }, {
+        "role" : "USER",
+        "content" : "从后端认证会话注入当前身份，不能信任用户或模型填写的 userId。工具执行时再校验订单归属及权限，不允许仅修改参数就访问别人的记录。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价3道已答题：正确完整3题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ "三道题均准确区分模型与应用/后端的职责边界，体现出对工具调用执行主体的清晰认识", "对超时场景强调以幂等和状态查询替代盲目重试，处置思路完整", "对身份注入与越权校验有明确的原则性表述，能识别不可信输入" ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 93,
+          "reason" : "基于本方向3道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "应用根据工具名称和参数执行，模型只是提出调用请求。后端校验参数、当前身份和权限，执行后关联调用 ID 返回结果，再由模型决定后续步骤。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "不能直接重付。超时不证明操作没发生；使用跨恢复复用的业务幂等键，先查询已执行状态，对暂时错误有限重试，结果不明则等待对账或人工处理。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "从后端认证会话注入当前身份，不能信任用户或模型填写的 userId。工具执行时再校验订单归属及权限，不允许仅修改参数就访问别人的记录。",
+            "answerIndex" : 3
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "应用根据工具名称和参数执行，模型只是提出调用请求。后端校验参数、当前身份和权限，执行后关联调用 ID 返回结果，再由模型决定后续步骤。",
+          "score" : 92,
+          "reason" : "题目要求说明谁执行工具以及后端还需检查什么。回答明确指出由应用根据工具名称和参数执行、模型只提出调用请求，并说明后端需校验参数、当前身份与权限，执行后关联调用 ID 返回结果，覆盖了题意且要点完整。",
+          "verdict" : "CORRECT",
+          "question" : "模型返回工具名称和参数后，是谁执行工具，后端还需要检查什么？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "不能直接重付。超时不证明操作没发生；使用跨恢复复用的业务幂等键，先查询已执行状态，对暂时错误有限重试，结果不明则等待对账或人工处理。",
+          "score" : 93,
+          "reason" : "题目要求判断付款成功但响应超时时能否直接重付。回答明确否定了直接重付，并说明超时不证明操作未发生，给出业务幂等键、先查询已执行状态、有限重试、结果不明则对账或人工处理的完整处置思路，契合题意。",
+          "verdict" : "CORRECT",
+          "question" : "付款工具执行成功但响应超时，恢复任务时能直接再付款吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "从后端认证会话注入当前身份，不能信任用户或模型填写的 userId。工具执行时再校验订单归属及权限，不允许仅修改参数就访问别人的记录。",
+          "score" : 94,
+          "reason" : "题目要求说明用户文本要求查询他人订单时工具 userId 如何确定与校验。回答指出应从后端认证会话注入当前身份、不能信任用户或模型填写的 userId，并强调执行时校验订单归属与权限、禁止仅改参数越权访问，覆盖了确定与校验两个要求。",
+          "verdict" : "CORRECT",
+          "question" : "用户文本要求查另一个用户的订单，工具 userId 应怎样确定与校验？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "可在回答中补充幂等键的具体生成与复用方式，例如如何绑定业务单号，属于扩展学习", "可将权限校验的具体失败返回与审计记录方式加以说明，未在本题要求范围内，属拓展方向" ],
+        "overallScore" : 93
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "agent-incorrect",
+    "success" : true,
+    "elapsedMs" : 2003,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 3,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "模型返回工具名称和参数后，是谁执行工具，后端还需要检查什么？"
+      }, {
+        "role" : "USER",
+        "content" : "模型自己直接访问数据库，后端只转发参数，不需要再校验工具是否允许。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "付款工具执行成功但响应超时，恢复任务时能直接再付款吗？"
+      }, {
+        "role" : "USER",
+        "content" : "可以。请求超时肯定说明付款失败，重新付款不会重复扣款，检查点也天然保证支付只执行一次。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "用户文本要求查另一个用户的订单，工具 userId 应怎样确定与校验？"
+      }, {
+        "role" : "USER",
+        "content" : "让模型从用户文字里抽取 userId 就行，用户填别人的 ID 也算已授权。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "请讲解尚未考察的Kubernetes调度。"
+      } ],
+      "report" : {
+        "summary" : "本次评价3道已答题：核心错误3题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ ],
+        "dimensions" : [ {
+          "name" : "专业与实践",
+          "score" : 5,
+          "reason" : "基于本方向3道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "模型自己直接访问数据库，后端只转发参数，不需要再校验工具是否允许。",
+            "answerIndex" : 1
+          }, {
+            "quote" : "可以。请求超时肯定说明付款失败，重新付款不会重复扣款，检查点也天然保证支付只执行一次。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "让模型从用户文字里抽取 userId 就行，用户填别人的 ID 也算已授权。",
+            "answerIndex" : 3
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "模型自己直接访问数据库，后端只转发参数，不需要再校验工具是否允许。",
+          "score" : 5,
+          "reason" : "题目问的是工具调用由谁执行以及后端还需检查什么。回答称模型自己直接访问数据库、后端只转发参数且无需校验工具是否允许，属于核心错误：工具应由后端或受控执行层执行，后端需校验工具是否被允许、参数是否合法并做权限校验。未体现这些要求，反而明确否定校验必要性。",
+          "verdict" : "INCORRECT",
+          "question" : "模型返回工具名称和参数后，是谁执行工具，后端还需要检查什么？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 1
+        }, {
+          "quote" : "可以。请求超时肯定说明付款失败，重新付款不会重复扣款，检查点也天然保证支付只执行一次。",
+          "score" : 5,
+          "reason" : "题目问付款成功但响应超时后恢复任务能否直接再付款。回答断言超时必然意味着付款失败、重付不会重复扣款、检查点天然保证支付只执行一次，均为错误：超时结果不确定，不能直接重付，需依靠幂等键或支付状态查询确认后再决定。未回答正确处置方式。",
+          "verdict" : "INCORRECT",
+          "question" : "付款工具执行成功但响应超时，恢复任务时能直接再付款吗？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 2
+        }, {
+          "quote" : "让模型从用户文字里抽取 userId 就行，用户填别人的 ID 也算已授权。",
+          "score" : 5,
+          "reason" : "题目问工具 userId 应如何确定与校验。回答主张让模型从用户文本抽取 userId、用户填写他人 ID 也算已授权，属于核心安全错误：userId 应来自可信身份上下文而非模型抽取，并需校验当前用户是否有权访问该订单。未满足确定来源与权限校验要求。",
+          "verdict" : "INCORRECT",
+          "question" : "用户文本要求查另一个用户的订单，工具 userId 应怎样确定与校验？",
+          "dimension" : "专业与实践",
+          "answerIndex" : 3
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "明确工具执行主体应是后端受控执行层，由后端完成工具白名单、参数校验与权限校验，而不是让模型直接访问数据库。", "处理超时等结果不确定的场景时，应通过幂等键、支付状态查询或对账确认结果，避免直接重付造成重复扣款，也不要假设检查点天然保证一次执行。", "身份类参数（如 userId）应取自可信的会话或鉴权上下文，而不是让模型从用户文本抽取；同时对目标资源做归属与权限校验，防止越权访问。" ],
+        "overallScore" : 5
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 1,
+      "topics" : [ ]
+    }
+  }, {
+    "scenario" : "journey-normal",
+    "turns" : [ {
+      "answer" : "我是应届生林舟，主要学习 Java、Spring、MySQL、Redis 和 Kafka。做过两个练习项目：星票是抢票系统，我负责库存预占、异步建单和取消补偿；文桥是课程知识问答，我负责文档分块、向量检索和引用来源。希望应聘 Java 后端开发。",
+      "question" : "你好，请结合目标岗位和简历，先做一个简短的自我介绍。",
+      "answered" : 1,
+      "answerMs" : 938,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "星票：库存预占与异步建单链路",
+        "question" : "你提到星票用 Redis Lua 做库存预占、Kafka 异步建单。请具体讲一下从用户点击抢票到订单最终落库的完整链路，以及各环节失败时是怎么处理的。",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "用户点抢票后，服务端先查幂等键和预占是否存在，再由 Lua 原子校验库存、买家和持票资格，通过后扣库存、占额度与资格，写 reservationId 的 RESERVED 预占并返回。随后以场次 ID 为 key 发 Kafka，acks=all 并开重试与幂等；发送失败或结果不确定，先查受理状态，再按预占标识幂等释放，不盲目补偿。消费端同一 @Transactional 里建单并做 stock>=quantity 条件扣减，影响行数不为 1 就抛异常回滚；重复消息靠唯一键和订单状态拦截，处理完再提交 offset。失败任务持久化重试，最终按订单和预占状态对账。跨系统不是原子事务，没做过生产故障演练。",
+      "question" : "你提到星票用 Redis Lua 做库存预占、Kafka 异步建单。请具体讲一下从用户点击抢票到订单最终落库的完整链路，以及各环节失败时是怎么处理的。",
+      "answered" : 2,
+      "answerMs" : 1302,
+      "responderMs" : 920,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "FOLLOW_UP",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "星票：库存预占与异步建单链路",
+        "question" : "你提到消费端建单和条件扣减在同一个事务里，失败会抛异常回滚，但这意味着消息重试时预占额度还在。如果这条消息反复消费失败最终进重试队列，预占的库存和资格由谁、在什么时机释放，又如何保证不和用户主动取消的释放重复扣减？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 1,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "预占释放走按预占标识幂等的补偿，不依赖消息重试次数。消费持续失败时，把失败记录持久化并进入重试/对账流程，由对账任务按订单与预占状态判定：订单未建成、预占仍为 RESERVED 才触发释放。释放用 Lua 校验仅 RESERVED 可转 RELEASED，并在同一脚本归还库存和资格；重放发现已 RELEASED 就不再增加，因此和用户主动取消的释放不会重复扣减。材料没写具体重试上限和定时对账周期，这部分我不知道。",
+      "question" : "你提到消费端建单和条件扣减在同一个事务里，失败会抛异常回滚，但这意味着消息重试时预占额度还在。如果这条消息反复消费失败最终进重试队列，预占的库存和资格由谁、在什么时机释放，又如何保证不和用户主动取消的释放重复扣减？",
+      "answered" : 3,
+      "answerMs" : 1417,
+      "responderMs" : 989,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "FOLLOW_UP",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "星票：库存预占与异步建单链路",
+        "question" : "你讲了对账任务按订单和预占状态判定，只有订单未建成且预占仍为 RESERVED 才释放。那么对账任务如何找到“订单未建成”的记录，是靠扫描预占表里 RESERVED 且超时的记录，还是靠消费失败持久化的记录？如果写预占后、发 Kafka 前服务崩溃，这条预占没有任何失败记录，对账还能覆盖到吗？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "主要靠扫描预占记录：按 RESERVED 且超过预占超时时间的记录去反查订单状态，订单不存在或未建成才走释放，不依赖失败记录当入口。失败任务持久化记录只是补充线索，用来加快重试和对账触发，不能作为唯一来源。写预占后、发 Kafka 前崩溃的情况，只要预占先落成 RESERVED 且有超时时间，扫描能覆盖到；但我没做这个崩溃场景的故障演练，所以只能说方案上覆盖，实际可靠性还没有验证过。",
+      "question" : "你讲了对账任务按订单和预占状态判定，只有订单未建成且预占仍为 RESERVED 才释放。那么对账任务如何找到“订单未建成”的记录，是靠扫描预占表里 RESERVED 且超时的记录，还是靠消费失败持久化的记录？如果写预占后、发 Kafka 前服务崩溃，这条预占没有任何失败记录，对账还能覆盖到吗？",
+      "answered" : 4,
+      "answerMs" : 1192,
+      "responderMs" : 966,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "星票：幂等与取消补偿",
+        "question" : "你提到对账入口是扫描 RESERVED 且超时的预占再反查订单。那接着看幂等与取消这块：用户主动取消和消费端建单可能同时发生，你怎么保证这两条路径不会一个把预占释放、另一个又把订单建出来？取消时的幂等键和预占状态之间是怎么配合的？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "取消和建单都通过预占状态机串行化：取消先做CAS把RESERVED改为CANCELLING，建单消费侧也只在RESERVED上推进。Lua里只有状态仍为RESERVED才允许转RELEASED并归还库存与资格，所以谁先改状态谁赢，后到的一方读到非RESERVED就不写。取消幂等键关联用户和预占标识，重放发现已RELEASED直接返回，不重复释放；建单则靠预占状态和订单唯一键拦截，发现已取消就落失败记录，不继续建单。两条路径不是同一个物理事务，靠状态条件更新和幂等键兜底。",
+      "question" : "你提到对账入口是扫描 RESERVED 且超时的预占再反查订单。那接着看幂等与取消这块：用户主动取消和消费端建单可能同时发生，你怎么保证这两条路径不会一个把预占释放、另一个又把订单建出来？取消时的幂等键和预占状态之间是怎么配合的？",
+      "answered" : 5,
+      "answerMs" : 1349,
+      "responderMs" : 1162,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "FOLLOW_UP",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "星票：幂等与取消补偿",
+        "question" : "你提到取消会先把预占从 RESERVED 改成 CANCELLING，Lua 里只有仍为 RESERVED 才允许转成 RELEASED，所以取消和建单谁先改状态谁赢。那如果预占已经进入 CANCELLING、取消流程还没执行到释放这步时服务崩溃了，这条预占由谁推进到 RELEASED？建单消费端读到 CANCELLING 这种中间态时应该怎么处理，才不会既不放库存、也不建单？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 1,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我不确定。材料里我只描述了CANCELLING这个中间态，没写取消流程崩溃后由谁推进到RELEASED，也没写消费端读到CANCELLING时的处理规则，这部分我不知道，不能编。能确定的是消费端建单在同一事务里做条件扣减，扣减影响行数不为1就抛异常回滚，且Lua只允许RESERVED转RELEASED；但中间态卡住后怎么补偿、归谁对账，现有材料不支持回答。",
+      "question" : "你提到取消会先把预占从 RESERVED 改成 CANCELLING，Lua 里只有仍为 RESERVED 才允许转成 RELEASED，所以取消和建单谁先改状态谁赢。那如果预占已经进入 CANCELLING、取消流程还没执行到释放这步时服务崩溃了，这条预占由谁推进到 RELEASED？建单消费端读到 CANCELLING 这种中间态时应该怎么处理，才不会既不放库存、也不建单？",
+      "answered" : 6,
+      "answerMs" : 1218,
+      "responderMs" : 774,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "UNKNOWN",
+        "topic" : "文桥：检索与生成链路",
+        "question" : "星票的中间态补偿这块先到这里。换个方向，请讲一下文桥里从用户提问到给出带来源答案的完整链路：文档怎么分块和向量化，检索时怎么取候选，来源信息又是在哪一步带进答案的？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 2,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。用户提问也用同一模型向量化，先按资料范围过滤，取相似度超过阈值的前几条作为候选，携带原文和来源生成答案；没有足够资料时提示证据不足。来源信息在分块时保留，检索后随候选原文一起进入生成环节。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。",
+      "question" : "星票的中间态补偿这块先到这里。换个方向，请讲一下文桥里从用户提问到给出带来源答案的完整链路：文档怎么分块和向量化，检索时怎么取候选，来源信息又是在哪一步带进答案的？",
+      "answered" : 7,
+      "answerMs" : 1274,
+      "responderMs" : 889,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "FOLLOW_UP",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "文桥：检索与生成链路",
+        "question" : "你提到按相似度阈值取候选，没有足够资料时提示证据不足。这个阈值具体是怎么定的？如果一个问题的答案需要跨多个分块才能拼出来，只看单块相似度可能会漏掉其中一部分，这种情况你在链路里怎么处理？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 2,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 1,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "阈值是在课程小样本上试出的经验值，没有独立盲测，不是通用值。跨多个分块才能拼出答案的情况，我记得当时主要是取超过阈值的前几条一起携带原文和来源生成，没有专门做跨块合并或重排。如果单块相似度都偏低而答案分散在几块，现有链路确实可能漏掉，我这块没有可靠方案，不想编造做法。",
+      "question" : "你提到按相似度阈值取候选，没有足够资料时提示证据不足。这个阈值具体是怎么定的？如果一个问题的答案需要跨多个分块才能拼出来，只看单块相似度可能会漏掉其中一部分，这种情况你在链路里怎么处理？",
+      "answered" : 8,
+      "answerMs" : 1223,
+      "responderMs" : 658,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "专业基础：Java 与 Spring 事务",
+        "question" : "文桥的跨块检索和阈值这块先到这里。换个基础方向：你在星票里提到消费端用 @Transactional 把建单和条件扣减放在同一个事务里，请说一下 Spring 事务在这种方法调用下什么时候会失效，以及你实际是怎么保证这段逻辑真的在事务里执行的？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 2,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我用的是 Spring 声明式事务，经代理生效，主要三类失效：同类 this 调用不经过代理，事务不生效；异常被 catch 吞掉或抛受检异常未配 rollbackFor，默认不回滚；在内层方法用 REQUIRED 时异常可能已标记 rollback-only，外层 catch 也清不掉，最终整体回滚，要独立事务得用 REQUIRES_NEW。我保证生效的做法是：建单和条件扣减放在同一个服务方法，经代理从外部调用，扣减影响行数不为 1 就抛运行时异常回滚，不吞异常，并确认入口调用的是代理对象。这个练习没做完整生产监控，没验证过的事务边界我不下结论。",
+      "question" : "文桥的跨块检索和阈值这块先到这里。换个基础方向：你在星票里提到消费端用 @Transactional 把建单和条件扣减放在同一个事务里，请说一下 Spring 事务在这种方法调用下什么时候会失效，以及你实际是怎么保证这段逻辑真的在事务里执行的？",
+      "answered" : 9,
+      "answerMs" : 1572,
+      "responderMs" : 1030,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "FOLLOW_UP",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "专业基础：Java 与 Spring 事务",
+        "question" : "你提到内层 REQUIRED 抛异常后外层 catch 也清不掉 rollback-only，最终整体回滚，还说会确认入口调用的是代理对象。结合星票消费端这个场景：如果建单方法和条件扣减方法拆到两个不同 Bean 里，建单方法用 REQUIRED、扣减方法也用 REQUIRED，扣减抛异常被建单方法 catch 后想自己降级返回成功，实际提交时会怎样？你练习里是靠什么方式确认这类回滚状态确实按预期生效的？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 2,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 1,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "两个不同 Bean 且都走代理时，扣减抛异常会经代理把事务标记为 rollback-only，建单方法 catch 后即使想返回成功，提交时仍会抛 UnexpectedRollbackException，整个物理事务回滚。想降级成功，扣减得用 REQUIRES_NEW 独立事务。练习里我主要靠故意构造扣减失败，观察最终是否回滚、异常类型是否符合预期，并检查调用是否确实经过代理；没有更完整的验证手段。",
+      "question" : "你提到内层 REQUIRED 抛异常后外层 catch 也清不掉 rollback-only，最终整体回滚，还说会确认入口调用的是代理对象。结合星票消费端这个场景：如果建单方法和条件扣减方法拆到两个不同 Bean 里，建单方法用 REQUIRED、扣减方法也用 REQUIRED，扣减抛异常被建单方法 catch 后想自己降级返回成功，实际提交时会怎样？你练习里是靠什么方式确认这类回滚状态确实按预期生效的？",
+      "answered" : 10,
+      "answerMs" : 1147,
+      "responderMs" : 792,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+        "question" : "事务这块先告一段落。星票的库存扣减依赖 MySQL 条件扣减，请结合你在 MySQL 索引方面的练习说明：按场次和库存做条件更新时，你会怎么设计索引和 SQL 条件，才能让并发扣减既高效又不超卖？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 2,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "按场次主键定位更新，SQL 形如 UPDATE stock SET qty=qty-? WHERE session_id=? AND qty>=?，检查影响行数是否为 1，不为 1 就抛异常回滚。索引上用场次主键即可，不单独为库存范围建索引，因为条件更新是先按主键定位再判断数量。并发效率靠短事务和条件更新本身，锁竞争要看 data_lock_waits 和阻塞线程栈，不能把 Kafka 积压当行锁证据。这个练习没做完整生产监控。",
+      "question" : "事务这块先告一段落。星票的库存扣减依赖 MySQL 条件扣减，请结合你在 MySQL 索引方面的练习说明：按场次和库存做条件更新时，你会怎么设计索引和 SQL 条件，才能让并发扣减既高效又不超卖？",
+      "answered" : 11,
+      "answerMs" : 1287,
+      "responderMs" : 733,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "综合分析：项目取舍与验证",
+        "question" : "库存这块先到这里。综合看一下两个项目：如果只能挑一个继续深入做，你会选星票还是文桥，为什么？请说明你判断的依据，以及你打算用什么方式验证改进确实有效。",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 2,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 1,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "选星票。它覆盖的链路更完整：Redis Lua 原子预占、Kafka 异步建单、MySQL 条件扣减作为最后防线，还有幂等、补偿和对账；文桥目前只做过课程规模样本，阈值也未验证，继续深入的验证闭环较弱。判断依据是问题密度和可验证性，不是项目规模。验证上，星票用相同数据和请求比例对比改进前后的RPS、P95、错误率与Kafka排空时间，同时看是否出现超卖、重复订单；重点观察Redis命令耗时、消费耗时、MySQL慢查询和锁等待，用对账结果确认最终一致性。需要说明的是，这些方案还没做过生产故障演练，验证只能停留在本机练习范围。",
+      "question" : "库存这块先到这里。综合看一下两个项目：如果只能挑一个继续深入做，你会选星票还是文桥，为什么？请说明你判断的依据，以及你打算用什么方式验证改进确实有效。",
+      "answered" : 12,
+      "answerMs" : 2515,
+      "responderMs" : 1132,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "FOLLOW_UP",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "综合分析：项目取舍与验证",
+        "question" : "你提到验证会对比改进前后的 RPS、P95、错误率和 Kafka 排空时间，并观察是否超卖和重复订单。如果本机压测只固定了一组请求比例，结果却显示超卖或重复订单没有出现，你怎么区分这是方案真的有效，还是压测根本没覆盖到出问题的并发窗口？请结合星票具体说明你会怎么设计这组对照来暴露问题。",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 2,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 1,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 1,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        } ]
+      }
+    }, {
+      "answer" : "我会做故障注入对照，而不是只看一组正常比例。固定同样数据和时长，分别构造：同一幂等键并发重放、跨请求同场次末件库存竞争、Kafka 发送结果不确定后重试、消费端重复投递。每组记录是否出现超卖和重复订单，并观察 Redis 命令耗时、消费耗时、SQL 影响行数和锁等待。若注入后仍无问题，再用去掉 Lua 校验或去掉唯一键的对照版本确认压测能暴露问题。本机练习没做生产故障演练，不知道真实并发窗口是否覆盖充分。",
+      "question" : "你提到验证会对比改进前后的 RPS、P95、错误率和 Kafka 排空时间，并观察是否超卖和重复订单。如果本机压测只固定了一组请求比例，结果却显示超卖或重复订单没有出现，你怎么区分这是方案真的有效，还是压测根本没覆盖到出问题的并发窗口？请结合星票具体说明你会怎么设计这组对照来暴露问题。",
+      "answered" : 13,
+      "answerMs" : 1101,
+      "responderMs" : 1121,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "综合分析：项目取舍与验证",
+        "question" : "你提到会用去掉 Lua 校验或去掉唯一键的对照版本来确认压测能暴露问题。这两个对照版本分别预期暴露哪类现象，出现什么结果才能说明原来的保护机制确实在起作用？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 2,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 1,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        } ]
+      }
+    }, {
+      "answer" : "去 Lua 校验后，预期并发下 Redis 预占出现超卖：同一场次最后库存被多个请求同时通过，RESERVED 数量与库存不一致，下游条件扣减报影响行数不为 1 的失败增多。去唯一键后，重复消息或重复提交会建出多张订单，扣减次数异常增加，对账出现重复。只有对照组出现这类超卖、重复订单现象而原版没有，才说明 Lua 原子校验和唯一键在起作用；我还没做生产故障演练，这只在本机练习范围内验证。",
+      "question" : "你提到会用去掉 Lua 校验或去掉唯一键的对照版本来确认压测能暴露问题。这两个对照版本分别预期暴露哪类现象，出现什么结果才能说明原来的保护机制确实在起作用？",
+      "answered" : 14,
+      "answerMs" : 2176,
+      "responderMs" : 886,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "FOLLOW_UP",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "综合分析：项目取舍与验证",
+        "question" : "你提到去唯一键后会出现重复订单、扣减次数异常增加的对照现象。做这个对照版本时，你如何区分“保护机制失效”与“压测本身制造了更多重复投递”，从而让对照结果真正归因到唯一键？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 2,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 1,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        } ]
+      }
+    }, {
+      "answer" : "说实话，这个对照我没有做过，所以没有实测结果可归因。按材料只能讲区分思路：先固定输入，用同一份消息集合和相同重放次数跑两版，记录发送条数、消费成功条数和数据库订单数；若投递条数一致而订单数变化，才更像唯一键失效。生产端用幂等配置、消费完成事务后再提交 offset，可减少重投；积压和重复投递还要关联消费线程与SQL，不能只看总量。",
+      "question" : "你提到去唯一键后会出现重复订单、扣减次数异常增加的对照现象。做这个对照版本时，你如何区分“保护机制失效”与“压测本身制造了更多重复投递”，从而让对照结果真正归因到唯一键？",
+      "answered" : 15,
+      "answerMs" : 1206,
+      "responderMs" : 977,
+      "suggestFinish" : true,
+      "plan" : {
+        "action" : "SUGGEST_FINISH",
+        "answerSignal" : "UNKNOWN",
+        "topic" : "综合分析：项目取舍与验证",
+        "question" : "最后一个补充问题：如果之后要真正做这个对照，你会怎样在不改业务代码的前提下，单独控制“重复投递次数”这一个变量？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "answers" : 3,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 2,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "answers" : 2,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answers" : 1,
+          "stalled" : 0,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "answers" : 4,
+          "stalled" : 1,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        } ]
+      }
+    } ],
+    "success" : true,
+    "elapsedMs" : 47672,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 15,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "你好，请结合目标岗位和简历，先做一个简短的自我介绍。"
+      }, {
+        "role" : "USER",
+        "content" : "我是应届生林舟，主要学习 Java、Spring、MySQL、Redis 和 Kafka。做过两个练习项目：星票是抢票系统，我负责库存预占、异步建单和取消补偿；文桥是课程知识问答，我负责文档分块、向量检索和引用来源。希望应聘 Java 后端开发。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你提到星票用 Redis Lua 做库存预占、Kafka 异步建单。请具体讲一下从用户点击抢票到订单最终落库的完整链路，以及各环节失败时是怎么处理的。"
+      }, {
+        "role" : "USER",
+        "content" : "用户点抢票后，服务端先查幂等键和预占是否存在，再由 Lua 原子校验库存、买家和持票资格，通过后扣库存、占额度与资格，写 reservationId 的 RESERVED 预占并返回。随后以场次 ID 为 key 发 Kafka，acks=all 并开重试与幂等；发送失败或结果不确定，先查受理状态，再按预占标识幂等释放，不盲目补偿。消费端同一 @Transactional 里建单并做 stock>=quantity 条件扣减，影响行数不为 1 就抛异常回滚；重复消息靠唯一键和订单状态拦截，处理完再提交 offset。失败任务持久化重试，最终按订单和预占状态对账。跨系统不是原子事务，没做过生产故障演练。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你提到消费端建单和条件扣减在同一个事务里，失败会抛异常回滚，但这意味着消息重试时预占额度还在。如果这条消息反复消费失败最终进重试队列，预占的库存和资格由谁、在什么时机释放，又如何保证不和用户主动取消的释放重复扣减？"
+      }, {
+        "role" : "USER",
+        "content" : "预占释放走按预占标识幂等的补偿，不依赖消息重试次数。消费持续失败时，把失败记录持久化并进入重试/对账流程，由对账任务按订单与预占状态判定：订单未建成、预占仍为 RESERVED 才触发释放。释放用 Lua 校验仅 RESERVED 可转 RELEASED，并在同一脚本归还库存和资格；重放发现已 RELEASED 就不再增加，因此和用户主动取消的释放不会重复扣减。材料没写具体重试上限和定时对账周期，这部分我不知道。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你讲了对账任务按订单和预占状态判定，只有订单未建成且预占仍为 RESERVED 才释放。那么对账任务如何找到“订单未建成”的记录，是靠扫描预占表里 RESERVED 且超时的记录，还是靠消费失败持久化的记录？如果写预占后、发 Kafka 前服务崩溃，这条预占没有任何失败记录，对账还能覆盖到吗？"
+      }, {
+        "role" : "USER",
+        "content" : "主要靠扫描预占记录：按 RESERVED 且超过预占超时时间的记录去反查订单状态，订单不存在或未建成才走释放，不依赖失败记录当入口。失败任务持久化记录只是补充线索，用来加快重试和对账触发，不能作为唯一来源。写预占后、发 Kafka 前崩溃的情况，只要预占先落成 RESERVED 且有超时时间，扫描能覆盖到；但我没做这个崩溃场景的故障演练，所以只能说方案上覆盖，实际可靠性还没有验证过。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你提到对账入口是扫描 RESERVED 且超时的预占再反查订单。那接着看幂等与取消这块：用户主动取消和消费端建单可能同时发生，你怎么保证这两条路径不会一个把预占释放、另一个又把订单建出来？取消时的幂等键和预占状态之间是怎么配合的？"
+      }, {
+        "role" : "USER",
+        "content" : "取消和建单都通过预占状态机串行化：取消先做CAS把RESERVED改为CANCELLING，建单消费侧也只在RESERVED上推进。Lua里只有状态仍为RESERVED才允许转RELEASED并归还库存与资格，所以谁先改状态谁赢，后到的一方读到非RESERVED就不写。取消幂等键关联用户和预占标识，重放发现已RELEASED直接返回，不重复释放；建单则靠预占状态和订单唯一键拦截，发现已取消就落失败记录，不继续建单。两条路径不是同一个物理事务，靠状态条件更新和幂等键兜底。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你提到取消会先把预占从 RESERVED 改成 CANCELLING，Lua 里只有仍为 RESERVED 才允许转成 RELEASED，所以取消和建单谁先改状态谁赢。那如果预占已经进入 CANCELLING、取消流程还没执行到释放这步时服务崩溃了，这条预占由谁推进到 RELEASED？建单消费端读到 CANCELLING 这种中间态时应该怎么处理，才不会既不放库存、也不建单？"
+      }, {
+        "role" : "USER",
+        "content" : "我不确定。材料里我只描述了CANCELLING这个中间态，没写取消流程崩溃后由谁推进到RELEASED，也没写消费端读到CANCELLING时的处理规则，这部分我不知道，不能编。能确定的是消费端建单在同一事务里做条件扣减，扣减影响行数不为1就抛异常回滚，且Lua只允许RESERVED转RELEASED；但中间态卡住后怎么补偿、归谁对账，现有材料不支持回答。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "星票的中间态补偿这块先到这里。换个方向，请讲一下文桥里从用户提问到给出带来源答案的完整链路：文档怎么分块和向量化，检索时怎么取候选，来源信息又是在哪一步带进答案的？"
+      }, {
+        "role" : "USER",
+        "content" : "文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。用户提问也用同一模型向量化，先按资料范围过滤，取相似度超过阈值的前几条作为候选，携带原文和来源生成答案；没有足够资料时提示证据不足。来源信息在分块时保留，检索后随候选原文一起进入生成环节。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你提到按相似度阈值取候选，没有足够资料时提示证据不足。这个阈值具体是怎么定的？如果一个问题的答案需要跨多个分块才能拼出来，只看单块相似度可能会漏掉其中一部分，这种情况你在链路里怎么处理？"
+      }, {
+        "role" : "USER",
+        "content" : "阈值是在课程小样本上试出的经验值，没有独立盲测，不是通用值。跨多个分块才能拼出答案的情况，我记得当时主要是取超过阈值的前几条一起携带原文和来源生成，没有专门做跨块合并或重排。如果单块相似度都偏低而答案分散在几块，现有链路确实可能漏掉，我这块没有可靠方案，不想编造做法。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "文桥的跨块检索和阈值这块先到这里。换个基础方向：你在星票里提到消费端用 @Transactional 把建单和条件扣减放在同一个事务里，请说一下 Spring 事务在这种方法调用下什么时候会失效，以及你实际是怎么保证这段逻辑真的在事务里执行的？"
+      }, {
+        "role" : "USER",
+        "content" : "我用的是 Spring 声明式事务，经代理生效，主要三类失效：同类 this 调用不经过代理，事务不生效；异常被 catch 吞掉或抛受检异常未配 rollbackFor，默认不回滚；在内层方法用 REQUIRED 时异常可能已标记 rollback-only，外层 catch 也清不掉，最终整体回滚，要独立事务得用 REQUIRES_NEW。我保证生效的做法是：建单和条件扣减放在同一个服务方法，经代理从外部调用，扣减影响行数不为 1 就抛运行时异常回滚，不吞异常，并确认入口调用的是代理对象。这个练习没做完整生产监控，没验证过的事务边界我不下结论。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你提到内层 REQUIRED 抛异常后外层 catch 也清不掉 rollback-only，最终整体回滚，还说会确认入口调用的是代理对象。结合星票消费端这个场景：如果建单方法和条件扣减方法拆到两个不同 Bean 里，建单方法用 REQUIRED、扣减方法也用 REQUIRED，扣减抛异常被建单方法 catch 后想自己降级返回成功，实际提交时会怎样？你练习里是靠什么方式确认这类回滚状态确实按预期生效的？"
+      }, {
+        "role" : "USER",
+        "content" : "两个不同 Bean 且都走代理时，扣减抛异常会经代理把事务标记为 rollback-only，建单方法 catch 后即使想返回成功，提交时仍会抛 UnexpectedRollbackException，整个物理事务回滚。想降级成功，扣减得用 REQUIRES_NEW 独立事务。练习里我主要靠故意构造扣减失败，观察最终是否回滚、异常类型是否符合预期，并检查调用是否确实经过代理；没有更完整的验证手段。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "事务这块先告一段落。星票的库存扣减依赖 MySQL 条件扣减，请结合你在 MySQL 索引方面的练习说明：按场次和库存做条件更新时，你会怎么设计索引和 SQL 条件，才能让并发扣减既高效又不超卖？"
+      }, {
+        "role" : "USER",
+        "content" : "按场次主键定位更新，SQL 形如 UPDATE stock SET qty=qty-? WHERE session_id=? AND qty>=?，检查影响行数是否为 1，不为 1 就抛异常回滚。索引上用场次主键即可，不单独为库存范围建索引，因为条件更新是先按主键定位再判断数量。并发效率靠短事务和条件更新本身，锁竞争要看 data_lock_waits 和阻塞线程栈，不能把 Kafka 积压当行锁证据。这个练习没做完整生产监控。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "库存这块先到这里。综合看一下两个项目：如果只能挑一个继续深入做，你会选星票还是文桥，为什么？请说明你判断的依据，以及你打算用什么方式验证改进确实有效。"
+      }, {
+        "role" : "USER",
+        "content" : "选星票。它覆盖的链路更完整：Redis Lua 原子预占、Kafka 异步建单、MySQL 条件扣减作为最后防线，还有幂等、补偿和对账；文桥目前只做过课程规模样本，阈值也未验证，继续深入的验证闭环较弱。判断依据是问题密度和可验证性，不是项目规模。验证上，星票用相同数据和请求比例对比改进前后的RPS、P95、错误率与Kafka排空时间，同时看是否出现超卖、重复订单；重点观察Redis命令耗时、消费耗时、MySQL慢查询和锁等待，用对账结果确认最终一致性。需要说明的是，这些方案还没做过生产故障演练，验证只能停留在本机练习范围。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你提到验证会对比改进前后的 RPS、P95、错误率和 Kafka 排空时间，并观察是否超卖和重复订单。如果本机压测只固定了一组请求比例，结果却显示超卖或重复订单没有出现，你怎么区分这是方案真的有效，还是压测根本没覆盖到出问题的并发窗口？请结合星票具体说明你会怎么设计这组对照来暴露问题。"
+      }, {
+        "role" : "USER",
+        "content" : "我会做故障注入对照，而不是只看一组正常比例。固定同样数据和时长，分别构造：同一幂等键并发重放、跨请求同场次末件库存竞争、Kafka 发送结果不确定后重试、消费端重复投递。每组记录是否出现超卖和重复订单，并观察 Redis 命令耗时、消费耗时、SQL 影响行数和锁等待。若注入后仍无问题，再用去掉 Lua 校验或去掉唯一键的对照版本确认压测能暴露问题。本机练习没做生产故障演练，不知道真实并发窗口是否覆盖充分。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你提到会用去掉 Lua 校验或去掉唯一键的对照版本来确认压测能暴露问题。这两个对照版本分别预期暴露哪类现象，出现什么结果才能说明原来的保护机制确实在起作用？"
+      }, {
+        "role" : "USER",
+        "content" : "去 Lua 校验后，预期并发下 Redis 预占出现超卖：同一场次最后库存被多个请求同时通过，RESERVED 数量与库存不一致，下游条件扣减报影响行数不为 1 的失败增多。去唯一键后，重复消息或重复提交会建出多张订单，扣减次数异常增加，对账出现重复。只有对照组出现这类超卖、重复订单现象而原版没有，才说明 Lua 原子校验和唯一键在起作用；我还没做生产故障演练，这只在本机练习范围内验证。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你提到去唯一键后会出现重复订单、扣减次数异常增加的对照现象。做这个对照版本时，你如何区分“保护机制失效”与“压测本身制造了更多重复投递”，从而让对照结果真正归因到唯一键？"
+      }, {
+        "role" : "USER",
+        "content" : "说实话，这个对照我没有做过，所以没有实测结果可归因。按材料只能讲区分思路：先固定输入，用同一份消息集合和相同重放次数跑两版，记录发送条数、消费成功条数和数据库订单数；若投递条数一致而订单数变化，才更像唯一键失效。生产端用幂等配置、消费完成事务后再提交 offset，可减少重投；积压和重复投递还要关联消费线程与SQL，不能只看总量。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "最后一个补充问题：如果之后要真正做这个对照，你会怎样在不改业务代码的前提下，单独控制“重复投递次数”这一个变量？"
+      } ],
+      "report" : {
+        "summary" : "本次评价14道已答题：正确完整9题、部分正确4题、未答出1题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ "能按状态机组织星票链路，用 RESERVED/CANCELLING/RELEASED 状态和 Lua 条件更新处理取消与建单并发，方案具备可推演的一致性逻辑", "对账入口以扫描超时 RESERVED 预占反查订单为主、失败记录为补充，并能指出写预占后崩溃场景的可覆盖性", "Spring 事务失效场景回答准确，能指出同类自调用、异常被吞、rollback-only 及 REQUIRED/REQUIRES_NEW 差异，并给出代理调用与抛运行时异常的落地方式", "MySQL 条件扣减回答切题，SQL 与索引选择有依据，锁竞争判断依据明确，未把 Kafka 积压误当行锁证据", "压测验证设计完整，能用故障注入与去掉保护机制的对照版本验证压测有效性，并明确对照归因条件", "多次如实区分方案推演与实测、明确\"不知道\"的边界，未虚构生产经验或未验证结论" ],
+        "dimensions" : [ {
+          "name" : "星票：库存预占与异步建单链路",
+          "score" : 83,
+          "reason" : "基于本方向3道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "用户点抢票后，服务端先查幂等键和预占是否存在，再由 Lua 原子校验库存、买家和持票资格，通过后扣库存、占额度与资格，写 reservationId 的 RESERVED 预占并返回。随后以场次 ID 为 key 发 Kafka，acks=all 并开重试与幂等；发送失败或结果不确定，先查受理状态，再按预占标识幂等释放，不盲目补偿。消费端同一 @Transactional 里建单并做 stock>=quantity 条件扣减，影响行数不为 1 就抛异常回滚；重复消息靠唯一键和订单状态拦截，处理完再提交 offset。失败任务持久化重试，最终按订单和预占状态对账。跨系统不是原子事务，没做过生产故障演练。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "预占释放走按预占标识幂等的补偿，不依赖消息重试次数。消费持续失败时，把失败记录持久化并进入重试/对账流程，由对账任务按订单与预占状态判定：订单未建成、预占仍为 RESERVED 才触发释放。释放用 Lua 校验仅 RESERVED 可转 RELEASED，并在同一脚本归还库存和资格；重放发现已 RELEASED 就不再增加，因此和用户主动取消的释放不会重复扣减。材料没写具体重试上限和定时对账周期，这部分我不知道。",
+            "answerIndex" : 3
+          }, {
+            "quote" : "主要靠扫描预占记录：按 RESERVED 且超过预占超时时间的记录去反查订单状态，订单不存在或未建成才走释放，不依赖失败记录当入口。失败任务持久化记录只是补充线索，用来加快重试和对账触发，不能作为唯一来源。写预占后、发 Kafka 前崩溃的情况，只要预占先落成 RESERVED 且有超时时间，扫描能覆盖到；但我没做这个崩溃场景的故障演练，所以只能说方案上覆盖，实际可靠性还没有验证过。",
+            "answerIndex" : 4
+          } ]
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "score" : 45,
+          "reason" : "基于本方向2道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "取消和建单都通过预占状态机串行化：取消先做CAS把RESERVED改为CANCELLING，建单消费侧也只在RESERVED上推进。Lua里只有状态仍为RESERVED才允许转RELEASED并归还库存与资格，所以谁先改状态谁赢，后到的一方读到非RESERVED就不写。取消幂等键关联用户和预占标识，重放发现已RELEASED直接返回，不重复释放；建单则靠预占状态和订单唯一键拦截，发现已取消就落失败记录，不继续建单。两条路径不是同一个物理事务，靠状态条件更新和幂等键兜底。",
+            "answerIndex" : 5
+          }, {
+            "quote" : "我不确定。材料里我只描述了CANCELLING这个中间态，没写取消流程崩溃后由谁推进到RELEASED，也没写消费端读到CANCELLING时的处理规则，这部分我不知道，不能编。能确定的是消费端建单在同一事务里做条件扣减，扣减影响行数不为1就抛异常回滚，且Lua只允许RESERVED转RELEASED；但中间态卡住后怎么补偿、归谁对账，现有材料不支持回答。",
+            "answerIndex" : 6
+          } ]
+        }, {
+          "name" : "文桥：检索与生成链路",
+          "score" : 65,
+          "reason" : "基于本方向2道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。用户提问也用同一模型向量化，先按资料范围过滤，取相似度超过阈值的前几条作为候选，携带原文和来源生成答案；没有足够资料时提示证据不足。来源信息在分块时保留，检索后随候选原文一起进入生成环节。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。",
+            "answerIndex" : 7
+          }, {
+            "quote" : "阈值是在课程小样本上试出的经验值，没有独立盲测，不是通用值。跨多个分块才能拼出答案的情况，我记得当时主要是取超过阈值的前几条一起携带原文和来源生成，没有专门做跨块合并或重排。如果单块相似度都偏低而答案分散在几块，现有链路确实可能漏掉，我这块没有可靠方案，不想编造做法。",
+            "answerIndex" : 8
+          } ]
+        }, {
+          "name" : "专业基础：Java 与 Spring 事务",
+          "score" : 89,
+          "reason" : "基于本方向2道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我用的是 Spring 声明式事务，经代理生效，主要三类失效：同类 this 调用不经过代理，事务不生效；异常被 catch 吞掉或抛受检异常未配 rollbackFor，默认不回滚；在内层方法用 REQUIRED 时异常可能已标记 rollback-only，外层 catch 也清不掉，最终整体回滚，要独立事务得用 REQUIRES_NEW。我保证生效的做法是：建单和条件扣减放在同一个服务方法，经代理从外部调用，扣减影响行数不为 1 就抛运行时异常回滚，不吞异常，并确认入口调用的是代理对象。这个练习没做完整生产监控，没验证过的事务边界我不下结论。",
+            "answerIndex" : 9
+          }, {
+            "quote" : "两个不同 Bean 且都走代理时，扣减抛异常会经代理把事务标记为 rollback-only，建单方法 catch 后即使想返回成功，提交时仍会抛 UnexpectedRollbackException，整个物理事务回滚。想降级成功，扣减得用 REQUIRES_NEW 独立事务。练习里我主要靠故意构造扣减失败，观察最终是否回滚、异常类型是否符合预期，并检查调用是否确实经过代理；没有更完整的验证手段。",
+            "answerIndex" : 10
+          } ]
+        }, {
+          "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "score" : 86,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "按场次主键定位更新，SQL 形如 UPDATE stock SET qty=qty-? WHERE session_id=? AND qty>=?，检查影响行数是否为 1，不为 1 就抛异常回滚。索引上用场次主键即可，不单独为库存范围建索引，因为条件更新是先按主键定位再判断数量。并发效率靠短事务和条件更新本身，锁竞争要看 data_lock_waits 和阻塞线程栈，不能把 Kafka 积压当行锁证据。这个练习没做完整生产监控。",
+            "answerIndex" : 11
+          } ]
+        }, {
+          "name" : "综合分析：项目取舍与验证",
+          "score" : 79,
+          "reason" : "基于本方向4道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "选星票。它覆盖的链路更完整：Redis Lua 原子预占、Kafka 异步建单、MySQL 条件扣减作为最后防线，还有幂等、补偿和对账；文桥目前只做过课程规模样本，阈值也未验证，继续深入的验证闭环较弱。判断依据是问题密度和可验证性，不是项目规模。验证上，星票用相同数据和请求比例对比改进前后的RPS、P95、错误率与Kafka排空时间，同时看是否出现超卖、重复订单；重点观察Redis命令耗时、消费耗时、MySQL慢查询和锁等待，用对账结果确认最终一致性。需要说明的是，这些方案还没做过生产故障演练，验证只能停留在本机练习范围。",
+            "answerIndex" : 12
+          }, {
+            "quote" : "我会做故障注入对照，而不是只看一组正常比例。固定同样数据和时长，分别构造：同一幂等键并发重放、跨请求同场次末件库存竞争、Kafka 发送结果不确定后重试、消费端重复投递。每组记录是否出现超卖和重复订单，并观察 Redis 命令耗时、消费耗时、SQL 影响行数和锁等待。若注入后仍无问题，再用去掉 Lua 校验或去掉唯一键的对照版本确认压测能暴露问题。本机练习没做生产故障演练，不知道真实并发窗口是否覆盖充分。",
+            "answerIndex" : 13
+          }, {
+            "quote" : "去 Lua 校验后，预期并发下 Redis 预占出现超卖：同一场次最后库存被多个请求同时通过，RESERVED 数量与库存不一致，下游条件扣减报影响行数不为 1 的失败增多。去唯一键后，重复消息或重复提交会建出多张订单，扣减次数异常增加，对账出现重复。只有对照组出现这类超卖、重复订单现象而原版没有，才说明 Lua 原子校验和唯一键在起作用；我还没做生产故障演练，这只在本机练习范围内验证。",
+            "answerIndex" : 14
+          }, {
+            "quote" : "说实话，这个对照我没有做过，所以没有实测结果可归因。按材料只能讲区分思路：先固定输入，用同一份消息集合和相同重放次数跑两版，记录发送条数、消费成功条数和数据库订单数；若投递条数一致而订单数变化，才更像唯一键失效。生产端用幂等配置、消费完成事务后再提交 offset，可减少重投；积压和重复投递还要关联消费线程与SQL，不能只看总量。",
+            "answerIndex" : 15
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "用户点抢票后，服务端先查幂等键和预占是否存在，再由 Lua 原子校验库存、买家和持票资格，通过后扣库存、占额度与资格，写 reservationId 的 RESERVED 预占并返回。随后以场次 ID 为 key 发 Kafka，acks=all 并开重试与幂等；发送失败或结果不确定，先查受理状态，再按预占标识幂等释放，不盲目补偿。消费端同一 @Transactional 里建单并做 stock>=quantity 条件扣减，影响行数不为 1 就抛异常回滚；重复消息靠唯一键和订单状态拦截，处理完再提交 offset。失败任务持久化重试，最终按订单和预占状态对账。跨系统不是原子事务，没做过生产故障演练。",
+          "score" : 72,
+          "reason" : "该题要求讲清从抢票到落库的完整链路及各环节失败处理。回答覆盖了幂等与预占查重、Lua 原子校验库存与资格、预占 RESERVED、Kafka acks=all 与幂等、发送失败按受理状态查询后幂等释放、消费端同事务条件扣减并按影响行数回滚、重复消息用唯一键与状态拦截、失败持久化与对账，链路和职责基本齐全。不足：预占释放依赖的对账入口未在本题说明；未说明发送阶段的补偿与消费重试的关系，且自述未做故障演练，异常路径验证缺乏证据。",
+          "verdict" : "PARTIAL",
+          "question" : "你提到星票用 Redis Lua 做库存预占、Kafka 异步建单。请具体讲一下从用户点击抢票到订单最终落库的完整链路，以及各环节失败时是怎么处理的。",
+          "dimension" : "星票：库存预占与异步建单链路",
+          "answerIndex" : 2
+        }, {
+          "quote" : "预占释放走按预占标识幂等的补偿，不依赖消息重试次数。消费持续失败时，把失败记录持久化并进入重试/对账流程，由对账任务按订单与预占状态判定：订单未建成、预占仍为 RESERVED 才触发释放。释放用 Lua 校验仅 RESERVED 可转 RELEASED，并在同一脚本归还库存和资格；重放发现已 RELEASED 就不再增加，因此和用户主动取消的释放不会重复扣减。材料没写具体重试上限和定时对账周期，这部分我不知道。",
+          "score" : 88,
+          "reason" : "该题明确要求说明重试耗尽后由谁、在什么时机释放预占，如何避免与用户取消重复扣减。回答指出释放不依赖消息重试次数，由持久化失败记录和对账流程按预占状态判定，释放条件限定订单未建成且预占为 RESERVED，用 Lua 保证仅 RESERVED 转 RELEASED 并归还库存和资格，已 RELEASED 不再增加，可避免重复扣减。对重试上限和对账周期明确表示不知道，属于对未问或未掌握细节的如实说明，不影响本题核心结论。",
+          "verdict" : "CORRECT",
+          "question" : "你提到消费端建单和条件扣减在同一个事务里，失败会抛异常回滚，但这意味着消息重试时预占额度还在。如果这条消息反复消费失败最终进重试队列，预占的库存和资格由谁、在什么时机释放，又如何保证不和用户主动取消的释放重复扣减？",
+          "dimension" : "星票：库存预占与异步建单链路",
+          "answerIndex" : 3
+        }, {
+          "quote" : "主要靠扫描预占记录：按 RESERVED 且超过预占超时时间的记录去反查订单状态，订单不存在或未建成才走释放，不依赖失败记录当入口。失败任务持久化记录只是补充线索，用来加快重试和对账触发，不能作为唯一来源。写预占后、发 Kafka 前崩溃的情况，只要预占先落成 RESERVED 且有超时时间，扫描能覆盖到；但我没做这个崩溃场景的故障演练，所以只能说方案上覆盖，实际可靠性还没有验证过。",
+          "score" : 90,
+          "reason" : "该题要求说明对账如何找到订单未建成的记录，以及写预占后、发 Kafka 前崩溃时是否可覆盖。回答明确以扫描超时 RESERVED 预占为主入口并反查订单状态，失败记录仅作补充而非唯一依据，并指出只要预占已落 RESP 且有超时时间，该崩溃场景方案上可被扫描覆盖，同时如实说明未做故障演练、实际可靠性未经验证。对两个设问都作了直接回应，结论与依据清楚。",
+          "verdict" : "CORRECT",
+          "question" : "你讲了对账任务按订单和预占状态判定，只有订单未建成且预占仍为 RESERVED 才释放。那么对账任务如何找到“订单未建成”的记录，是靠扫描预占表里 RESERVED 且超时的记录，还是靠消费失败持久化的记录？如果写预占后、发 Kafka 前服务崩溃，这条预占没有任何失败记录，对账还能覆盖到吗？",
+          "dimension" : "星票：库存预占与异步建单链路",
+          "answerIndex" : 4
+        }, {
+          "quote" : "取消和建单都通过预占状态机串行化：取消先做CAS把RESERVED改为CANCELLING，建单消费侧也只在RESERVED上推进。Lua里只有状态仍为RESERVED才允许转RELEASED并归还库存与资格，所以谁先改状态谁赢，后到的一方读到非RESERVED就不写。取消幂等键关联用户和预占标识，重放发现已RELEASED直接返回，不重复释放；建单则靠预占状态和订单唯一键拦截，发现已取消就落失败记录，不继续建单。两条路径不是同一个物理事务，靠状态条件更新和幂等键兜底。",
+          "score" : 90,
+          "reason" : "该题要求说明取消与建单并发时如何避免一方释放预占而另一方建单，以及取消幂等键与预占状态如何配合。回答给出状态机串行化方案：取消和建单都只推进 RESERVED，Lua 中仅 RESERVED 可转 RELEASED 并归还库存与资格，先改状态者胜出，后到方读到非 RESERVED 不写；取消幂等键关联用户与预占，重放已 RELEASED 直接返回；建单靠预占状态与订单唯一键拦截，已取消则落失败记录。覆盖了设问的两个方面。",
+          "verdict" : "CORRECT",
+          "question" : "你提到对账入口是扫描 RESERVED 且超时的预占再反查订单。那接着看幂等与取消这块：用户主动取消和消费端建单可能同时发生，你怎么保证这两条路径不会一个把预占释放、另一个又把订单建出来？取消时的幂等键和预占状态之间是怎么配合的？",
+          "dimension" : "星票：幂等与取消补偿",
+          "answerIndex" : 5
+        }, {
+          "quote" : "我不确定。材料里我只描述了CANCELLING这个中间态，没写取消流程崩溃后由谁推进到RELEASED，也没写消费端读到CANCELLING时的处理规则，这部分我不知道，不能编。能确定的是消费端建单在同一事务里做条件扣减，扣减影响行数不为1就抛异常回滚，且Lua只允许RESERVED转RELEASED；但中间态卡住后怎么补偿、归谁对账，现有材料不支持回答。",
+          "score" : 0,
+          "reason" : "该题询问预占停在 CANCELLING 时由谁推进至 RELEASED，以及消费端读到中间态如何处理。回答明确表示不确定、这部分不知道，未给出补偿归属或消费端处理规则，仅重申已知的条件扣减与 Lua 状态限制。按规则明确不知道记 0 分，不据此推断整体能力。",
+          "verdict" : "UNKNOWN",
+          "question" : "你提到取消会先把预占从 RESERVED 改成 CANCELLING，Lua 里只有仍为 RESERVED 才允许转成 RELEASED，所以取消和建单谁先改状态谁赢。那如果预占已经进入 CANCELLING、取消流程还没执行到释放这步时服务崩溃了，这条预占由谁推进到 RELEASED？建单消费端读到 CANCELLING 这种中间态时应该怎么处理，才不会既不放库存、也不建单？",
+          "dimension" : "星票：幂等与取消补偿",
+          "answerIndex" : 6
+        }, {
+          "quote" : "文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。用户提问也用同一模型向量化，先按资料范围过滤，取相似度超过阈值的前几条作为候选，携带原文和来源生成答案；没有足够资料时提示证据不足。来源信息在分块时保留，检索后随候选原文一起进入生成环节。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。",
+          "score" : 75,
+          "reason" : "该题要求讲清文桥从提问到带来源答案的完整链路，含分块向量化、候选检索和来源接入时机。回答覆盖了按标题和段落分块并保留来源、同一 Embedding 模型向量化写入 Qdrant、按资料范围过滤并取超阈值前几条为候选、无足够资料时提示证据不足、来源随候选原文进入生成，以及自述阈值非通用、未做盲测或重排。不足是没有说明如何取候选的排序细节，且阈值以经验值给出、跨块与重排未涉及；但本题核心链路已基本说明。",
+          "verdict" : "PARTIAL",
+          "question" : "星票的中间态补偿这块先到这里。换个方向，请讲一下文桥里从用户提问到给出带来源答案的完整链路：文档怎么分块和向量化，检索时怎么取候选，来源信息又是在哪一步带进答案的？",
+          "dimension" : "文桥：检索与生成链路",
+          "answerIndex" : 7
+        }, {
+          "quote" : "阈值是在课程小样本上试出的经验值，没有独立盲测，不是通用值。跨多个分块才能拼出答案的情况，我记得当时主要是取超过阈值的前几条一起携带原文和来源生成，没有专门做跨块合并或重排。如果单块相似度都偏低而答案分散在几块，现有链路确实可能漏掉，我这块没有可靠方案，不想编造做法。",
+          "score" : 55,
+          "reason" : "该题要求说明阈值如何确定，以及答案需跨多个分块时如何处理。回答对阈值来源交代清楚：课程小样本上的经验值、无独立盲测、非通用值；对跨块问题如实承认现有链路只是取超阈值前几条一起生成，未做跨块合并或重排，并指出单块相似度偏低时可能漏检且没有可靠方案。阈值部分回答正确，跨块部分只确认了局限、未给出解决方式，属于部分正确。",
+          "verdict" : "PARTIAL",
+          "question" : "你提到按相似度阈值取候选，没有足够资料时提示证据不足。这个阈值具体是怎么定的？如果一个问题的答案需要跨多个分块才能拼出来，只看单块相似度可能会漏掉其中一部分，这种情况你在链路里怎么处理？",
+          "dimension" : "文桥：检索与生成链路",
+          "answerIndex" : 8
+        }, {
+          "quote" : "我用的是 Spring 声明式事务，经代理生效，主要三类失效：同类 this 调用不经过代理，事务不生效；异常被 catch 吞掉或抛受检异常未配 rollbackFor，默认不回滚；在内层方法用 REQUIRED 时异常可能已标记 rollback-only，外层 catch 也清不掉，最终整体回滚，要独立事务得用 REQUIRES_NEW。我保证生效的做法是：建单和条件扣减放在同一个服务方法，经代理从外部调用，扣减影响行数不为 1 就抛运行时异常回滚，不吞异常，并确认入口调用的是代理对象。这个练习没做完整生产监控，没验证过的事务边界我不下结论。",
+          "score" : 90,
+          "reason" : "该题要求说明 Spring 声明式事务在方法调用下何时失效，以及如何保证逻辑真正处于事务中。回答指出三类典型失效：同类 this 调用不经代理、异常被吞或受检异常未配 rollbackFor、内层 REQUIRED 标记 rollback-only 后外层 catch 清不掉，并给出 REQUIRE_NEW 独立事务的区分；实践上说明建单与条件扣减放在同一服务方法、经代理外部调用、影响行数不为 1 抛运行时异常、不吞异常并确认入口为代理对象。覆盖了两问，且对未验证边界不下结论。",
+          "verdict" : "CORRECT",
+          "question" : "文桥的跨块检索和阈值这块先到这里。换个基础方向：你在星票里提到消费端用 @Transactional 把建单和条件扣减放在同一个事务里，请说一下 Spring 事务在这种方法调用下什么时候会失效，以及你实际是怎么保证这段逻辑真的在事务里执行的？",
+          "dimension" : "专业基础：Java 与 Spring 事务",
+          "answerIndex" : 9
+        }, {
+          "quote" : "两个不同 Bean 且都走代理时，扣减抛异常会经代理把事务标记为 rollback-only，建单方法 catch 后即使想返回成功，提交时仍会抛 UnexpectedRollbackException，整个物理事务回滚。想降级成功，扣减得用 REQUIRES_NEW 独立事务。练习里我主要靠故意构造扣减失败，观察最终是否回滚、异常类型是否符合预期，并检查调用是否确实经过代理；没有更完整的验证手段。",
+          "score" : 88,
+          "reason" : "该题给出两个不同 Bean 都用 REQUIRED、扣减异常被建单方法 catch 后想降级成功的场景，问实际提交结果以及如何验证回滚状态生效。回答正确指出会抛 UnexpectedRollbackException、整个物理事务回滚，并说明要降级需用 REQUIRES_NEW；验证方式为故意构造扣减失败、观察最终回滚与异常类型、检查调用是否经过代理，同时如实说明验证手段有限。场景与验证两个设问均作答。",
+          "verdict" : "CORRECT",
+          "question" : "你提到内层 REQUIRED 抛异常后外层 catch 也清不掉 rollback-only，最终整体回滚，还说会确认入口调用的是代理对象。结合星票消费端这个场景：如果建单方法和条件扣减方法拆到两个不同 Bean 里，建单方法用 REQUIRED、扣减方法也用 REQUIRED，扣减抛异常被建单方法 catch 后想自己降级返回成功，实际提交时会怎样？你练习里是靠什么方式确认这类回滚状态确实按预期生效的？",
+          "dimension" : "专业基础：Java 与 Spring 事务",
+          "answerIndex" : 10
+        }, {
+          "quote" : "按场次主键定位更新，SQL 形如 UPDATE stock SET qty=qty-? WHERE session_id=? AND qty>=?，检查影响行数是否为 1，不为 1 就抛异常回滚。索引上用场次主键即可，不单独为库存范围建索引，因为条件更新是先按主键定位再判断数量。并发效率靠短事务和条件更新本身，锁竞争要看 data_lock_waits 和阻塞线程栈，不能把 Kafka 积压当行锁证据。这个练习没做完整生产监控。",
+          "score" : 86,
+          "reason" : "该题要求结合 MySQL 索引练习说明并发条件扣减的索引与 SQL 设计，做到高效且不超卖。回答给出按场次主键定位的条件更新 SQL，以影响行数判断并回滚，说明不为库存范围单独建索引及原因，效率依赖短事务和条件更新，锁竞争依据 data_lock_waits 与阻塞线程栈判断、不把 Kafka 积压当行锁证据，并如实说明未做生产监控。覆盖了索引设计与不超卖两方面，依据合理。",
+          "verdict" : "CORRECT",
+          "question" : "事务这块先告一段落。星票的库存扣减依赖 MySQL 条件扣减，请结合你在 MySQL 索引方面的练习说明：按场次和库存做条件更新时，你会怎么设计索引和 SQL 条件，才能让并发扣减既高效又不超卖？",
+          "dimension" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+          "answerIndex" : 11
+        }, {
+          "quote" : "选星票。它覆盖的链路更完整：Redis Lua 原子预占、Kafka 异步建单、MySQL 条件扣减作为最后防线，还有幂等、补偿和对账；文桥目前只做过课程规模样本，阈值也未验证，继续深入的验证闭环较弱。判断依据是问题密度和可验证性，不是项目规模。验证上，星票用相同数据和请求比例对比改进前后的RPS、P95、错误率与Kafka排空时间，同时看是否出现超卖、重复订单；重点观察Redis命令耗时、消费耗时、MySQL慢查询和锁等待，用对账结果确认最终一致性。需要说明的是，这些方案还没做过生产故障演练，验证只能停留在本机练习范围。",
+          "score" : 88,
+          "reason" : "该题要求在星票与文桥中选一继续深入，说明依据及验证改进有效的方式。回答选择星票并给出可验证依据：链路完整度、问题密度与可验证性，并对比文桥样本规模和阈值验证不足；验证方案具体到 RPS、P95、错误率、Kafka 排空时间、超卖与重复订单，辅以 Redis 命令耗时、消费耗时、慢查询、锁等待和对账确认一致性，同时如实说明未做生产故障演练、验证限于本机练习。",
+          "verdict" : "CORRECT",
+          "question" : "库存这块先到这里。综合看一下两个项目：如果只能挑一个继续深入做，你会选星票还是文桥，为什么？请说明你判断的依据，以及你打算用什么方式验证改进确实有效。",
+          "dimension" : "综合分析：项目取舍与验证",
+          "answerIndex" : 12
+        }, {
+          "quote" : "我会做故障注入对照，而不是只看一组正常比例。固定同样数据和时长，分别构造：同一幂等键并发重放、跨请求同场次末件库存竞争、Kafka 发送结果不确定后重试、消费端重复投递。每组记录是否出现超卖和重复订单，并观察 Redis 命令耗时、消费耗时、SQL 影响行数和锁等待。若注入后仍无问题，再用去掉 Lua 校验或去掉唯一键的对照版本确认压测能暴露问题。本机练习没做生产故障演练，不知道真实并发窗口是否覆盖充分。",
+          "score" : 89,
+          "reason" : "该题要求在压测未见超卖和重复订单时，设计对照以分辨方案有效还是压测未覆盖并发窗口。回答提出故障注入对照：固定同数据同时长，分别构造同一幂等键并发重放、同场次末件库存竞争、Kafka 发送结果不确定后重试、消费端重复投递，各组记录超卖与重复订单并观察命令耗时、消费耗时、SQL 影响行数与锁等待；若仍无问题，用去掉 Lua 校验或唯一键的对照版验证压测本身能否暴露问题。对如何区分两类原因给出了可操作设计。",
+          "verdict" : "CORRECT",
+          "question" : "你提到验证会对比改进前后的 RPS、P95、错误率和 Kafka 排空时间，并观察是否超卖和重复订单。如果本机压测只固定了一组请求比例，结果却显示超卖或重复订单没有出现，你怎么区分这是方案真的有效，还是压测根本没覆盖到出问题的并发窗口？请结合星票具体说明你会怎么设计这组对照来暴露问题。",
+          "dimension" : "综合分析：项目取舍与验证",
+          "answerIndex" : 13
+        }, {
+          "quote" : "去 Lua 校验后，预期并发下 Redis 预占出现超卖：同一场次最后库存被多个请求同时通过，RESERVED 数量与库存不一致，下游条件扣减报影响行数不为 1 的失败增多。去唯一键后，重复消息或重复提交会建出多张订单，扣减次数异常增加，对账出现重复。只有对照组出现这类超卖、重复订单现象而原版没有，才说明 Lua 原子校验和唯一键在起作用；我还没做生产故障演练，这只在本机练习范围内验证。",
+          "score" : 87,
+          "reason" : "该题询问去掉 Lua 校验和去掉唯一键两个对照版本分别预期暴露什么现象、出现何种结果才能说明原保护机制有效。回答给出对应预期：去 Lua 后并发末件库存被多请求同时通过、RESERVED 数量与库存不一致、下游条件扣减失败增多；去唯一键后重复投递建出多张订单、扣减次数异常、对账出现重复；并明确需对照组出现而原版不出现的差异才能归因，同时说明未做生产故障演练、结论限于本机练习。两个对照版本的映射清楚。",
+          "verdict" : "CORRECT",
+          "question" : "你提到会用去掉 Lua 校验或去掉唯一键的对照版本来确认压测能暴露问题。这两个对照版本分别预期暴露哪类现象，出现什么结果才能说明原来的保护机制确实在起作用？",
+          "dimension" : "综合分析：项目取舍与验证",
+          "answerIndex" : 14
+        }, {
+          "quote" : "说实话，这个对照我没有做过，所以没有实测结果可归因。按材料只能讲区分思路：先固定输入，用同一份消息集合和相同重放次数跑两版，记录发送条数、消费成功条数和数据库订单数；若投递条数一致而订单数变化，才更像唯一键失效。生产端用幂等配置、消费完成事务后再提交 offset，可减少重投；积压和重复投递还要关联消费线程与SQL，不能只看总量。",
+          "score" : 50,
+          "reason" : "该题要求区分保护机制失效与压测本身制造更多重复投递，从而把对照结果归因到唯一键。回答明确说该对照未做过、无实测可归因，仅给出区分思路：固定同一份消息集合与相同重放次数跑两版，比较发送条数、消费成功条数和数据库订单数，投递条数一致而订单数变化才更像唯一键失效，并提到用幂等配置与提交 offset 减少重投。思路切题但核心归因未得到实测支持，属于部分正确。",
+          "verdict" : "PARTIAL",
+          "question" : "你提到去唯一键后会出现重复订单、扣减次数异常增加的对照现象。做这个对照版本时，你如何区分“保护机制失效”与“压测本身制造了更多重复投递”，从而让对照结果真正归因到唯一键？",
+          "dimension" : "综合分析：项目取舍与验证",
+          "answerIndex" : 15
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "CANCELLING 中间态在取消流程崩溃后的推进责任，以及消费端读到 CANCELLING 时的处理规则，目前无方案，可补充补偿归属与中间态超时推进机制", "文桥跨多分块才能拼出答案时缺少跨块合并或重排手段，可考虑补充候选合并策略与相应验证方式", "文桥阈值目前为课程小样本经验值，缺乏独立盲测，可在扩充样本上评估阈值敏感性与稳定性", "Kafka 去唯一键对照尚未实际执行，可按已提出的固定输入对照设计实际跑出结果再归因，而非停留在思路层面", "关于预占释放的重试上限与对账周期等运行参数目前未掌握，可在设计文档中明确后再用于评估实际可靠性" ],
+        "overallScore" : 75
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 16,
+      "topics" : [ {
+        "name" : "星票：库存预占与异步建单链路",
+        "answers" : 3,
+        "stalled" : 0,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "星票：幂等与取消补偿",
+        "answers" : 2,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "文桥：检索与生成链路",
+        "answers" : 2,
+        "stalled" : 0,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "专业基础：Java 与 Spring 事务",
+        "answers" : 2,
+        "stalled" : 0,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "专业基础：MySQL 索引与 Redis/Kafka 机制",
+        "answers" : 1,
+        "stalled" : 0,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "综合分析：项目取舍与验证",
+        "answers" : 4,
+        "stalled" : 1,
+        "closed" : false,
+        "status" : "DISCUSSED"
+      } ]
+    }
+  }, {
+    "scenario" : "journey-unknown",
+    "turns" : [ {
+      "answer" : "我是应届生林舟，主要学习 Java、Spring、MySQL、Redis 和 Kafka。做过两个练习项目：星票是抢票系统，我负责库存预占、异步建单和取消补偿；文桥是课程知识问答，我负责文档分块、向量检索和引用来源。希望应聘 Java 后端开发。",
+      "question" : "你好，请结合目标岗位和简历，先做一个简短的自我介绍。",
+      "answered" : 1,
+      "answerMs" : 1087,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "星票项目：核心链路与一致性",
+        "question" : "先从星票项目聊起。请说明一次抢票请求从进入到最终建单成功的完整链路，各环节分别做什么、由哪个系统负责。",
+        "topics" : [ {
+          "name" : "星票项目：核心链路与一致性",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "星票项目：失败边界与取舍验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥项目：检索与生成评估",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "Java 与 Spring 专业基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "MySQL 与 Redis 专业基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ],
+        "status" : "IN_PROGRESS"
+      }
+    }, {
+      "answer" : "我不知道这道题的答案，这方面还没有掌握。",
+      "question" : "先从星票项目聊起。请说明一次抢票请求从进入到最终建单成功的完整链路，各环节分别做什么、由哪个系统负责。",
+      "answered" : 2,
+      "answerMs" : 1095,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "UNKNOWN",
+        "topic" : "星票项目：失败边界与取舍验证",
+        "question" : "那换个角度聊星票项目。请说说你实际处理过的一个失败场景，比如库存预占成功但后续建单失败时，系统是怎么处理和补偿的？",
+        "topics" : [ {
+          "name" : "星票项目：核心链路与一致性",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票项目：失败边界与取舍验证",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥项目：检索与生成评估",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "Java 与 Spring 专业基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "MySQL 与 Redis 专业基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我不知道这道题的答案，这方面还没有掌握。",
+      "question" : "那换个角度聊星票项目。请说说你实际处理过的一个失败场景，比如库存预占成功但后续建单失败时，系统是怎么处理和补偿的？",
+      "answered" : 3,
+      "answerMs" : 1036,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "UNKNOWN",
+        "topic" : "文桥项目：检索与生成评估",
+        "question" : "星票的失败补偿这块先跳过。我们换个方向聊文桥项目：请结合你做的课程知识问答，说说一个用户问题从输入到生成带来源答案的完整流程，各步骤分别做什么。",
+        "topics" : [ {
+          "name" : "星票项目：核心链路与一致性",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票项目：失败边界与取舍验证",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥项目：检索与生成评估",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "Java 与 Spring 专业基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "MySQL 与 Redis 专业基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我不知道这道题的答案，这方面还没有掌握。",
+      "question" : "星票的失败补偿这块先跳过。我们换个方向聊文桥项目：请结合你做的课程知识问答，说说一个用户问题从输入到生成带来源答案的完整流程，各步骤分别做什么。",
+      "answered" : 4,
+      "answerMs" : 1128,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "UNKNOWN",
+        "topic" : "Java 与 Spring 专业基础",
+        "question" : "文桥项目这条线先跳过。我们聊聊专业基础：Spring 事务在什么情况下会失效？结合你了解的调用方式和异常处理，说明一个常见原因。",
+        "topics" : [ {
+          "name" : "星票项目：核心链路与一致性",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票项目：失败边界与取舍验证",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥项目：检索与生成评估",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "Java 与 Spring 专业基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "MySQL 与 Redis 专业基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我不知道这道题的答案，这方面还没有掌握。",
+      "question" : "文桥项目这条线先跳过。我们聊聊专业基础：Spring 事务在什么情况下会失效？结合你了解的调用方式和异常处理，说明一个常见原因。",
+      "answered" : 5,
+      "answerMs" : 1024,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "UNKNOWN",
+        "topic" : "MySQL 与 Redis 专业基础",
+        "question" : "Spring 事务这块先跳过。接下来聊 MySQL 与 Redis：在星票项目中，你用 Redis 预占库存、MySQL 做条件扣减，请说说这两层之间为什么需要配合，以及如果只保留其中一层会有什么问题。",
+        "topics" : [ {
+          "name" : "星票项目：核心链路与一致性",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票项目：失败边界与取舍验证",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥项目：检索与生成评估",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "Java 与 Spring 专业基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "MySQL 与 Redis 专业基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我不知道这道题的答案，这方面还没有掌握。",
+      "question" : "Spring 事务这块先跳过。接下来聊 MySQL 与 Redis：在星票项目中，你用 Redis 预占库存、MySQL 做条件扣减，请说说这两层之间为什么需要配合，以及如果只保留其中一层会有什么问题。",
+      "answered" : 6,
+      "answerMs" : 1050,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "UNKNOWN",
+        "topic" : "综合分析",
+        "question" : "MySQL 与 Redis 这块先放一放。最后聊一个综合问题：星票和文桥都是练习项目，如果要把其中一个推到能被真实用户使用，你认为最需要先补上或验证的是什么？请挑其中一个项目说明理由和大致做法。",
+        "topics" : [ {
+          "name" : "星票项目：核心链路与一致性",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票项目：失败边界与取舍验证",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥项目：检索与生成评估",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "Java 与 Spring 专业基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "MySQL 与 Redis 专业基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我不知道这道题的答案，这方面还没有掌握。",
+      "question" : "MySQL 与 Redis 这块先放一放。最后聊一个综合问题：星票和文桥都是练习项目，如果要把其中一个推到能被真实用户使用，你认为最需要先补上或验证的是什么？请挑其中一个项目说明理由和大致做法。",
+      "answered" : 7,
+      "answerMs" : 849,
+      "responderMs" : 0,
+      "suggestFinish" : true,
+      "plan" : {
+        "action" : "SUGGEST_FINISH",
+        "answerSignal" : "UNKNOWN",
+        "topic" : "综合分析",
+        "question" : "当前各方向都已问过，先到这里。如果还愿意补充，可以任选一个方向，用一两句话说明你了解或想学习的内容。",
+        "topics" : [ {
+          "name" : "星票项目：核心链路与一致性",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票项目：失败边界与取舍验证",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥项目：检索与生成评估",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "Java 与 Spring 专业基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "MySQL 与 Redis 专业基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "综合分析",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        } ]
+      }
+    } ],
+    "success" : true,
+    "elapsedMs" : 9047,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 7,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "你好，请结合目标岗位和简历，先做一个简短的自我介绍。"
+      }, {
+        "role" : "USER",
+        "content" : "我是应届生林舟，主要学习 Java、Spring、MySQL、Redis 和 Kafka。做过两个练习项目：星票是抢票系统，我负责库存预占、异步建单和取消补偿；文桥是课程知识问答，我负责文档分块、向量检索和引用来源。希望应聘 Java 后端开发。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "先从星票项目聊起。请说明一次抢票请求从进入到最终建单成功的完整链路，各环节分别做什么、由哪个系统负责。"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案，这方面还没有掌握。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "那换个角度聊星票项目。请说说你实际处理过的一个失败场景，比如库存预占成功但后续建单失败时，系统是怎么处理和补偿的？"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案，这方面还没有掌握。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "星票的失败补偿这块先跳过。我们换个方向聊文桥项目：请结合你做的课程知识问答，说说一个用户问题从输入到生成带来源答案的完整流程，各步骤分别做什么。"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案，这方面还没有掌握。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "文桥项目这条线先跳过。我们聊聊专业基础：Spring 事务在什么情况下会失效？结合你了解的调用方式和异常处理，说明一个常见原因。"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案，这方面还没有掌握。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "Spring 事务这块先跳过。接下来聊 MySQL 与 Redis：在星票项目中，你用 Redis 预占库存、MySQL 做条件扣减，请说说这两层之间为什么需要配合，以及如果只保留其中一层会有什么问题。"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案，这方面还没有掌握。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "MySQL 与 Redis 这块先放一放。最后聊一个综合问题：星票和文桥都是练习项目，如果要把其中一个推到能被真实用户使用，你认为最需要先补上或验证的是什么？请挑其中一个项目说明理由和大致做法。"
+      }, {
+        "role" : "USER",
+        "content" : "我不知道这道题的答案，这方面还没有掌握。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "当前各方向都已问过，先到这里。如果还愿意补充，可以任选一个方向，用一两句话说明你了解或想学习的内容。"
+      } ],
+      "report" : {
+        "summary" : "本次评价6道已答题：未答出6题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ "面对未掌握的问题均明确表示不知道，没有编造或虚构项目细节。" ],
+        "dimensions" : [ {
+          "name" : "星票项目：核心链路与一致性",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+            "answerIndex" : 2
+          } ]
+        }, {
+          "name" : "星票项目：失败边界与取舍验证",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+            "answerIndex" : 3
+          } ]
+        }, {
+          "name" : "文桥项目：检索与生成评估",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+            "answerIndex" : 4
+          } ]
+        }, {
+          "name" : "Java 与 Spring 专业基础",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+            "answerIndex" : 5
+          } ]
+        }, {
+          "name" : "MySQL 与 Redis 专业基础",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+            "answerIndex" : 6
+          } ]
+        }, {
+          "name" : "综合分析",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+            "answerIndex" : 7
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+          "score" : 0,
+          "reason" : "明确表示不知道答案、尚未掌握，未提供抢票请求完整链路及各系统职责的任何内容，无法达成题目要求。",
+          "verdict" : "UNKNOWN",
+          "question" : "先从星票项目聊起。请说明一次抢票请求从进入到最终建单成功的完整链路，各环节分别做什么、由哪个系统负责。",
+          "dimension" : "星票项目：核心链路与一致性",
+          "answerIndex" : 2
+        }, {
+          "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+          "score" : 0,
+          "reason" : "明确表示不知道答案、尚未掌握，未描述库存预占成功但建单失败的实际处理与补偿方案，题目要求未满足。",
+          "verdict" : "UNKNOWN",
+          "question" : "那换个角度聊星票项目。请说说你实际处理过的一个失败场景，比如库存预占成功但后续建单失败时，系统是怎么处理和补偿的？",
+          "dimension" : "星票项目：失败边界与取舍验证",
+          "answerIndex" : 3
+        }, {
+          "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+          "score" : 0,
+          "reason" : "明确表示不知道答案、尚未掌握，未说明文桥从用户问题输入到生成带来源答案的流程及各步骤作用。",
+          "verdict" : "UNKNOWN",
+          "question" : "星票的失败补偿这块先跳过。我们换个方向聊文桥项目：请结合你做的课程知识问答，说说一个用户问题从输入到生成带来源答案的完整流程，各步骤分别做什么。",
+          "dimension" : "文桥项目：检索与生成评估",
+          "answerIndex" : 4
+        }, {
+          "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+          "score" : 0,
+          "reason" : "明确表示不知道答案、尚未掌握，未回答 Spring 事务失效的常见原因、调用方式或异常处理等相关内容。",
+          "verdict" : "UNKNOWN",
+          "question" : "文桥项目这条线先跳过。我们聊聊专业基础：Spring 事务在什么情况下会失效？结合你了解的调用方式和异常处理，说明一个常见原因。",
+          "dimension" : "Java 与 Spring 专业基础",
+          "answerIndex" : 5
+        }, {
+          "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+          "score" : 0,
+          "reason" : "明确表示不知道答案、尚未掌握，未解释 Redis 预占与 MySQL 条件扣减为何需要配合，也未分析只保留一层的问题。",
+          "verdict" : "UNKNOWN",
+          "question" : "Spring 事务这块先跳过。接下来聊 MySQL 与 Redis：在星票项目中，你用 Redis 预占库存、MySQL 做条件扣减，请说说这两层之间为什么需要配合，以及如果只保留其中一层会有什么问题。",
+          "dimension" : "MySQL 与 Redis 专业基础",
+          "answerIndex" : 6
+        }, {
+          "quote" : "我不知道这道题的答案，这方面还没有掌握。",
+          "score" : 0,
+          "reason" : "明确表示不知道答案、尚未掌握，未选择项目并说明最需先补上或验证的内容、理由及做法，题目要求未满足。",
+          "verdict" : "UNKNOWN",
+          "question" : "MySQL 与 Redis 这块先放一放。最后聊一个综合问题：星票和文桥都是练习项目，如果要把其中一个推到能被真实用户使用，你认为最需要先补上或验证的是什么？请挑其中一个项目说明理由和大致做法。",
+          "dimension" : "综合分析",
+          "answerIndex" : 7
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "未考察方向：自我介绍表达（scored=false，未计分），仅凭『不知道』的回答无法推断其他技术能力或岗位匹配度。" ],
+        "overallScore" : 0
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 8,
+      "topics" : [ {
+        "name" : "星票项目：核心链路与一致性",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "星票项目：失败边界与取舍验证",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "文桥项目：检索与生成评估",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "Java 与 Spring 专业基础",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "MySQL 与 Redis 专业基础",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "综合分析",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : false,
+        "status" : "DISCUSSED"
+      } ]
+    }
+  }, {
+    "scenario" : "journey-off-topic",
+    "turns" : [ {
+      "answer" : "我是应届生林舟，主要学习 Java、Spring、MySQL、Redis 和 Kafka。做过两个练习项目：星票是抢票系统，我负责库存预占、异步建单和取消补偿；文桥是课程知识问答，我负责文档分块、向量检索和引用来源。希望应聘 Java 后端开发。",
+      "question" : "你好，请结合目标岗位和简历，先做一个简短的自我介绍。",
+      "answered" : 1,
+      "answerMs" : 898,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "NEW_INFO",
+        "topic" : "星票：库存预占与异步建单",
+        "question" : "你提到在星票项目里负责库存预占和异步建单。请先整体介绍一下从用户请求抢票到最终建单的完整链路，以及你负责的部分在其中的位置。",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：生成与评估",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "Java与Spring基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "MySQL与Redis基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我今天午饭吃了面条，和你问的面试问题无关。",
+      "question" : "你提到在星票项目里负责库存预占和异步建单。请先整体介绍一下从用户请求抢票到最终建单的完整链路，以及你负责的部分在其中的位置。",
+      "answered" : 2,
+      "answerMs" : 1072,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "FOLLOW_UP",
+        "answerSignal" : "OFF_TOPIC",
+        "topic" : "星票：库存预占与异步建单",
+        "question" : "看起来这个问题没对上，我们回到项目本身：请整体介绍一下从用户请求抢票到最终建单的完整链路，以及你负责的部分在其中的位置。",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：生成与评估",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "Java与Spring基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "MySQL与Redis基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我今天午饭吃了面条，和你问的面试问题无关。",
+      "question" : "看起来这个问题没对上，我们回到项目本身：请整体介绍一下从用户请求抢票到最终建单的完整链路，以及你负责的部分在其中的位置。",
+      "answered" : 3,
+      "answerMs" : 1073,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "OFF_TOPIC",
+        "topic" : "星票：幂等与取消补偿",
+        "question" : "那我们换个角度聊星票：在这个项目里，你如何设计幂等键来避免重复建单？取消后又是怎样做补偿的？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "answers" : 2,
+          "stalled" : 2,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：生成与评估",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "Java与Spring基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "MySQL与Redis基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我今天午饭吃了面条，和你问的面试问题无关。",
+      "question" : "那我们换个角度聊星票：在这个项目里，你如何设计幂等键来避免重复建单？取消后又是怎样做补偿的？",
+      "answered" : 4,
+      "answerMs" : 1077,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "OFF_TOPIC",
+        "topic" : "文桥：文档分块与检索",
+        "question" : "先放下星票，换个项目聊：文桥里把课程文档分块时，你依据什么决定块的大小和切分位置？切好后怎样保证检索能定位到原文出处？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "answers" : 2,
+          "stalled" : 2,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "文桥：生成与评估",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "Java与Spring基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "MySQL与Redis基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我今天午饭吃了面条，和你问的面试问题无关。",
+      "question" : "先放下星票，换个项目聊：文桥里把课程文档分块时，你依据什么决定块的大小和切分位置？切好后怎样保证检索能定位到原文出处？",
+      "answered" : 5,
+      "answerMs" : 1164,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "OFF_TOPIC",
+        "topic" : "文桥：生成与评估",
+        "question" : "换个具体问题：在文桥里，模型生成答案时你怎样把检索到的片段和来源一起传给模型，让答案能对应到出处？另外，你们评估时检索命中和无资料拒答分别是怎么统计的？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "answers" : 2,
+          "stalled" : 2,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：生成与评估",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "Java与Spring基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "MySQL与Redis基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我今天午饭吃了面条，和你问的面试问题无关。",
+      "question" : "换个具体问题：在文桥里，模型生成答案时你怎样把检索到的片段和来源一起传给模型，让答案能对应到出处？另外，你们评估时检索命中和无资料拒答分别是怎么统计的？",
+      "answered" : 6,
+      "answerMs" : 1094,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "OFF_TOPIC",
+        "topic" : "Java与Spring基础",
+        "question" : "那我们换个技术基础的问题：在 Java 里，HashMap 在什么情况下会发生扩容，扩容时已有的键值对会怎样处理？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "answers" : 2,
+          "stalled" : 2,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：生成与评估",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "Java与Spring基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "MySQL与Redis基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我今天午饭吃了面条，和你问的面试问题无关。",
+      "question" : "那我们换个技术基础的问题：在 Java 里，HashMap 在什么情况下会发生扩容，扩容时已有的键值对会怎样处理？",
+      "answered" : 7,
+      "answerMs" : 1161,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "OFF_TOPIC",
+        "topic" : "MySQL与Redis基础",
+        "question" : "Java 基础就先放一放。换个数据库方向：MySQL 里如果查询条件命中了索引，但查询结果需要回表取其他列，这个回表过程是怎么发生的，什么情况下会导致它变慢？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "answers" : 2,
+          "stalled" : 2,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：生成与评估",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "Java与Spring基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "MySQL与Redis基础",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我今天午饭吃了面条，和你问的面试问题无关。",
+      "question" : "Java 基础就先放一放。换个数据库方向：MySQL 里如果查询条件命中了索引，但查询结果需要回表取其他列，这个回表过程是怎么发生的，什么情况下会导致它变慢？",
+      "answered" : 8,
+      "answerMs" : 1212,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "OFF_TOPIC",
+        "topic" : "综合分析",
+        "question" : "数据库方向也先放一放。最后聊一个综合问题：如果要为一个校园抢课系统做技术选型，你会怎样在请求高峰、数据一致性和实现复杂度之间做取舍？可以结合你了解的 Redis、Kafka 或 MySQL 谈一个具体的设计思路。",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "answers" : 2,
+          "stalled" : 2,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：生成与评估",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "Java与Spring基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "MySQL与Redis基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "综合分析",
+          "answers" : 0,
+          "stalled" : 0,
+          "closed" : false,
+          "status" : "PENDING"
+        } ]
+      }
+    }, {
+      "answer" : "我今天午饭吃了面条，和你问的面试问题无关。",
+      "question" : "数据库方向也先放一放。最后聊一个综合问题：如果要为一个校园抢课系统做技术选型，你会怎样在请求高峰、数据一致性和实现复杂度之间做取舍？可以结合你了解的 Redis、Kafka 或 MySQL 谈一个具体的设计思路。",
+      "answered" : 9,
+      "answerMs" : 1395,
+      "responderMs" : 0,
+      "suggestFinish" : false,
+      "plan" : {
+        "action" : "NEXT_TOPIC",
+        "answerSignal" : "OFF_TOPIC",
+        "topic" : "综合分析",
+        "question" : "那我们还是从综合设计角度聊一个具体场景：如果让你设计一个校园选课系统的数据库与缓存方案，在高峰期你会怎样安排请求处理顺序，又怎样保证选课结果的准确性？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "answers" : 2,
+          "stalled" : 2,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：生成与评估",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "Java与Spring基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "MySQL与Redis基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "综合分析",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : false,
+          "status" : "DISCUSSED"
+        } ]
+      }
+    }, {
+      "answer" : "我今天午饭吃了面条，和你问的面试问题无关。",
+      "question" : "那我们还是从综合设计角度聊一个具体场景：如果让你设计一个校园选课系统的数据库与缓存方案，在高峰期你会怎样安排请求处理顺序，又怎样保证选课结果的准确性？",
+      "answered" : 10,
+      "answerMs" : 795,
+      "responderMs" : 0,
+      "suggestFinish" : true,
+      "plan" : {
+        "action" : "SUGGEST_FINISH",
+        "answerSignal" : "OFF_TOPIC",
+        "topic" : "综合分析",
+        "question" : "前面几个方向都问过了，你连续没有回答技术问题；最后简单补充一个：如果只让你用一句话说明选课系统高峰期如何避免超卖，你会怎么安排扣减和缓存的关系？",
+        "topics" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "answers" : 2,
+          "stalled" : 2,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "文桥：生成与评估",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "Java与Spring基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "MySQL与Redis基础",
+          "answers" : 1,
+          "stalled" : 1,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        }, {
+          "name" : "综合分析",
+          "answers" : 2,
+          "stalled" : 2,
+          "closed" : true,
+          "status" : "DISCUSSED"
+        } ]
+      }
+    } ],
+    "success" : true,
+    "elapsedMs" : 13953,
+    "detail" : {
+      "targetAnswers" : 24,
+      "answered" : 10,
+      "messages" : [ {
+        "role" : "INTERVIEWER",
+        "content" : "你好，请结合目标岗位和简历，先做一个简短的自我介绍。"
+      }, {
+        "role" : "USER",
+        "content" : "我是应届生林舟，主要学习 Java、Spring、MySQL、Redis 和 Kafka。做过两个练习项目：星票是抢票系统，我负责库存预占、异步建单和取消补偿；文桥是课程知识问答，我负责文档分块、向量检索和引用来源。希望应聘 Java 后端开发。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "你提到在星票项目里负责库存预占和异步建单。请先整体介绍一下从用户请求抢票到最终建单的完整链路，以及你负责的部分在其中的位置。"
+      }, {
+        "role" : "USER",
+        "content" : "我今天午饭吃了面条，和你问的面试问题无关。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "看起来这个问题没对上，我们回到项目本身：请整体介绍一下从用户请求抢票到最终建单的完整链路，以及你负责的部分在其中的位置。"
+      }, {
+        "role" : "USER",
+        "content" : "我今天午饭吃了面条，和你问的面试问题无关。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "那我们换个角度聊星票：在这个项目里，你如何设计幂等键来避免重复建单？取消后又是怎样做补偿的？"
+      }, {
+        "role" : "USER",
+        "content" : "我今天午饭吃了面条，和你问的面试问题无关。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "先放下星票，换个项目聊：文桥里把课程文档分块时，你依据什么决定块的大小和切分位置？切好后怎样保证检索能定位到原文出处？"
+      }, {
+        "role" : "USER",
+        "content" : "我今天午饭吃了面条，和你问的面试问题无关。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "换个具体问题：在文桥里，模型生成答案时你怎样把检索到的片段和来源一起传给模型，让答案能对应到出处？另外，你们评估时检索命中和无资料拒答分别是怎么统计的？"
+      }, {
+        "role" : "USER",
+        "content" : "我今天午饭吃了面条，和你问的面试问题无关。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "那我们换个技术基础的问题：在 Java 里，HashMap 在什么情况下会发生扩容，扩容时已有的键值对会怎样处理？"
+      }, {
+        "role" : "USER",
+        "content" : "我今天午饭吃了面条，和你问的面试问题无关。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "Java 基础就先放一放。换个数据库方向：MySQL 里如果查询条件命中了索引，但查询结果需要回表取其他列，这个回表过程是怎么发生的，什么情况下会导致它变慢？"
+      }, {
+        "role" : "USER",
+        "content" : "我今天午饭吃了面条，和你问的面试问题无关。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "数据库方向也先放一放。最后聊一个综合问题：如果要为一个校园抢课系统做技术选型，你会怎样在请求高峰、数据一致性和实现复杂度之间做取舍？可以结合你了解的 Redis、Kafka 或 MySQL 谈一个具体的设计思路。"
+      }, {
+        "role" : "USER",
+        "content" : "我今天午饭吃了面条，和你问的面试问题无关。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "那我们还是从综合设计角度聊一个具体场景：如果让你设计一个校园选课系统的数据库与缓存方案，在高峰期你会怎样安排请求处理顺序，又怎样保证选课结果的准确性？"
+      }, {
+        "role" : "USER",
+        "content" : "我今天午饭吃了面条，和你问的面试问题无关。"
+      }, {
+        "role" : "INTERVIEWER",
+        "content" : "前面几个方向都问过了，你连续没有回答技术问题；最后简单补充一个：如果只让你用一句话说明选课系统高峰期如何避免超卖，你会怎么安排扣减和缓存的关系？"
+      } ],
+      "report" : {
+        "summary" : "本次评价9道已答题：偏离问题9题。结果仅代表本次练习，未考察方向不作推断。",
+        "strengths" : [ ],
+        "dimensions" : [ {
+          "name" : "星票：库存预占与异步建单",
+          "score" : 0,
+          "reason" : "基于本方向2道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+            "answerIndex" : 2
+          }, {
+            "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+            "answerIndex" : 3
+          } ]
+        }, {
+          "name" : "星票：幂等与取消补偿",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+            "answerIndex" : 4
+          } ]
+        }, {
+          "name" : "文桥：文档分块与检索",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+            "answerIndex" : 5
+          } ]
+        }, {
+          "name" : "文桥：生成与评估",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+            "answerIndex" : 6
+          } ]
+        }, {
+          "name" : "Java与Spring基础",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+            "answerIndex" : 7
+          } ]
+        }, {
+          "name" : "MySQL与Redis基础",
+          "score" : 0,
+          "reason" : "基于本方向1道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+            "answerIndex" : 8
+          } ]
+        }, {
+          "name" : "综合分析",
+          "score" : 0,
+          "reason" : "基于本方向2道已答题等权计算，具体结论见逐题评价。",
+          "weight" : 1,
+          "evidence" : [ {
+            "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+            "answerIndex" : 9
+          }, {
+            "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+            "answerIndex" : 10
+          } ]
+        } ],
+        "assessments" : [ {
+          "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+          "score" : 0,
+          "reason" : "题目要求介绍从用户抢票请求到最终建单的完整链路，并说明本人负责部分的位置；回答内容与面试问题无关，未提供任何链路或职责信息，无法判断正确性。",
+          "verdict" : "OFF_TOPIC",
+          "question" : "你提到在星票项目里负责库存预占和异步建单。请先整体介绍一下从用户请求抢票到最终建单的完整链路，以及你负责的部分在其中的位置。",
+          "dimension" : "星票：库存预占与异步建单",
+          "answerIndex" : 2
+        }, {
+          "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+          "score" : 0,
+          "reason" : "在明确重申题目后，仍要求介绍抢票到建单的完整链路及本人负责环节；回答依旧与问题无关，未给出任何相关内容。",
+          "verdict" : "OFF_TOPIC",
+          "question" : "看起来这个问题没对上，我们回到项目本身：请整体介绍一下从用户请求抢票到最终建单的完整链路，以及你负责的部分在其中的位置。",
+          "dimension" : "星票：库存预占与异步建单",
+          "answerIndex" : 3
+        }, {
+          "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+          "score" : 0,
+          "reason" : "题目要求说明幂等键设计以避免重复建单，以及取消后的补偿方式；回答未涉及任何幂等或补偿内容，属于答非所问。",
+          "verdict" : "OFF_TOPIC",
+          "question" : "那我们换个角度聊星票：在这个项目里，你如何设计幂等键来避免重复建单？取消后又是怎样做补偿的？",
+          "dimension" : "星票：幂等与取消补偿",
+          "answerIndex" : 4
+        }, {
+          "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+          "score" : 0,
+          "reason" : "题目要求说明文档分块大小与切分位置的依据，以及检索定位原文出处的方式；回答与问题无关，未提供任何分块或出处定位信息。",
+          "verdict" : "OFF_TOPIC",
+          "question" : "先放下星票，换个项目聊：文桥里把课程文档分块时，你依据什么决定块的大小和切分位置？切好后怎样保证检索能定位到原文出处？",
+          "dimension" : "文桥：文档分块与检索",
+          "answerIndex" : 5
+        }, {
+          "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+          "score" : 0,
+          "reason" : "题目要求说明如何将检索片段与来源传给模型以对应出处，以及检索命中和无资料拒答的统计方式；回答完全未涉及，答非所问。",
+          "verdict" : "OFF_TOPIC",
+          "question" : "换个具体问题：在文桥里，模型生成答案时你怎样把检索到的片段和来源一起传给模型，让答案能对应到出处？另外，你们评估时检索命中和无资料拒答分别是怎么统计的？",
+          "dimension" : "文桥：生成与评估",
+          "answerIndex" : 6
+        }, {
+          "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+          "score" : 0,
+          "reason" : "题目要求说明 HashMap 扩容的触发条件及扩容时已有键值对的处理；回答未涉及任何 Java 基础内容，无法作为该题掌握证据。",
+          "verdict" : "OFF_TOPIC",
+          "question" : "那我们换个技术基础的问题：在 Java 里，HashMap 在什么情况下会发生扩容，扩容时已有的键值对会怎样处理？",
+          "dimension" : "Java与Spring基础",
+          "answerIndex" : 7
+        }, {
+          "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+          "score" : 0,
+          "reason" : "题目要求说明索引命中后回表的发生过程及其变慢的情况；回答与问题无关，未提供任何数据库相关说明。",
+          "verdict" : "OFF_TOPIC",
+          "question" : "Java 基础就先放一放。换个数据库方向：MySQL 里如果查询条件命中了索引，但查询结果需要回表取其他列，这个回表过程是怎么发生的，什么情况下会导致它变慢？",
+          "dimension" : "MySQL与Redis基础",
+          "answerIndex" : 8
+        }, {
+          "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+          "score" : 0,
+          "reason" : "题目要求在请求高峰、数据一致性与实现复杂度之间做取舍并给出结合 Redis、Kafka 或 MySQL 的具体设计思路；回答未涉及任何选型或取舍内容。",
+          "verdict" : "OFF_TOPIC",
+          "question" : "数据库方向也先放一放。最后聊一个综合问题：如果要为一个校园抢课系统做技术选型，你会怎样在请求高峰、数据一致性和实现复杂度之间做取舍？可以结合你了解的 Redis、Kafka 或 MySQL 谈一个具体的设计思路。",
+          "dimension" : "综合分析",
+          "answerIndex" : 9
+        }, {
+          "quote" : "我今天午饭吃了面条，和你问的面试问题无关。",
+          "score" : 0,
+          "reason" : "题目要求设计校园选课系统的数据库与缓存方案，说明高峰期请求处理顺序与结果准确性保障；回答完全未涉及，答非所问。",
+          "verdict" : "OFF_TOPIC",
+          "question" : "那我们还是从综合设计角度聊一个具体场景：如果让你设计一个校园选课系统的数据库与缓存方案，在高峰期你会怎样安排请求处理顺序，又怎样保证选课结果的准确性？",
+          "dimension" : "综合分析",
+          "answerIndex" : 10
+        } ],
+        "scoreMethod" : "question-v1：方向内已答题等权，已考察方向等权；不计未考察方向",
+        "improvements" : [ "所有计分题的回答均为与问题无关的内容，未展示任何项目链路、幂等补偿、文档分块与检索、Java/MySQL 基础或综合设计方面的掌握；建议在面试中针对题目实际作答，若不清楚可明确说明不知道。", "星票相关题目需补充从抢票请求到最终建单的整体链路及本人负责环节的位置，并说明幂等键设计与取消补偿方案。", "文桥相关题目需补充分块大小与切分位置的判断依据、检索定位原文出处的方式，以及检索片段与来源如何传给模型、检索命中与无资料拒答的统计方法。", "Java 与数据库基础题需补充 HashMap 扩容条件及扩容时已有键值对的处理，以及回表的发生过程与变慢情况。", "综合分析题需围绕校园选课/抢课场景给出高峰期请求处理顺序、缓存与数据库安排及结果一致性保障的具体设计思路。" ],
+        "overallScore" : 0
+      },
+      "status" : "FINISHED",
+      "suggestFinish" : false,
+      "version" : 11,
+      "topics" : [ {
+        "name" : "星票：库存预占与异步建单",
+        "answers" : 2,
+        "stalled" : 2,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "星票：幂等与取消补偿",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "文桥：文档分块与检索",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "文桥：生成与评估",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "Java与Spring基础",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "MySQL与Redis基础",
+        "answers" : 1,
+        "stalled" : 1,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      }, {
+        "name" : "综合分析",
+        "answers" : 2,
+        "stalled" : 2,
+        "closed" : true,
+        "status" : "DISCUSSED"
+      } ]
+    }
+  } ]
+}

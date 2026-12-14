@@ -1,0 +1,11 @@
+# 本机配置包含数据库密码和模型 API Key
+src/main/resources/application-local.yml
+
+# IDEA 配置和构建产物
+.idea/
+*.iml
+target/
+*.log
+.env
+.env.*
+!.env.example

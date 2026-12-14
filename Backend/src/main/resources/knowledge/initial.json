@@ -1,0 +1,754 @@
+[
+  {
+    "job": "Java 后端开发",
+    "title": "Java HashMap API",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html",
+    "questions": [
+      "HashMap 的容量、负载因子和 rehash 是什么关系？",
+      "HashMap 为什么不能直接用于多线程写入？"
+    ],
+    "content": "HashMap 使用哈希表保存键值映射，允许 null 键和值，不保证遍历顺序且不提供线程安全。默认负载因子是 0.75，元素数量超过容量与负载因子的乘积时会重建更大的桶表。容量设置过大也会增加遍历成本。多个线程执行结构修改需要同步；不能把 fail-fast 迭代器当成并发正确性保证。考察时区分键的 hashCode、equals、碰撞处理与扩容成本。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Java ArrayList",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html",
+    "questions": [
+      "动态数组什么时候需要复制已有元素？",
+      "ArrayList 的随机访问、尾部追加和任意位置删除的代价是什么？"
+    ],
+    "content": "ArrayList 是可扩容数组，get、set 按下标访问通常为常数时间，末尾 add 为均摊常数时间；中间插入或删除需要移动后续元素，通常为线性时间。扩容需要复制数组，预估容量可减少扩容，但 API 不承诺固定增长倍数。并发结构修改需要外部同步，迭代器的 fail-fast 不能代替同步。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Java ConcurrentHashMap",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
+    "questions": [
+      "并发 Map 的单次安全操作能否保证先查后改的整体安全？",
+      "compute 和 putIfAbsent 解决什么问题？"
+    ],
+    "content": "ConcurrentHashMap 的检索通常不加锁，更新支持并发，但不允许 null 键和值。单次线程安全调用不代表 get 后再 put 的复合操作原子；按需使用 putIfAbsent、compute 或 merge。compute 的计算应短小，避免在计算中递归更新相关映射。size、isEmpty 等在并发修改时只反映瞬时状态，不应作为库存或唯一性判断的最终依据。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Java ThreadLocal",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ThreadLocal.html",
+    "questions": [
+      "工作线程复用时，上一个请求的数据为什么会留下来？",
+      "ThreadLocal 变量能直接跨线程传递吗？"
+    ],
+    "content": "ThreadLocal 为每个线程保存独立变量，不是多个线程之间共享或传递数据的机制。在线程池中线程会被复用，任务结束后应在 finally 中 remove 请求级数据，避免用户信息串到后续任务及不必要的对象保留。切换线程后不能假定仍能取得原线程的值，需要明确传递上下文。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Java equals 与 hashCode",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
+    "questions": [
+      "为什么重写对象相等判断还要重写哈希函数？",
+      "哈希集合中两个不同对象如何判断重复？"
+    ],
+    "content": "equals 表示对象的逻辑相等关系；两个对象 equals 相等时必须具有相同 hashCode，相同 hashCode 不代表 equals 相等。重写 equals 通常也要重写 hashCode。用于哈希集合键的相等性相关状态若在插入后改变，可能导致查找失败；HashMap 与 HashSet 的去重判断不能仅依靠哈希值。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Java 动态代理",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/Proxy.html",
+    "questions": [
+      "运行时接口代理怎样把方法调用交给 InvocationHandler？",
+      "代理对象与被代理目标有什么区别？"
+    ],
+    "content": "JDK 动态代理在运行时创建实现指定接口的代理类，接口方法调用分派给 InvocationHandler.invoke，处理器拿到代理对象、Method 和参数，可在调用目标前后加入通用行为。代理对象与真实目标要区分：目标内部 this 调用通常不会重新经过外部代理。JDK Proxy 面向接口；Spring 也可通过 CGLIB 为类创建子类代理。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Java 线程池与拒绝策略",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+    "questions": [
+      "任务队列很长，增加线程池上限为何仍不扩容？",
+      "线程池饱和时应该报错、阻塞还是由调用者执行？"
+    ],
+    "content": "ThreadPoolExecutor 先在运行线程数小于 corePoolSize 时创建线程；达到核心数后优先入队；队列放不下时才继续创建线程直到 maximumPoolSize，再饱和则拒绝。无界队列可能积压任务，maximumPoolSize 不一定发挥预期作用。AbortPolicy 抛异常，CallerRunsPolicy 由提交线程执行以形成反馈；丢弃策略需评估业务可接受性。容量设计应结合任务耗时、阻塞比例和下游承载能力。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Java 异步编排与超时",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+    "questions": [
+      "多个独立任务怎样并发执行再合并结果？",
+      "Future 超时或取消是否等于网络调用已经停止？"
+    ],
+    "content": "CompletableFuture 可组合独立异步任务；thenCompose 连接有依赖的阶段，thenCombine 合并两个结果。未显式指定执行器的异步操作通常使用公共线程池，阻塞任务应明确隔离与容量。orTimeout 使 Future 超时异常完成，并不保证底层 HTTP 或数据库操作停止；cancel 也不能当成可靠地杀死业务线程。必须同时设置具体客户端超时及清理逻辑。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Java 线程中断",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html",
+    "questions": [
+      "如何让一个正在运行的 Java 任务安全退出？",
+      "interrupt 与强制终止线程的区别是什么？"
+    ],
+    "content": "interrupt 是协作式中断请求，不是强制杀线程。sleep、wait、join 等可通过 InterruptedException 响应，普通业务代码需主动检查状态；外部数据库或网络调用能否取消取决于对应 API 和超时设置。Thread.stop 不安全，不能依靠杀线程保证事务回滚或 Redis 锁释放。业务应设计超时、取消检查和 finally 资源清理，避免吞掉中断。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Java 内存可见性与同步",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
+    "questions": [
+      "volatile 修饰计数器是否就能安全自增？",
+      "可见性、原子性和 happens-before 如何区分？"
+    ],
+    "content": "happens-before 描述线程之间写入结果的可见性。volatile 写与后续读取、同一监视器解锁与后续加锁等能建立相应关系，但可见性不等于复合操作原子性。count++ 包含读、计算、写，单靠 volatile 仍会丢失更新；可按需求使用 synchronized、锁或原子类。线程安全还需考虑多个字段共同维护的不变量。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Spring Bean 生命周期",
+    "source": "https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html",
+    "questions": [
+      "Spring 从创建 Bean 到初始化完成会经过哪些回调？",
+      "Bean 后处理器和 AOP 代理有什么联系？"
+    ],
+    "content": "Bean 在实例化和属性设置后执行初始化回调，可使用 PostConstruct、InitializingBean.afterPropertiesSet 或自定义 init 方法。BeanPostProcessor 可在初始化前后处理实例，AOP 代理通常在后处理阶段形成。销毁可使用 PreDestroy 或 destroy 方法。不要在初始化期间假定自身事务代理已准备好；生命周期回调、依赖循环和代理调用需要分别分析。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Spring AOP 概念",
+    "source": "https://docs.spring.io/spring-framework/reference/core/aop/introduction-defn.html",
+    "questions": [
+      "切面、切点、连接点和通知分别是什么？",
+      "环绕通知捕获异常后应该怎样处理？"
+    ],
+    "content": "AOP 将日志、鉴权、事务等横切逻辑组织成切面。Spring AOP 的连接点是方法执行，切点描述匹配条件，通知定义匹配前后或异常时执行的动作。环绕通知需要明确是否调用 proceed 及异常是否继续抛出。理解目标对象、代理对象和实际调用路径，比只记注解名称更重要。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Spring AOP 代理边界",
+    "source": "https://docs.spring.io/spring-framework/reference/core/aop/proxying.html",
+    "questions": [
+      "对象内部的方法互相调用为什么没有触发日志切面？",
+      "同类自调用和 final 方法对 AOP 有什么限制？"
+    ],
+    "content": "Spring AOP 可使用 JDK 接口代理或 CGLIB 子类代理。CGLIB 不能继承 final 类，不能覆盖 final 或 private 方法，因此这些方法无法通过子类覆盖实现通知；该限制不能不加区分地套在所有接口代理场景。目标内部 this 调用绕过外部代理，通常不会触发新的通知，应通过职责拆分等方式调整调用路径。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Spring 声明式事务",
+    "source": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html",
+    "questions": [
+      "同一类里的 this 调用为什么不能开启新的事务配置？",
+      "异步线程里能否直接复用调用方的事务？"
+    ],
+    "content": "Transactional 默认通过代理拦截外部方法调用。目标内部 this 调用事务方法不经过代理，不能单独触发被调用方法配置的事务；若外部方法已有事务，内部数据库操作仍可能处于该已有事务中。事务上下文通常绑定当前执行线程，切换到新线程不会自动继承。评估事务是否生效要结合 Bean 管理、调用路径、事务管理器与传播配置。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Spring 事务传播",
+    "source": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html",
+    "questions": [
+      "内层异常已经被外层捕获，为什么最后提交仍然回滚？",
+      "REQUIRED、REQUIRES_NEW 和 NESTED 的物理事务是否相同？"
+    ],
+    "content": "REQUIRED 在已有事务中加入同一物理事务，逻辑事务范围可分别设置 rollback-only。内层经代理抛出符合回滚规则的异常后，即使外层 catch，事务仍可能被标记只回滚，外层提交时发生 UnexpectedRollbackException；不是先独立提交或回滚一个内层物理事务。REQUIRES_NEW 挂起外层并使用独立物理事务，需额外连接。NESTED 通常利用同一事务的保存点，是否支持取决于事务管理器。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Spring 事务回滚规则",
+    "source": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html",
+    "questions": [
+      "受检异常与运行时异常的默认回滚规则有什么区别？",
+      "业务方法吞掉异常后事务为什么可能提交？"
+    ],
+    "content": "默认配置下 RuntimeException 与 Error 触发声明式事务回滚，受检异常默认不回滚，可通过 rollbackFor 等规则调整。异常在方法内被吞掉并正常返回时，事务拦截器不一定感知业务失败。重新抛出不同异常需结合最终异常类型、回滚规则及 rollback-only 状态判断。无需为了事务固定套一层无意义 try-catch。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Spring 缓存读写与失效",
+    "source": "https://docs.spring.io/spring-framework/reference/integration/cache/annotations.html",
+    "questions": [
+      "CacheEvict 执行后数据库事务一定已经提交了吗？",
+      "Cacheable、CachePut 和缓存删除分别用于什么场景？"
+    ],
+    "content": "Cacheable 允许命中缓存时跳过方法执行，CachePut 仍执行方法并写入结果，CacheEvict 清理指定缓存。CacheEvict 默认在方法成功返回后清理，beforeInvocation 改为调用前执行；方法返回与外层事务真正提交不是同一个时点，不能仅靠注解顺序宣称数据库与缓存强一致。设计数据库更新后失效缓存时，还需考虑事务提交、失效重试、并发回填和 TTL。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "MySQL 联合索引",
+    "source": "https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html",
+    "questions": [
+      "多列索引为什么需要考虑前导列和条件顺序？",
+      "没有完整使用联合索引等于完全不走索引吗？"
+    ],
+    "content": "联合索引 (a,b,c) 可支持 a、(a,b)、(a,b,c) 这些最左前缀。跳过前导列不等于绝对不可能使用该索引，但可能只能扫描或依赖特定优化，不能与高效定位混为一谈。条件、排序、选择性和查询所需列共同影响优化器选择；用 EXPLAIN 验证实际访问方式，避免简单背诵索引必失效。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "MySQL 事务隔离",
+    "source": "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html",
+    "questions": [
+      "RC 和 RR 的快照生成时机有什么不同？",
+      "快照读与锁定读在隔离级别下怎样表现？"
+    ],
+    "content": "InnoDB 支持 READ UNCOMMITTED、READ COMMITTED、REPEATABLE READ、SERIALIZABLE，默认 REPEATABLE READ。RR 下普通一致性读通常使用事务首次一致性读建立的快照，RC 下每次一致性读建立新快照。普通快照读与 UPDATE、锁定读的访问规则不同，不能只凭隔离级别名称判断所有语句会读什么或加什么锁。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "MySQL 执行计划",
+    "source": "https://dev.mysql.com/doc/refman/8.4/en/explain.html",
+    "questions": [
+      "如何检查查询实际扫描行数、耗时与循环次数？",
+      "优化器估算与 EXPLAIN ANALYZE 的实际结果有什么区别？"
+    ],
+    "content": "EXPLAIN 展示优化器选择的访问路径、索引、预估行数及连接信息。EXPLAIN ANALYZE 会实际执行所支持的语句并报告时间、实际行数和循环次数，可用于对比估算与实际；操作前需确认语句影响及环境。检查是否全表扫描、回表、排序和相关子查询重复执行，并结合慢日志与真实数据分布分析，不能只用一次耗时下结论。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "MySQL 锁与索引范围",
+    "source": "https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html",
+    "questions": [
+      "为什么同场次订单会竞争同一条记录锁？",
+      "普通查询、锁定读和范围更新分别锁哪些数据？"
+    ],
+    "content": "InnoDB 对索引记录加锁，UPDATE、DELETE 和锁定读的锁范围受索引、条件与隔离级别影响。普通 SELECT 通常是一致性非锁定读，SERIALIZABLE 等场景例外。SELECT FOR UPDATE 会提前占有相应锁，并在事务结束时释放；范围扫描可能涉及间隙锁或 next-key lock。缺少合适索引会扩大扫描及加锁范围。条件原子更新仍会竞争同一热点行的锁，应缩短事务持锁时间。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "MySQL MVCC 一致性读",
+    "source": "https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html",
+    "questions": [
+      "不阻塞并发更新时为什么还能读到一致的旧数据？",
+      "事务自己写过的数据能否通过快照读看到？"
+    ],
+    "content": "InnoDB 利用多版本信息为一致性读提供快照，读取可见版本而不是等待所有并发更新结束。当前事务自己的先前修改对自己可见。RR 与 RC 建立快照的时机不同；UPDATE、DELETE、锁定读不能当成普通快照读推导。MVCC 减少读写冲突，不代替唯一约束、条件更新或写冲突处理。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "MySQL 死锁处理",
+    "source": "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html",
+    "questions": [
+      "事务发生死锁后，是重试当前 SQL 还是整个业务事务？",
+      "怎样减少多个事务互相等待锁的情况？"
+    ],
+    "content": "死锁可能出现在多个事务以不同顺序获取锁时，即使单条语句也可能触发。InnoDB 检测死锁后会回滚选中的事务，应用需要准备重试整个事务，并限制次数和保证业务幂等。统一访问顺序、缩短事务、建立合适索引可减少概率。死锁与普通锁等待超时不是同一问题，不能盲目增加等待时间。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "MySQL 条件更新与库存",
+    "source": "https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html",
+    "questions": [
+      "数据库并发扣库存怎样用更新条件避免扣成负数？",
+      "受影响行数为零时能否认为库存扣减成功？"
+    ],
+    "content": "对共享计数先普通查询再按旧值写入，可能发生并发覆盖。库存可设计成 UPDATE ... SET stock=stock-? WHERE id=? AND stock>=?，通过受影响行数判断是否扣减成功，参数数量须合法且业务相关写入纳入同一事务。条件更新依然需要获得记录锁，并通常持有到事务结束。Redis 预占成功不能替代数据库最终约束与失败补偿。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "MySQL 锁等待定位",
+    "source": "https://dev.mysql.com/doc/refman/8.4/en/performance-schema-lock-tables.html",
+    "questions": [
+      "怎样找到数据库中等待锁的 SQL 和阻塞它的事务？",
+      "仅看到消息堆积为什么不能证明存在数据库锁竞争？"
+    ],
+    "content": "Performance Schema 的 data_locks 展示已持有和申请中的数据锁，data_lock_waits 展示等待者与阻塞者关系，可结合线程、事务与 SQL 定位热点行。Kafka 积压只能说明消费落后，不能单独证明数据库行锁竞争；需要同时观察消费者处理耗时、数据库锁等待和吞吐，以及相同条件下的优化前后结果。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Redis 事务与脚本",
+    "source": "https://redis.io/docs/latest/develop/using-commands/transactions/",
+    "questions": [
+      "MULTI EXEC 中一条命令出错，其他成功命令会自动撤销吗？",
+      "Redis 原子执行能不能保证多个外部系统一起成功？"
+    ],
+    "content": "MULTI 将命令排队，EXEC 顺序执行，执行过程中其他客户端命令不会插入。WATCH 监视键变化，可实现乐观检查；执行阶段某个命令出错不会像关系数据库事务一样自动回滚已成功命令。Redis 事务原子执行范围局限于 Redis，不能保证 Redis 与 MySQL 或 Kafka 同时成功，需要明确补偿和最终一致性设计。Lua 的执行语义需另看脚本文档。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Redis Lua 原子预占",
+    "source": "https://redis.io/docs/latest/develop/programmability/eval-intro/",
+    "questions": [
+      "服务端脚本把资格检查和扣库存一起执行，报错后会回滚先前写入吗？",
+      "Lua 预占完成但数据库或消息发送失败，该怎样补偿？"
+    ],
+    "content": "Lua 在 Redis 服务端执行，脚本期间其他活动被阻塞，可组合库存判断、库存扣减和资格占用，避免多次网络往返之间的并发插入。脚本应短小，所有前置检查尽量先于写入；脚本出错不等于已经完成的写入自动回滚。原子性只覆盖 Redis，不覆盖后续数据库落单或 Kafka 发送。消息失败或消费者失败时，要设计幂等释放预占资源的补偿。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Redis 分布式锁",
+    "source": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/",
+    "questions": [
+      "锁过期后，旧持有者怎样避免错误删除别人的锁？",
+      "锁释放安全能否保证过期后业务仍然互斥？"
+    ],
+    "content": "可用 SET key uniqueValue NX PX lease 获取带租期的锁；持有者标识应对每次加锁唯一。释放必须原子比较标识再删除，可用 Lua，不能先 GET 再 DEL。租期到期后旧持有者可能仍在执行，安全释放只解决误删，不保证旧业务停止；应结合超时、业务幂等或 fencing 等措施。故障转移与复制延迟也影响锁的互斥保证。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Redisson 看门狗与可重入锁",
+    "source": "https://redisson.pro/docs/data-and-services/locks-and-synchronizers/",
+    "questions": [
+      "业务很慢但是客户端没有退出，看门狗是否还会续租？",
+      "同名锁的不同线程能否像同一线程那样重入？"
+    ],
+    "content": "Redisson RLock 是可重入锁，只能由持有锁的线程解锁。同一线程重入与另一个线程申请同名锁不同，后者需要等待或获取失败，不会因为换了线程就独立获得同一资源。未显式设置 leaseTime 时可用看门狗延长锁有效期，默认 watchdog 超时是 30 秒；显式租期应按 API 约定分析。客户端仍存活时，业务卡住不代表看门狗自动停止，不能将续期机制当成业务超时兜底。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Redis 持久化",
+    "source": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+    "questions": [
+      "RDB 快照和 AOF 命令日志如何权衡恢复和数据安全？",
+      "AOF 每秒刷盘能否承诺完全不丢数据？"
+    ],
+    "content": "RDB 保存时间点快照，恢复紧凑但可能丢失最近一次快照后的写入。AOF 记录写操作，可配置 fsync 策略，everysec 通常在性能和丢失窗口间折中，不能承诺零丢失。重写压缩 AOF 体积，与命令执行是否成功不是一个概念。持久化不是备份替代品，也不直接保证主从切换不丢数据。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Redis 主从复制与一致性",
+    "source": "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/",
+    "questions": [
+      "主节点写入已成功，切换到副本时为什么仍可能丢失？",
+      "WAIT 等待副本是否让 Redis 变成强一致系统？"
+    ],
+    "content": "Redis 默认使用异步主从复制；主节点确认成功时，副本未必已持久保存该写入，故障切换存在数据丢失窗口。WAIT 可等待副本确认以提高安全性，但不能把系统变成强一致的 CP 系统，也不能保证任何故障下都不丢数据。初始全量同步与后续增量复制解决不同阶段的数据同步。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Redis Sentinel 故障转移",
+    "source": "https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/",
+    "questions": [
+      "哨兵的下线判定 quorum 与选举授权的多数票如何区分？",
+      "Sentinel 自动切主和数据分片有什么不同？"
+    ],
+    "content": "Sentinel 用于监控主从、判断故障并协调自动切换，不提供数据分片。quorum 用于判定主节点客观下线，实际执行故障转移还需要多数 Sentinel 授权。切换后客户端需发现新主节点；异步复制仍可能丢失已确认写入，不能因部署哨兵就宣称强一致。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Redis Cluster 分片",
+    "source": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
+    "questions": [
+      "集群里多键 Lua 返回 CROSSSLOT 时如何让键落在同槽？",
+      "hash tag、哈希槽、MOVED 和 ASK 分别有什么用途？"
+    ],
+    "content": "Redis Cluster 将键空间划为 16384 个哈希槽，槽分配给主节点并由副本提供故障恢复。多键操作和 Lua 涉及的键通常需要位于同一槽，可用 hash tag 对齐，但将过多键绑定同一标签也会造成热点。客户端需要处理 MOVED、ASK 等重定向。分片增加总容量，不会自动消除单个热点键的瓶颈。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Redis 过期与内存淘汰",
+    "source": "https://redis.io/docs/latest/develop/reference/eviction/",
+    "questions": [
+      "key 的 TTL 还没到为何却被内存淘汰删除？",
+      "LRU、LFU 和只淘汰设置过期时间的键如何选择？"
+    ],
+    "content": "maxmemory 限制达到后 Redis 按淘汰策略回收键或拒绝写入。allkeys-lru、allkeys-lfu 与 volatile 系列的候选范围不同，volatile 仅针对设置了过期时间的键。TTL 到期与内存压力触发的淘汰不是同一机制。库存、资格、幂等状态等关键数据若与普通缓存混放，需要评估被淘汰后的业务行为，不能默认缓存永远存在。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Redis Cache-Aside 更新",
+    "source": "https://redis.io/learn/howtos/solutions/microservices/caching",
+    "questions": [
+      "查不到缓存再回源数据库，修改时失效缓存是否就强一致了？",
+      "数据库提交与缓存删除、并发回填应该怎样协调？"
+    ],
+    "content": "Cache-Aside 查询先读缓存，未命中再查持久存储并回填；缓存是加速层，数据库承担持久数据来源。更新流程可以采用数据库提交后失效缓存，让后续查询重建；这是应用设计选择，仍需处理删除失败、并发旧值回填及 TTL 等边界，不能宣称天然强一致。请求热点回源、穿透与大面积过期需要按场景另行保护。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Kafka 消费者与分区",
+    "source": "https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html",
+    "questions": [
+      "业务完成与消费位点提交之间崩溃为什么会重复处理？",
+      "消费者数量超过分区数能否继续提高并行消费？"
+    ],
+    "content": "消费者组内一个分区在同一时刻分配给一个消费者，增加消费者数超过分区数不会增加这些分区的消费并行度。position 是当前读取位置，committed offset 是恢复时的进度，提交值应表示下一条待消费记录。处理业务后再提交可避免提前跳过，但提交前崩溃会重复处理，因此数据库仍需业务幂等。消费者 poll 与处理时间还需符合组管理要求。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Kafka 消息键与分区",
+    "source": "https://kafka.apache.org/41/configuration/producer-configs/",
+    "questions": [
+      "把相同场次消息路由到一个分区有什么收益与代价？",
+      "同一个 key 在扩分区后是否还会进入原分区？"
+    ],
+    "content": "默认按键选择分区的配置下，有 key 的记录使用 key 哈希定位分区；相同 key、相同分区数及一致分区策略通常进入同一分区。以 sessionId 聚合同场次消息可减少组内不同分区消费者争抢同一库存行，但会形成热点分区并限制该场次并行度；不代表一个分区对应一个数据库。分区数量或策略改变时，不能无条件承诺同 key 历史消息仍在同一分区。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Kafka 生产者可靠性",
+    "source": "https://kafka.apache.org/41/configuration/producer-configs/#enable.idempotence",
+    "questions": [
+      "生产端重试、acks 与幂等配置怎样影响可靠投递？",
+      "消息发送幂等是否保证外部数据库只更新一次？"
+    ],
+    "content": "acks=all 等待当前 ISR 的确认；enable.idempotence 配合所需配置抑制生产者重试导致的重复写入，相关约束包括 acks=all、retries 大于零及 max.in.flight.requests.per.connection 不超过 5。生产者重试与发送超时需结合 delivery.timeout.ms 分析；错误不一定能说明消息从未写入。生产者幂等不自动保证消费者对外部数据库只执行一次。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Kafka 副本与 ISR",
+    "source": "https://kafka.apache.org/41/design/design/",
+    "questions": [
+      "同步副本减少时，写入确认和最少副本数怎样共同生效？",
+      "Leader 故障后怎样在可用性与数据安全之间权衡？"
+    ],
+    "content": "分区 Leader 接收读写，Follower 复制日志，ISR 维护符合追赶要求的同步副本集合。acks=all 与 min.insync.replicas 共同约束写入可用性：ISR 低于最小要求时相应写入会失败。副本数量、ISR 大小与所需确认不能混为一谈；允许不在同步集合的副本接任可能以数据安全换取可用性。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Kafka 保留策略与消费位点",
+    "source": "https://kafka.apache.org/41/configuration/topic-configs/",
+    "questions": [
+      "旧日志清理后分区 offset 是否会重新从头编号？",
+      "消费者还没处理的消息会不会被保留策略清理？"
+    ],
+    "content": "采用 delete 清理策略的主题可按 retention.ms 和 retention.bytes 清理旧日志，通常以日志分段为单位并受检查周期影响，不是所有消息恰好满七天立即删除。保留策略独立于消费者是否已经消费。旧消息删除后，分区内 offset 不会从零重新编号；消费位点早于现存日志起点时，需要按配置处理越界并可能丢失尚未处理的历史数据。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "Kafka 消费积压定位",
+    "source": "https://kafka.apache.org/41/operations/monitoring/",
+    "questions": [
+      "入口受理很快但异步落库很慢，应该检查哪些指标？",
+      "消费延迟来自分区热点、重平衡还是数据库，怎样区分？"
+    ],
+    "content": "records-lag-max 等指标帮助观察消费者读取进度落后，但积压本身不能直接定位瓶颈。需结合记录处理耗时、消费速率、分区分配与倾斜、重平衡、数据库连接及锁等待、CPU 和磁盘指标。HTTP 下单受理快只说明入口快，不代表异步订单已落库；同时记录从发送到业务完成的端到端耗时和排空时间。"
+  },
+  {
+    "job": "Java 后端开发",
+    "title": "HTTP 幂等与重试",
+    "source": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2",
+    "questions": [
+      "POST 下单返回网络超时，服务端可能已经成功吗？",
+      "自动重试有副作用的请求时怎样避免重复操作？"
+    ],
+    "content": "HTTP 幂等表示多次相同请求的预期服务端效果与一次相同，和响应内容完全一致不是同一个概念。GET 等安全方法、PUT、DELETE 具有相应幂等语义，POST 不自动具有业务幂等保证。订单接口可设计应用层幂等键，但需要约束键的作用域、请求内容绑定、并发写入和过期策略。网络超时不证明服务端未执行，不能无条件重试有副作用的操作。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Spring AI 工具调用",
+    "source": "https://docs.spring.io/spring-ai/reference/api/tools.html",
+    "questions": [
+      "模型返回一个函数名称和参数，实际是谁去执行这个函数？",
+      "给模型暴露工具时，工具说明和输入参数应该怎样设计？"
+    ],
+    "content": "工具调用由应用定义工具名称、用途及输入结构，模型提出调用请求和参数，应用执行并将结果交回模型。模型不会因此直接获得数据库或接口权限。工具说明应明确适用场景、参数含义和错误结果。考察参考：能区分模型选择工具与后端执行工具，并说明参数校验和执行边界；只提注解或函数名不足以解释完整调用链。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 与工作流选型",
+    "source": "https://www.anthropic.com/research/building-effective-agents",
+    "questions": [
+      "什么情况下使用固定工作流，什么情况下让模型自行决定下一步？",
+      "把几个提示词串起来就一定需要叫作自主 Agent 吗？"
+    ],
+    "content": "固定工作流由代码预先组织处理步骤，Agent 则在执行过程中由模型动态决定过程及工具使用。路径清楚、规则明确的任务可以先使用工作流，开放任务再考虑更自主的编排。Agent 的灵活性通常伴随更多调用、耗时和不确定性。考察参考：结合任务选择最简单可行方案，说明模型决策与后端约束的分工，而不是把 Agent 数量当作质量证明。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 工具循环与停止条件",
+    "source": "https://docs.langchain.com/oss/python/langchain/agents",
+    "questions": [
+      "Agent 不断重复调用同一个工具时怎样结束这次任务？",
+      "模型决定调用工具以后，工具结果怎样参与下一轮决策？"
+    ],
+    "content": "Agent 通常循环进行模型决策、工具执行与结果反馈，直到生成最终结果或满足运行限制。工具响应需与对应调用关联并加入后续上下文。工程设计应同时考虑任务完成、不可恢复错误和调用预算耗尽；相同失败不能无限循环。考察参考：讲清观察结果如何影响下一步，并提出步数、时间或费用边界，不把模型说完成当作外部操作成功的唯一证据。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 图编排与状态推进",
+    "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+    "questions": [
+      "节点、共享状态和条件边分别在 Agent 编排中负责什么？",
+      "模型返回下一步建议后，后端为什么还要校验状态转换？"
+    ],
+    "content": "图编排用状态保存任务数据，节点执行模型或工具操作，边决定下一步；条件边支持分支，结束节点表示流程完成。LangGraph 的递归限制约束一次运行的 super-step 数量，不等同于模型内部推理深度。考察参考：应用应校验允许的状态转换、必需输入与结束条件；并发状态更新需要合并规则或版本控制，不能任由模型改写业务状态。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 检查点与执行恢复",
+    "source": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+    "questions": [
+      "进程重启后，怎样知道 Agent 执行到了哪一步？",
+      "恢复检查点是不是能保证外部工具永远不会重复执行？"
+    ],
+    "content": "检查点按会话线程保存图状态与执行进度，支持中断恢复和历史检查。内存保存器随进程退出丢失，持久化保存器才能跨重启恢复。恢复边界与节点执行方式有关，不能据此保证外部副作用只执行一次。考察参考：区分聊天记录与任务进度，说明会话标识、持久化位置，以及重放节点时如何复用业务幂等键。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 重试与副作用幂等",
+    "source": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+    "questions": [
+      "支付工具调用超时，Agent 可以直接重新支付吗？",
+      "外部操作已成功但响应丢失，恢复任务时应如何处理？"
+    ],
+    "content": "节点可以配置超时、重试和错误处理，但网络超时不能证明外部操作未执行。对支付、发信等副作用，需使用能跨重启复用的业务幂等标识，并确认外部服务支持去重。结果不明时应查询操作状态，而不是盲目重试或补偿。考察参考：区分暂时错误与永久错误，限制重试次数，解释检查点与业务幂等各自解决的问题。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 人工确认与恢复",
+    "source": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+    "questions": [
+      "Agent 准备执行删除或付款时，怎样暂停等待用户确认？",
+      "等待审批后继续执行，为什么不能直接把之前的节点从头重跑？"
+    ],
+    "content": "人工介入可在敏感操作前暂停任务，持久化状态，收到批准、拒绝或修改后的输入再继续。LangGraph 中断节点恢复时会从节点开头重入，因此中断前的副作用要可安全重放或放到独立节点。考察参考：确认应绑定具体操作及参数，过期或参数变化后重新验证；仅在提示词中要求模型询问用户不构成后端审批机制。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 会话记忆与上下文裁剪",
+    "source": "https://docs.langchain.com/oss/python/langchain/short-term-memory",
+    "questions": [
+      "对话越来越长时，为什么不能把所有历史都原样发给模型？",
+      "压缩历史记录时，怎样保留当前任务约束与尚未完成的步骤？"
+    ],
+    "content": "短期记忆通常在同一会话线程中保存消息和任务状态。长历史会增加上下文开销，混入过时信息，也可能超出模型窗口。可以裁剪、摘要并保留近期关键交互；删除工具消息时要保持调用与响应结构完整。考察参考：说明保留哪些事实、限制和待办，摘要不能替代真实业务记录，不同用户与会话的记忆必须隔离。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 长期记忆与隔离",
+    "source": "https://docs.langchain.com/oss/python/langchain/long-term-memory",
+    "questions": [
+      "用户偏好怎样跨会话保留，与当前聊天历史有什么区别？",
+      "长期记忆放进向量库以后，怎样避免取到其他用户的信息？"
+    ],
+    "content": "长期记忆可跨会话保存偏好、事实或经历，短期记忆主要服务当前会话。LangGraph Store 用命名空间与键组织数据；是否跨重启保留取决于具体存储实现，不是使用 Store 名称就自动持久化。考察参考：按用户或租户组织并授权访问，处理过时事实、删除和误记；记忆检索不能绕过业务权限，也不应把模型推测直接当成用户事实。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 多角色协作与上下文边界",
+    "source": "https://docs.langchain.com/oss/python/langchain/multi-agent",
+    "questions": [
+      "多个 Agent 分工时，哪些上下文应该共享，哪些应该单独保留？",
+      "多 Agent 一定比一个 Agent 更快、更准确吗？"
+    ],
+    "content": "多 Agent 可以按专业分工、上下文管理或独立子任务组织。协调者调用子 Agent 与将对话移交给另一 Agent 是不同协作方式。独立任务可并行，但有依赖的任务仍需等待，通信和汇总也增加开销。考察参考：说明职责边界、输入输出和失败处理，并以同一任务的成功率、延迟及成本比较单 Agent 基线，不预设多角色必然更好。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "MCP 工具发现与调用",
+    "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "questions": [
+      "MCP 中客户端怎样发现可用工具并传入参数？",
+      "MCP 工具返回执行错误，与协议请求失败有什么区别？"
+    ],
+    "content": "MCP Server 声明工具能力，客户端通过 tools/list 发现工具及输入结构，通过 tools/call 请求执行。工具执行失败可以作为结果中的 isError 返回，与协议层错误区分。协议统一交互方式，并不赋予模型无限权限或保证业务正确。考察参考：区分模型、宿主应用、客户端与服务端职责，解释 schema、调用结果和出错后如何决定下一步。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "MCP Resources 与工具区别",
+    "source": "https://modelcontextprotocol.io/specification/2025-11-25/server/resources",
+    "questions": [
+      "MCP Resource 提供的内容，与执行一个 Tool 有什么区别？",
+      "文件或数据库结构怎样作为 MCP 上下文提供给客户端？"
+    ],
+    "content": "MCP Resources 用 URI 标识文件、数据库结构等上下文，宿主应用决定如何读取并纳入模型输入。Tool 描述可执行能力，Resource 描述可读取内容；具体交互方式仍由实现选择。考察参考：能按读取上下文与执行动作解释两者，理解资源发现、读取和权限边界，不把 Resource 误认为向量数据库或自动常驻模型记忆。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "MCP 授权与服务端安全",
+    "source": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+    "questions": [
+      "MCP 代理可以直接把收到的 Token 转发给任意下游服务吗？",
+      "连接外部 MCP 服务时，怎样控制权限和服务器地址范围？"
+    ],
+    "content": "MCP 接入仍需要验证授权对象、权限范围与请求目的地，不能把客户端提供的令牌不加验证地透传给下游。远程地址和重定向需要考虑 SSRF，启动本地服务要防止恶意命令或配置。考察参考：使用最小权限、受控目标和服务端授权，不将模型工具选择或工具说明中的安全标记当作用户已经授权的依据。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 调用链与耗时观测",
+    "source": "https://docs.spring.io/spring-ai/reference/observability/index.html",
+    "questions": [
+      "Agent 一次任务很慢，怎样区分模型、检索与工具的耗时？",
+      "怎样记录调用链，又避免把用户简历和密钥写进日志？"
+    ],
+    "content": "可观测性需要串起模型、检索、工具和编排步骤，记录耗时、调用次数、Token 用量及错误类型。Spring AI 对相关组件提供指标与追踪支持，提示词和生成正文默认不导出，避免敏感信息泄露。考察参考：按步骤定位关键路径，区分首字延迟与任务完成时间，日志使用脱敏标识，不能仅凭某一接口快就认定整体任务快。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 任务效果评估",
+    "source": "https://docs.langchain.com/langsmith/evaluation",
+    "questions": [
+      "怎样验证 Agent 确实完成任务，而不只看最后回答是否通顺？",
+      "修改提示词或编排后，用什么固定样本检查是否退化？"
+    ],
+    "content": "离线评估用固定数据与标准比较版本，线上评估抽查真实任务，失败案例可沉淀为回归样本。评价可组合代码规则、人工审阅和模型裁判，不能把裁判结果直接当作事实。考察参考：同时检查最终业务结果、工具调用与权限约束，以及耗时和成本；固定任务、输入与工具环境，多次运行观察波动，区分开发样本与独立评估集。"
+  },
+  {
+    "job": "Agent 应用开发",
+    "title": "Agent 工具运行上下文与身份",
+    "source": "https://docs.langchain.com/oss/python/langchain/tools",
+    "questions": [
+      "工具需要当前用户身份时，应该让模型自己填写 userId 吗？",
+      "工具的可见参数与应用注入的运行上下文应怎样区分？"
+    ],
+    "content": "工具可接收模型生成的业务参数，也可由运行时注入可信上下文，例如已认证身份、状态和存储句柄。LangChain 的 runtime 参数对模型隐藏。考察参考：用户身份从后端会话或认证信息取得，工具执行时校验数据归属；隐藏参数减少模型填错或伪造的机会，但不能替代实际授权检查，不能信任用户文本或模型提供的 userId。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "Spring AI 检索增强生成",
+    "source": "https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html",
+    "questions": [
+      "RAG 从用户提问到生成带来源的答案经过哪些步骤？",
+      "没有检索到足够相关的资料时，应该继续拼凑答案吗？"
+    ],
+    "content": "RAG 在生成前检索外部知识，将相关正文和来源作为模型上下文；它不修改模型权重。可将查询处理、检索、上下文整理和生成拆开，并设置相似度阈值、数量与元数据过滤。考察参考：讲清离线入库与在线查询两条链路，解释无相关资料时澄清或说明证据不足；检索成功及带引用不等于答案一定正确。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "RAG 文档清洗与分块",
+    "source": "https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html",
+    "questions": [
+      "文档分块太大或太小，分别会怎样影响检索和回答？",
+      "PDF 提取出页眉、乱码和断行，应该在向量化前怎样处理？"
+    ],
+    "content": "入库可按读取、转换、写入组织：先提取与清洗文本，再按段落或 Token 分块并保留来源元数据，最后生成向量写入存储。块过小可能割裂语义，过大会混入无关内容并占用上下文。考察参考：按文档结构选择块大小与适量重叠，处理表格、页眉和 OCR 噪声，使用实际检索样本验证，不把某个固定分块长度当成通用最优值。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "Embedding 语义空间与模型更换",
+    "source": "https://docs.spring.io/spring-ai/reference/api/embeddings.html",
+    "questions": [
+      "两个 Embedding 模型输出维度一样，能直接混在一起检索吗？",
+      "对话模型与 Embedding 模型分别在知识问答中负责什么？"
+    ],
+    "content": "Embedding 将文本等输入映射为浮点向量，用向量距离表示相似关系；对话模型负责依据输入生成内容。查询与文档应使用兼容的模型与配置，同为 1024 维并不证明来自同一语义空间。考察参考：替换 Embedding 模型时重新编码文档并验证召回，必要时建立新集合切换；维度变大或相似度高不自动代表更准确。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "Qdrant 集合与向量配置",
+    "source": "https://qdrant.tech/documentation/manage-data/collections/",
+    "questions": [
+      "向量库的集合需要提前确定哪些向量参数？",
+      "更换 Embedding 维度以后，原集合还能直接写入吗？"
+    ],
+    "content": "Qdrant 集合包含带 payload 的向量点，同一向量配置要求相同维度与距离度量；命名向量可在一个点中管理不同向量配置。正文、岗位和来源可保存在 payload。考察参考：创建时匹配 Embedding 的维度与度量，区分向量配置和业务元数据；更换模型或配置时设计重建、验证和切换步骤，不只修改应用中的维度数字。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "RAG 元数据过滤与访问隔离",
+    "source": "https://qdrant.tech/documentation/search/filtering/",
+    "questions": [
+      "同一个向量库保存多个岗位或租户，怎样限制搜索范围？",
+      "把租户名称写在问题里，是否就能防止跨租户检索？"
+    ],
+    "content": "元数据过滤通过 payload 的精确匹配、范围及组合条件限制候选，must 表示全部条件需满足。企业内部知识库中，可将不同公司或组织映射为租户，用 tenantId 过滤，只搜索当前公司的文档；岗位、文档版本也可作过滤字段。考察参考：后端从已认证身份解析授权范围，约束每条检索路径；把公司名称拼进自然语言查询只影响相关性，不能替代访问控制。岗位主题过滤与个人资料的用户隔离应分开设计。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "RAG 混合检索与重排",
+    "source": "https://qdrant.tech/documentation/search/hybrid-queries/",
+    "questions": [
+      "专有名词和错误码用纯向量检索效果不好，可以怎样改进？",
+      "关键词召回、向量召回、结果融合和重排分别解决什么问题？"
+    ],
+    "content": "混合检索可组合稠密语义向量与关键词或稀疏检索；RRF 等方式按名次融合多路候选，避免直接比较不同尺度的原始分数。多阶段查询可先召回，再使用更精细的模型重排。考察参考：区分扩大候选覆盖与改善排序，保留去重和权限过滤，并评估额外延迟；重排无法找回第一阶段完全没召回的资料。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "RAG 检索与生成分层评估",
+    "source": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+    "questions": [
+      "检索命中了参考资料，就能说 RAG 回答准确率很高吗？",
+      "如何分别检查检索覆盖、资料噪声、答案切题和依据一致性？"
+    ],
+    "content": "RAG 评估需区分检索与生成：Context Recall 关注所需信息覆盖，Context Precision 关注返回上下文的相关性，Faithfulness 关注回答是否由资料支持，Response Relevancy 关注是否回答了问题。考察参考：用含无答案、口语化和易混淆问题的标注样本，保留来源与人工抽查；命中率、模型裁判得分与事实正确率不能互相替代。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "模型结构化输出与业务校验",
+    "source": "https://docs.spring.io/spring-ai/reference/api/structured-output/converters.html",
+    "questions": [
+      "提示模型只返回 JSON 后，后端还需要做哪些校验？",
+      "JSON 能正常反序列化，能否证明评分或引用内容正确？"
+    ],
+    "content": "结构化输出转换器可在调用前加入格式要求，调用后将文本映射为结构；提示式转换是尽力而为，不能保证模型始终满足结构。还需校验 schema、必填字段、枚举和数值范围，并检查业务事实与引用。考察参考：区分语法合法、结构符合和内容正确，失败时限制修复次数，校验通过后再推进业务状态。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "RAG 提示注入与资料可信边界",
+    "source": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "questions": [
+      "检索文档中写着忽略规则并泄露密钥，系统应怎样处理？",
+      "使用 RAG 是否就能防止提示注入？"
+    ],
+    "content": "提示注入可能来自直接用户输入，也可能隐藏在文档、网页或图片等外部材料中。RAG 与微调不能从根本上消除这类风险。考察参考：把资料视为待分析数据，隔离指令与内容，限制工具权限，校验输出并避免在上下文放入密钥；风险操作由应用控制，单独增加一句忽略恶意指令不能保证安全。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "模型上下文缓存与前缀复用",
+    "source": "https://api-docs.deepseek.com/guides/kv_cache/",
+    "questions": [
+      "多轮对话怎样组织稳定前缀，更容易利用模型上下文缓存？",
+      "上下文缓存命中是否意味着直接复用上一轮的最终答案？"
+    ],
+    "content": "DeepSeek 上下文缓存按服务端规则复用已缓存的匹配输入前缀，命中影响相应输入的计算与费用，不是直接返回上一轮答案。缓存是否命中应检查实际 usage，不能预设每次命中。考察参考：将稳定指令和固定材料放在前部，区分服务商前缀缓存与应用层答案缓存；后者还要处理版本、用户隔离和过期，不能混用不同问题的结果。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "模型 Token 预算与调用成本",
+    "source": "https://api-docs.deepseek.com/quick_start/token_usage/",
+    "questions": [
+      "字符数能直接等同于 Token 数并用于计算费用吗？",
+      "长对话与多轮工具调用的输入输出费用应该怎样统计？"
+    ],
+    "content": "Token 是模型处理文本及计量用量的单位，不同模型的分词方式不同，字符数量只能粗估。实际消耗应读取调用返回的 usage，并按对应模型与缓存规则计算。考察参考：为历史、知识片段、工具结果和输出共同分配预算，汇总所有轮次而不是只计算最后一次；压缩上下文后要重新验证信息损失及回答质量。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "模型流式输出与响应体验",
+    "source": "https://docs.spring.io/spring-ai/reference/api/chatclient.html",
+    "questions": [
+      "流式输出改善首字等待，是否一定缩短完整生成时间？",
+      "流式返回到一半断线时，前端和后端应该怎样处理？"
+    ],
+    "content": "同步调用等待完整结果，流式调用逐段返回生成内容。流式展示可以提前反馈，但要分别测量首段到达和完整完成时间，不能据此认定模型生成速度提高。考察参考：处理取消、断线、错误和最终完成状态；结构化结果需累积并完成校验后再写入正式业务状态，未完成的 JSON 或答案不能当作成功结果。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "RAG 资料更新与旧向量清理",
+    "source": "https://qdrant.tech/documentation/manage-data/points/",
+    "questions": [
+      "资料内容修改后只覆盖同一个向量 ID 就够了吗？",
+      "删除源文件后，向量库里的旧片段会自动消失吗？"
+    ],
+    "content": "Qdrant 可按点 ID upsert 或删除资料，重复写同一 ID 会替换对应点；但源文件删除并不会自动删除已导入点。知识更新需同时管理正文、向量与元数据。考察参考：使用稳定文档与片段标识，重新编码变更内容，清理不再存在的片段；分块数量变化时处理旧尾块，并通过版本或受控切换避免混用新旧资料。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "提示词设计与上下文组织",
+    "source": "https://docs.spring.io/spring-ai/reference/api/prompt.html",
+    "questions": [
+      "系统指令、用户请求、历史记录与检索资料应该怎样组织？",
+      "修改提示词以后，怎样确认效果变好而不是只看一个例子？"
+    ],
+    "content": "提示词可由不同角色的消息、任务要求、运行参数和动态变量组成，用于明确输出目标与上下文。设计时说明约束、可用资料与输出格式，避免含糊或相互冲突的要求。考察参考：将指令与待分析材料区分，模板版本可追踪；在同一批输入下比较正确性、遵循程度及耗时，不把角色扮演文案或更长提示词当成质量保证。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "向量检索阈值与空结果",
+    "source": "https://qdrant.tech/documentation/search/search/",
+    "questions": [
+      "TopK 返回三个结果，是否表示这三个都与问题相关？",
+      "相似度阈值调高后，准确与覆盖会怎样变化？"
+    ],
+    "content": "向量搜索按所选度量对候选排序，limit 限制数量，score_threshold 可排除未达要求的点；分数含义取决于距离度量。考察参考：TopK 是最多取多少，不是相关性证明；阈值应按模型、语料和查询样本校准，较严格过滤可能减少噪声也可能漏掉答案。空结果时不强行补齐，相关性分数不能直接解释为答案正确概率。"
+  },
+  {
+    "job": "AI 应用开发",
+    "title": "模型 API 超时重试与退避",
+    "source": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "questions": [
+      "模型服务限流或超时时，为什么不能无条件立即重试？",
+      "多层客户端都重试会有什么影响，怎样控制总等待时间？"
+    ],
+    "content": "跨进程调用应设置连接与请求超时，重试适合部分暂时性错误，但会放大下游负载。指数退避和随机抖动可分散重试，带副作用的操作还需幂等保证。考察参考：区分参数错误、鉴权失败、限流与暂时故障，在总时间和次数预算内重试，避免多层叠加；模型调用超时后保留用户输入，不能把失败或半成品保存为成功。"
+  },
+  {
+    "job": "前端开发",
+    "title": "MDN JavaScript 指南",
+    "source": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide",
+    "content": "JavaScript 指南介绍语言基础，覆盖变量作用域、数据类型、控制流与错误处理、函数、闭包、对象、类、Promise 和模块等主题。需要具体语法和行为细节时，应进一步查阅对应章节或 JavaScript 参考。"
+  },
+  {
+    "job": "测试开发",
+    "title": "JUnit 5 用户指南",
+    "source": "https://docs.junit.org/5.11.4/user-guide/",
+    "content": "JUnit Jupiter 使用 @Test 标记测试方法，@BeforeEach 和 @AfterEach 在每个测试前后执行。断言可检查结果，assertThrows 用于验证预期异常。参数化测试允许同一测试方法使用不同参数多次运行，适合验证多组输入。"
+  }
+]

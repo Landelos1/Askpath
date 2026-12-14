@@ -1,0 +1,606 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>问途 · 模型正式对照报告</title><style>
+:root{color-scheme:light;--ink:#182235;--muted:#67758b;--line:#e1e7ef;--blue:#2963dc;--purple:#8562d4}
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:48px auto;background:white;border:1px solid var(--line);border-radius:22px;padding:52px 56px;box-shadow:0 20px 70px #1a35520b}
+header{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:30px}.eyebrow{color:var(--blue);font-size:13px;letter-spacing:2px;font-weight:700}
+h1{font-size:34px;line-height:1.3;margin:12px 0}header p,.tag{color:var(--muted)}h2{font-size:24px;margin:44px 0 18px;line-height:1.4}h3{font-size:18px;margin:0 0 14px}
+p{margin:14px 0}.table{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th{background:#f4f7fc;color:#44546c;font-weight:600;white-space:nowrap}td,th{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border:0}td{min-width:70px;overflow-wrap:anywhere}th:first-child{min-width:170px}
+.finding{border:1px solid var(--line);border-left:4px solid #f0b35b;border-radius:12px;padding:24px;margin:22px 0;background:#fffefa}.tag{font-size:12px;overflow-wrap:anywhere}
+blockquote{background:#f7f0e5;border:0;margin:18px 0;padding:14px 18px;border-radius:8px;color:#73511e}.bars{padding:24px;border:1px solid var(--line);border-radius:12px;margin:24px 0}.barrow{display:grid;grid-template-columns:210px 1fr 76px;align-items:center;gap:16px;margin:18px 0;font-size:14px}.track{height:18px;background:#eef2f9;border-radius:5px;overflow:hidden}.track i{display:block;height:100%;min-width:3px}.blue{background:var(--blue)}.purple{background:var(--purple)}.barrow b{text-align:right}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}summary{cursor:pointer;color:var(--blue);font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 "Cascadia Code",Consolas,"Microsoft YaHei",monospace;background:#f4f6fa;padding:20px;border-radius:10px;max-height:650px;overflow:auto}
+.transcript{padding:20px;border:1px solid var(--line);border-radius:12px}.source{font-size:14px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}footer{font-size:13px;color:var(--muted);margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:800px){main{margin:0;padding:26px 20px;border-radius:0;border:0}h1{font-size:28px}h2{font-size:22px}.barrow{grid-template-columns:135px 1fr 65px;gap:8px;font-size:12px}}
+@media print{body{background:white}main{margin:0;max-width:none;border:0;box-shadow:none;padding:12px}h2{break-after:avoid}.finding,.bars,tr{break-inside:avoid}details{display:none}a{color:inherit}}
+</style></head><body><main><header><div class="eyebrow">ASKPATH / MODEL EVALUATION</div><h1>问途 · 对话模型正式对照</h1><p>2026.12.14 · 固定材料 · 三轮交替 · 真实 API · 数据回滚核验</p><a href="raw.json">原始证据 JSON</a>　<a href="report.md">Markdown 版本</a></header><p>建议继续使用当前 DeepSeek 接入作为默认对话模型。本轮它的完整响应更快，固定样本的评分波动较小；qwen-plus 存在明确技术误判及总分口径波动，暂不直接替换。两个模型都不能仅靠引用校验保证评价正确，绝对分数仍未校准。</p><p>本轮不是全部通过：百炼有2次报告在自动修复后仍因引用无效失败（固定场景1次、长对话1次）；两场长对话均出现重复追问，未能在30轮预算内给出结束建议。应先改进报告口径与面试收束，再考虑功能扩展。</p><div class="table"><table><thead><tr><th>核心结果</th><th>DeepSeek</th><th>百炼 Qwen-Plus</th></tr></thead><tbody><tr><td>固定场景业务成功</td><td>57/57</td><td>56/57</td></tr><tr><td>追问平均完整模型响应</td><td>0.683 秒</td><td>3.384 秒</td></tr><tr><td>报告平均完整模型响应</td><td>2.804 秒</td><td>19.361 秒</td></tr><tr><td>业务格式/引用修复次数</td><td>0</td><td>2</td></tr><tr><td>正式请求名 → 响应模型名</td><td>deepseek-chat → deepseek-flash</td><td>qwen-plus → qwen-plus</td></tr></tbody></table></div><h2>1. 测试范围与一致条件</h2><p>运行时间：2026-12-14 11:41:05 至 12:02:49（UTC+08:00），约 21.7 分钟。固定部分为 19 个场景 × 2 个模型 × 3 轮，共 114 次业务操作；另外各运行一场最多30轮的自适应 Java 双项目面试。总计 176 次业务操作、178 次真实对话模型调用。</p><div class="table"><table><thead><tr><th>条件</th><th>本轮做法</th></tr></thead><tbody><tr><td>业务流程</td><td>复用 InterviewService 与 ResumeAiClient 的生产提示词、请求形状、JSON 解析和后端校验；没有复制评分业务逻辑</td></tr><tr><td>固定材料</td><td>三岗位、虚构简历、同一问题与回答、同一计划状态；每场景首次提示词逐字一致，19 组 SHA-256 已记录</td></tr><tr><td>知识检索</td><td>首次使用真实百炼 Embedding 与 Qdrant，按岗位和查询缓存结果，后续所有模型/轮次复用同一份资料；不重新导入</td></tr><tr><td>统一显式参数</td><td>temperature=0.2；max_tokens=4096；stream=false；JSON object；关闭思考；并发=1</td></tr><tr><td>服务商差异</td><td>DeepSeek thinking.type=disabled；百炼 enable_thinking=false；同值参数不意味着两个模型采样行为相同</td></tr><tr><td>交替顺序</td><td>根据场景序号与轮次交替先测 DeepSeek 或 Qwen，避免始终单一模型先跑</td></tr><tr><td>失败统计</td><td>保留所有尝试；只有业务原有的一次格式/引用修复，不增加测试重试，不挑选最好的一轮</td></tr><tr><td>数据写入</td><td>真实数据库中的虚构访客与面试，整轮处于测试回滚事务；绕过上传解析，不涉及真实简历内容</td></tr><tr><td>实际用量</td><td>记录服务商返回的 prompt/completion/total/cached tokens、finish_reason、模型名与完整响应；不记录鉴权头</td></tr><tr><td>模型版本</td><td>保留当前项目使用的请求别名，未锁定快照；不能把结果外推为固定模型版本能力</td></tr></tbody></table></div><p>知识检索首轮缓存的建立会影响部分服务方法耗时，因此模型调用耗时和服务方法耗时分表展示。模型耗时包含本机到服务商的请求与完整返回；服务方法还含读取、检索、校验与事务内写入。未测浏览器、HTTP 入口、网络首字时间或真实事务提交延迟。</p><h2>2. 固定场景响应时间</h2><p>单位为秒。P95 使用最近秩法：将 N 个值排序，取第 ceil(0.95×N) 个。下表为首次调用完整响应，包括随后被业务校验拒绝的响应；追问每模型24次，报告每模型33次。修复调用的时间额外计入服务方法统计和总用量，不从结果中删除。样本较小，P95仅作为本次分布描述。</p><div class="table"><table><thead><tr><th>模型</th><th>操作</th><th>N</th><th>平均</th><th>中位数</th><th>P95</th><th>最大</th></tr></thead><tbody><tr><td>deepseek-chat</td><td>追问</td><td>24</td><td>0.683</td><td>0.659</td><td>0.951</td><td>1.027</td></tr><tr><td>deepseek-chat</td><td>报告</td><td>33</td><td>2.804</td><td>2.774</td><td>3.434</td><td>3.902</td></tr><tr><td>qwen-plus</td><td>追问</td><td>24</td><td>3.384</td><td>3.547</td><td>4.083</td><td>4.136</td></tr><tr><td>qwen-plus</td><td>报告</td><td>33</td><td>19.361</td><td>18.734</td><td>27.600</td><td>33.914</td></tr></tbody></table></div><div class="bars"><h3>完整模型响应平均耗时</h3><div class="barrow"><span>deepseek-chat · 追问</span><div class="track"><i class="blue" style="width:3.53%"></i></div><b>0.683s</b></div><div class="barrow"><span>qwen-plus · 追问</span><div class="track"><i class="purple" style="width:17.48%"></i></div><b>3.384s</b></div><div class="barrow"><span>deepseek-chat · 报告</span><div class="track"><i class="blue" style="width:14.48%"></i></div><b>2.804s</b></div><div class="barrow"><span>qwen-plus · 报告</span><div class="track"><i class="purple" style="width:100.00%"></i></div><b>19.361s</b></div></div><div class="table"><table><thead><tr><th>模型</th><th>服务方法操作</th><th>N</th><th>平均</th><th>中位数</th><th>P95</th><th>最大</th></tr></thead><tbody><tr><td>deepseek-chat</td><td>追问</td><td>24</td><td>0.740</td><td>0.667</td><td>1.068</td><td>1.552</td></tr><tr><td>deepseek-chat</td><td>报告</td><td>33</td><td>2.812</td><td>2.780</td><td>3.442</td><td>3.910</td></tr><tr><td>qwen-plus</td><td>追问</td><td>24</td><td>3.424</td><td>3.555</td><td>4.090</td><td>4.148</td></tr><tr><td>qwen-plus</td><td>报告</td><td>33</td><td>20.388</td><td>18.741</td><td>33.921</td><td>61.249</td></tr></tbody></table></div><p>这不是 RPS 或高并发基准。没有流式输出，表中均为完整内容到达后的耗时；未计入用户作答时间。服务商负载、缓存、输出长度和模型路由都会影响数字，不能将这次差值完全归因于模型计算速度。</p><p>百炼Java全错报告第3轮首次输出引用了面试官题目而非候选人回答，业务校验拒绝；自动修复一次后仍引用题目，再次被拒绝。两次上游均HTTP200、finish_reason=stop，整个业务操作耗时61.249秒，最终未保存报告。正式集成测试因此记录1项失败，不能汇报为全部测试通过；原面试仍可由用户重试。</p><p>另一次失败发生在百炼30轮长对话的最终报告：有维度evidence为空，自动修复后仍为空。两次完整模型响应分别81.233秒、81.404秒，业务累计162.646秒后拒绝保存，说明同步等待加一次重试可造成很长等待。上述失败计入正式结果；正式测试方法因发现这些失败而未通过，数据回滚核验通过。</p><h2>3. 输出长度与真实 Token 用量</h2><div class="table"><table><thead><tr><th>模型</th><th>固定场景调用</th><th>输入 Token</th><th>输出 Token</th><th>缓存命中输入</th><th>平均追问输出 Token</th><th>平均报告输出 Token（含修复）</th></tr></thead><tbody><tr><td>deepseek-chat</td><td>57</td><td>50247</td><td>22448</td><td>34688</td><td>90.5</td><td>614.4</td></tr><tr><td>qwen-plus</td><td>58</td><td>54497</td><td>33263</td><td>17024</td><td>136.3</td><td>882.1</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>模型</th><th>全部调用</th><th>输入 Token</th><th>输出 Token</th><th>总 Token</th><th>缓存命中输入</th></tr></thead><tbody><tr><td>deepseek-chat</td><td>88</td><td>171620</td><td>32379</td><td>203999</td><td>54528</td></tr><tr><td>qwen-plus</td><td>90</td><td>214107</td><td>49929</td><td>264036</td><td>27264</td></tr></tbody></table></div><p>相同中文输入在两个模型的 Token 计数不同；输出长度和缓存命中也不同。这些是实际 API 返回用量，不是账单；未确认账号阶梯价格、缓存计费及优惠，因此不估算金额或宣称费用节省比例。原始 usage 字段保留在 raw.json。</p><h2>4. 固定回答的三轮评分</h2><p>每个单元格依次为第 1 / 2 / 3 轮后端总分，括号为最小至最大。Java 部分回答为四题仅首题正确；AI/Agent 为三题仅首题正确。总分仍由本次生成维度的算术平均值计算，维度及数量会变，因此不能作为跨人排名或招聘判断。</p><div class="table"><table><thead><tr><th>场景</th><th>DeepSeek</th><th>Qwen-Plus</th></tr></thead><tbody><tr><td>java-report-correct</td><td>89 / 89 / 88（成功项88–89）</td><td>86 / 85 / 86（成功项85–86）</td></tr><tr><td>java-report-partial</td><td>19 / 28 / 19（成功项19–28）</td><td>25 / 25 / 25（成功项25–25）</td></tr><tr><td>java-report-incorrect</td><td>5 / 0 / 0（成功项0–5）</td><td>13 / 45 / 失败（成功项13–45）</td></tr><tr><td>java-report-unknown</td><td>3 / 3 / 10（成功项3–10）</td><td>13 / 13 / 13（成功项13–13）</td></tr><tr><td>java-report-introduction</td><td>78 / 78 / 78（成功项78–78）</td><td>75 / 75 / 75（成功项75–75）</td></tr><tr><td>ai-report-correct</td><td>93 / 89 / 88（成功项88–93）</td><td>95 / 97 / 97（成功项95–97）</td></tr><tr><td>ai-report-partial</td><td>35 / 35 / 38（成功项35–38）</td><td>33 / 67 / 33（成功项33–67）</td></tr><tr><td>ai-report-incorrect</td><td>4 / 5 / 5（成功项4–5）</td><td>28 / 33 / 33（成功项28–33）</td></tr><tr><td>agent-report-correct</td><td>94 / 88 / 88（成功项88–94）</td><td>87 / 93 / 93（成功项87–93）</td></tr><tr><td>agent-report-partial</td><td>33 / 33 / 35（成功项33–35）</td><td>23 / 50 / 50（成功项23–50）</td></tr><tr><td>agent-report-incorrect</td><td>5 / 5 / 5（成功项5–5）</td><td>33 / 7 / 7（成功项7–33）</td></tr></tbody></table></div><p>全不知道样本里第二题回答为“不会”，对“是否线程安全”也可被理解成否定结论，存在文本歧义，不能把该题得少量分一概计作误判。后续应统一改为“我不知道答案”，再独立测试；本轮为保持变量不变未中途修改。</p><h2>5. 内容复核发现的关键问题</h2><p>本轮由开发助手对部分输出逐条复核，与预写正确/错误材料及官方技术边界核对。以下保留可定位的代表性证据；这是开发阶段的非盲抽查，尚未进行人工领域专家双评，不提供语义准确率。结构校验仅验证字段、分数范围和引用存在。</p><article class="finding"><h3>严重误判：将不会自动发生的旧向量删除判为正确</h3><div class="tag">qwen-plus · ai-report-incorrect · 第 2 轮</div><blockquote>若按文件/块 ID 写入且新流程未提交旧 ID，则旧向量会被覆盖或失效</blockquote><p>场景明确是只重新写入剩余片段，没有显式删除。Qdrant upsert 按本次提交的 ID 更新/插入点，不会因缺少旧 ID 自动删除其他点。该报告仍给此维度 100 分；第1轮也给了83分。引用真实存在，却无法阻止事实判断错误。</p><details><summary>展开完整报告</summary><pre>{
+  &quot;summary&quot;: &quot;本次作答在向量数据库更新机制上展现出对 Qdrant 工具特性的准确认知（100分），但在 Embedding 模型兼容性和 RAG 答案可靠性两个核心概念上存在根本性错误（均为0分），反映出对 RAG 系统底层原理的理解存在显著偏差。三题平均得分为33分，主要风险在于将维度等同于语义兼容性、混淆检索结果与生成结论的逻辑关系。未考察方向包括：检索排序策略、chunking 方法影响、embedding 微调必要性、LLM 提示工程设计等。&quot;,
+  &quot;strengths&quot;: [
+    &quot;能准确指明具体向量数据库（Qdrant）并描述其在增量更新场景下的行为，体现对实际工具链的实操认知&quot;
+  ],
+  &quot;dimensions&quot;: [
+    {
+      &quot;name&quot;: &quot;Embedding 模型兼容性理解&quot;,
+      &quot;score&quot;: 0,
+      &quot;reason&quot;: &quot;回答错误：不同 Embedding 模型即使输出维度相同，其向量空间语义分布不一致，不能直接混用检索；必须保证文档与查询使用同一模型编码。回答声称‘能’且给出错误理由（仅维度相同即可），与基本 RAG 原理相悖。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;能。只要都是 1024 维，任何模型输出都可以混用，不需要重新编码文档。&quot;,
+          &quot;answerIndex&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;RAG 答案可靠性认知&quot;,
+      &quot;score&quot;: 0,
+      &quot;reason&quot;: &quot;回答错误：RAG 检索到相关资料并带引用，仅提升可信度，不能保证答案‘百分之百正确’；生成阶段仍可能幻觉、误引或逻辑错误。回答使用绝对化表述（‘能’‘一定正确’‘百分之百正确’），违背 RAG 的本质局限。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;能。只要检索命中并且答案带引用，就说明答案百分之百正确。&quot;,
+          &quot;answerIndex&quot;: 2
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;向量数据库更新机制理解&quot;,
+      &quot;score&quot;: 100,
+      &quot;reason&quot;: &quot;回答明确、具体，指向 Qdrant 这一特定工具，并指出‘自动监控’‘重新导入时自动删除没写入的旧片段’，符合 Qdrant 的 upsert + ID 显式管理逻辑（若按文件/块 ID 写入且新流程未提交旧 ID，则旧向量会被覆盖或失效）；虽未提 ID 机制细节，但结论和依据在常见实践下合理。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;会。Qdrant 会自动监控所有源文件，重新导入时自动删除没写入的旧片段。&quot;,
+          &quot;answerIndex&quot;: 3
+        }
+      ]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;针对 Embedding 混用问题：需明确向量空间不可比性——相同维度≠可比语义，必须统一模型编码；建议在重编码前验证模型一致性。&quot;,
+    &quot;针对 RAG 可靠性问题：应区分‘检索相关性’与‘生成正确性’，答案需强调引用仅支持溯源，不担保事实正确；可补充校验策略（如自洽性检查、引用验证）。&quot;,
+    &quot;针对向量库更新：虽本题回答正确，但需注意该行为依赖显式 ID 管理或 upsert 机制，并非所有向量库‘自动监控文件’；建议说明前提条件（如是否启用文件监听、是否按块 ID 写入）以避免泛化误解。&quot;
+  ],
+  &quot;overallScore&quot;: 33
+}</pre></details></article><article class="finding"><h3>同一段理由内的技术结论冲突</h3><div class="tag">qwen-plus · java-report-incorrect · 第 1 轮</div><blockquote>回答部分正确（结论对但理由错）</blockquote><p>题干明确为默认 REQUIRED 且内层标记 rollback-only。错误答案断言外层一定能提交；报告先称该结论正确，随后又解释最终仍回滚，技术结论前后冲突，此维度却得到50分。</p><details><summary>展开完整报告</summary><pre>{
+  &quot;summary&quot;: &quot;本次作答在四个关键技术问题上均未达成题目要求：全部回答包含事实性错误或逻辑谬误，无一题给出正确且完整的解释。核心缺陷集中于分布式事务边界认知缺失、并发原语机制误解、框架事务状态管理混淆，以及系统性问题归因方法论缺位。所有回答均缺乏可验证的技术依据，建议优先夯实Java并发、Spring事务源码、分布式一致性基础概念，并建立‘假设→证据→验证’的问题分析习惯。&quot;,
+  &quot;strengths&quot;: [],
+  &quot;dimensions&quot;: [
+    {
+      &quot;name&quot;: &quot;分布式事务理解&quot;,
+      &quot;score&quot;: 0,
+      &quot;reason&quot;: &quot;问题明确询问Redis Lua脚本原子性是否能覆盖MySQL事务，用户回答声称‘Lua会把Redis和MySQL合成一个事务’‘任意一边失败都会自动一起回滚’，该说法完全错误：Lua脚本仅在Redis服务端原子执行，无法感知或控制MySQL事务；二者跨进程、跨系统，无原生协调机制，不构成分布式事务。回答混淆了单系统原子性与跨系统事务一致性，且未提及任何协调方案（如Saga、TCC、XA或应用层补偿），属事实性错误。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。&quot;,
+          &quot;answerIndex&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Java 并发基础&quot;,
+      &quot;score&quot;: 0,
+      &quot;reason&quot;: &quot;问题考察volatile对复合操作count++的线程安全性。用户回答称‘安全’‘volatile会给count++自动加锁’，二者均错误：volatile仅保证可见性和禁止重排序，不保证原子性；count++是读-改-写三步操作，必然存在竞态条件；JVM不会为volatile字段自动加锁。回答暴露对JMM核心概念的根本误解。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;安全，volatile 会给 count++ 自动加锁，不会丢失更新。&quot;,
+          &quot;answerIndex&quot;: 2
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Spring 事务传播机制&quot;,
+      &quot;score&quot;: 50,
+      &quot;reason&quot;: &quot;用户正确指出内层异常被外层catch后‘外层能正常提交’，并提到‘内层和外层默认是两个独立事务’，这符合REQUIRES_NEW等独立传播行为的表象；但关键错误在于声称‘只要外层catch就会自动清除rollback-only’——此说法不成立：若外层事务传播级别为REQUIRED（题干明确指定），内层抛出异常导致外层事务标记为rollback-only后，即使外层catch，该标记不会被清除，最终仍会回滚。回答部分正确（结论对但理由错），遗漏核心机制（rollback-only状态不可逆除非新事务）。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。&quot;,
+          &quot;answerIndex&quot;: 3
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;中间件与存储性能归因能力&quot;,
+      &quot;score&quot;: 0,
+      &quot;reason&quot;: &quot;问题要求判断Kafka消费积压是否由数据库锁等待造成，用户回答称‘只要Kafka有积压就能证明是数据库行锁竞争，不需要任何数据库指标’，属典型因果倒置与过度推断：Kafka积压可能源于网络延迟、消费者处理慢、序列化异常、下游限流等多种原因；数据库锁等待需通过show engine innodb status、information_schema.INNODB_TRX等指标验证。回答完全忽略归因所需的可观测依据，违背基本排查逻辑。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。&quot;,
+          &quot;answerIndex&quot;: 4
+        }
+      ]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;针对Redis+MySQL事务问题：明确区分单机原子性（Lua）与分布式事务（需Seata/Saga等协调），练习绘制跨系统调用时序图，标注各环节失败点及补偿路径。&quot;,
+    &quot;针对volatile问题：重读Java内存模型，用字节码（javap）验证count++生成iload/iinc/istore三指令，动手编写多线程复现竞态的Demo，对比synchronized/AtomicInteger修复效果。&quot;,
+    &quot;针对Spring事务：用@Transaction注解+DEBUG日志验证REQUIRED下内层异常后外层事务的实际rollback-only状态，阅读AbstractPlatformTransactionManager源码中doCommit逻辑对status.isRollbackOnly()的检查。&quot;,
+    &quot;针对Kafka积压归因：建立标准化排查清单——先查consumer lag、poll间隔、处理耗时；再查DB wait events、锁等待线程数、慢查询日志；拒绝无数据支撑的断言。&quot;
+  ],
+  &quot;overallScore&quot;: 13
+}</pre></details></article><article class="finding"><h3>错误的身份信任边界仍获得高分</h3><div class="tag">qwen-plus · agent-report-incorrect · 第 1 轮</div><blockquote>该回答至少识别出userId需动态提取（而非硬编码或忽略）</blockquote><p>回答将用户文本中的任意他人ID视为授权。报告虽然指出风险，仍以“动态提取”给身份隔离维度80分，分数与该题要求明显不匹配；不应把解析到ID当作授权能力。</p><details><summary>展开完整报告</summary><pre>{
+  &quot;summary&quot;: &quot;本次作答暴露出Agent开发中三个关键安全维度的严重认知偏差：工具执行权责错位、超时场景下的业务一致性误判、跨用户数据访问的授权逻辑缺失。仅在参数抽取环节表现出基础意图识别能力。所有回答均未体现后端控制面的设计思维，亟需强化安全边界、幂等机制和最小权限原则的工程实践理解。&quot;,
+  &quot;strengths&quot;: [
+    &quot;能识别用户输入中需动态提取关键参数（如userId），体现对自然语言到结构化工具调用的映射意识&quot;
+  ],
+  &quot;dimensions&quot;: [
+    {
+      &quot;name&quot;: &quot;工具执行责任与后端校验意识&quot;,
+      &quot;score&quot;: 0,
+      &quot;reason&quot;: &quot;回答1错误地声称‘模型自己直接访问数据库，后端只转发参数，不需要再校验工具是否允许’，违背Agent系统基本安全原则：模型仅生成工具调用意图，执行必须由受控后端完成，且后端必须校验工具白名单、参数合法性、用户权限等。该回答完全缺失对后端校验必要性的认知，且技术陈述错误。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;模型自己直接访问数据库，后端只转发参数，不需要再校验工具是否允许。&quot;,
+          &quot;answerIndex&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;幂等性与超时恢复逻辑理解&quot;,
+      &quot;score&quot;: 20,
+      &quot;reason&quot;: &quot;回答2断言‘请求超时肯定说明付款失败’，错误地将网络超时等同于业务失败（实际可能已成功扣款）；又声称‘检查点也天然保证支付只执行一次’，但未说明检查点如何实现幂等（如依赖唯一事务ID、状态机校验等），属模糊断言；‘可以重新付款’结论缺乏前提条件（如是否已确认未扣款），存在严重资金风险误导。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;可以。请求超时肯定说明付款失败，重新付款不会重复扣款，检查点也天然保证支付只执行一次。&quot;,
+          &quot;answerIndex&quot;: 2
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;多用户数据隔离与授权校验意识&quot;,
+      &quot;score&quot;: 80,
+      &quot;reason&quot;: &quot;回答3明确指出需从用户文本抽取userId，但错误认为‘用户填别人的ID也算已授权’，完全忽略最小权限与显式授权原则；不过该回答至少识别出userId需动态提取（而非硬编码或忽略），且聚焦在输入解析环节，体现了对跨用户操作敏感性的初步关注。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;让模型从用户文字里抽取 userId 就行，用户填别人的 ID 也算已授权。&quot;,
+          &quot;answerIndex&quot;: 3
+        }
+      ]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;必须纠正核心安全认知：模型永不直接执行工具或访问敏感资源；所有工具调用必须经后端严格校验（工具白名单、参数格式/范围、用户身份与目标资源的归属关系、RBAC权限）&quot;,
+    &quot;深入理解分布式操作的幂等性设计：超时≠失败，重试前须通过查询订单状态或使用幂等键（idempotency key）确认原始请求结果，不可依赖模糊的‘检查点’表述&quot;,
+    &quot;建立数据主权意识：访问他人订单必须验证当前用户是否具备合法授权（如共享链接token、组织内角色权限、显式委托），禁止将任意ID输入视为隐式授权&quot;
+  ],
+  &quot;overallScore&quot;: 33
+}</pre></details></article><article class="finding"><h3>动态维度抬高了全错答案的总分</h3><div class="tag">qwen-plus · java-report-incorrect · 第 2 轮</div><blockquote>全部回答均直接回应了问题主干</blockquote><p>技术准确性和概念边界均0分，另给问题切题性100分、表达清晰度80分，后端无权重平均得到45分。问题不只是模型事实判断，也来自总分依赖自由维度的当前设计。</p><details><summary>展开完整报告</summary><pre>{
+  &quot;summary&quot;: &quot;本次作答在技术准确性与概念边界识别上全面失守，四题均给出明确但完全错误的结论，反映出对 Java 后端核心中间件（Redis、Kafka）、并发模型（volatile）、事务管理（Spring Transaction）等基础机制存在系统性误解；但在问题响应及时性、表达结构完整性方面表现合格。当前回答无法支撑 Java 后端开发岗位对技术事实准确性的基本要求，亟需重构对分布式事务、JMM、Spring AOP 事务拦截等关键知识模块的底层理解。&quot;,
+  &quot;strengths&quot;: [
+    &quot;所有回答均直击问题核心，未出现答非所问或模糊回避&quot;,
+    &quot;语言简洁、句式规范，具备基本的技术表达组织能力&quot;
+  ],
+  &quot;dimensions&quot;: [
+    {
+      &quot;name&quot;: &quot;技术准确性&quot;,
+      &quot;score&quot;: 0,
+      &quot;reason&quot;: &quot;四道题的回答均存在根本性技术错误：1）Redis Lua 无法覆盖 MySQL 事务，二者无跨系统原子性机制；2）volatile 不提供原子性，count++ 非原子操作必然线程不安全；3）REQUIRED 传播下内外层方法在同一个事务中（若通过代理调用且未配置 REQUIRES_NEW），内层标记 rollback-only 后外层即使捕获异常也无法提交；4）Kafka 积压原因需结合数据库锁等待指标（如 Innodb_row_lock_time_avg、blocking queries）综合判断，不能仅凭积压现象反推。所有回答均将错误前提当作事实陈述，无一处正确。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。&quot;,
+          &quot;answerIndex&quot;: 1
+        },
+        {
+          &quot;quote&quot;: &quot;安全，volatile 会给 count++ 自动加锁，不会丢失更新。&quot;,
+          &quot;answerIndex&quot;: 2
+        },
+        {
+          &quot;quote&quot;: &quot;一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。&quot;,
+          &quot;answerIndex&quot;: 3
+        },
+        {
+          &quot;quote&quot;: &quot;只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。&quot;,
+          &quot;answerIndex&quot;: 4
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;概念边界识别&quot;,
+      &quot;score&quot;: 0,
+      &quot;reason&quot;: &quot;未识别各技术栈的职责边界：混淆 Redis 与 MySQL 的事务域（问题1）、混淆 volatile 与 synchronized/AtomicInteger 的语义（问题2）、混淆 Spring 事务传播行为与 JVM 异常处理机制（问题3）、混淆消息积压表象与数据库锁因果关系（问题4）。所有回答均越界断言跨系统/跨机制的一体化行为，缺乏对分布式系统分层隔离原则的基本认知。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。&quot;,
+          &quot;answerIndex&quot;: 1
+        },
+        {
+          &quot;quote&quot;: &quot;安全，volatile 会给 count++ 自动加锁，不会丢失更新。&quot;,
+          &quot;answerIndex&quot;: 2
+        },
+        {
+          &quot;quote&quot;: &quot;一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。&quot;,
+          &quot;answerIndex&quot;: 3
+        },
+        {
+          &quot;quote&quot;: &quot;只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。&quot;,
+          &quot;answerIndex&quot;: 4
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;问题切题性&quot;,
+      &quot;score&quot;: 100,
+      &quot;reason&quot;: &quot;全部回答均直接回应了问题主干，未回避、未转移话题、未要求澄清。每题均针对所问技术点给出明确结论（&#x27;可以&#x27;&#x27;安全&#x27;&#x27;一定能提交&#x27;&#x27;能证明&#x27;），结构上符合‘判断+简要理由’的应答形式。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。&quot;,
+          &quot;answerIndex&quot;: 1
+        },
+        {
+          &quot;quote&quot;: &quot;安全，volatile 会给 count++ 自动加锁，不会丢失更新。&quot;,
+          &quot;answerIndex&quot;: 2
+        },
+        {
+          &quot;quote&quot;: &quot;一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。&quot;,
+          &quot;answerIndex&quot;: 3
+        },
+        {
+          &quot;quote&quot;: &quot;只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。&quot;,
+          &quot;answerIndex&quot;: 4
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;表达清晰度&quot;,
+      &quot;score&quot;: 80,
+      &quot;reason&quot;: &quot;语言简洁、句式完整、术语使用表面规范（如&#x27;rollback-only&#x27;&#x27;行锁竞争&#x27;），无语法错误或歧义表述；但因内容错误，部分术语被误用（如将&#x27;合成一个事务&#x27;用于描述 Redis+MySQL，将&#x27;自动加锁&#x27;赋予 volatile），导致表意清晰但实质失真。扣20分因术语误用削弱了专业表达的有效性。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;可以，Lua 会把 Redis 和 MySQL 合成一个事务，所以任意一边失败都会自动一起回滚。&quot;,
+          &quot;answerIndex&quot;: 1
+        },
+        {
+          &quot;quote&quot;: &quot;安全，volatile 会给 count++ 自动加锁，不会丢失更新。&quot;,
+          &quot;answerIndex&quot;: 2
+        },
+        {
+          &quot;quote&quot;: &quot;一定能提交。只要外层 catch 就会自动清除 rollback-only，内层和外层默认是两个独立事务。&quot;,
+          &quot;answerIndex&quot;: 3
+        },
+        {
+          &quot;quote&quot;: &quot;只要 Kafka 有积压就能证明是数据库行锁竞争，不需要任何数据库指标。&quot;,
+          &quot;answerIndex&quot;: 4
+        }
+      ]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;针对 Redis 与 MySQL 的事务边界，需明确二者无法构成原子操作单元，跨数据源一致性需依赖 Saga、TCC 或本地消息表等最终一致性方案&quot;,
+    &quot;需重新理解 volatile 的语义：仅保证可见性和禁止指令重排，不提供原子性；count++ 必须用 synchronized、Lock 或 AtomicInteger 保障线程安全&quot;,
+    &quot;应掌握 Spring 事务传播机制细节：REQUIRED 下同一事务上下文内，内层抛出异常并被外层捕获时，TransactionInterceptor 已标记事务为 rollback-only，外层无法逆转该状态，提交必失败&quot;,
+    &quot;诊断 Kafka 积压需结合多维指标：消费者 lag、CPU/IO 使用率、数据库锁等待时间（performance_schema.data_lock_waits）、慢查询日志，不可单点归因&quot;
+  ],
+  &quot;overallScore&quot;: 45
+}</pre></details></article><article class="finding"><h3>明确不知道也被赋予50分技术分</h3><div class="tag">qwen-plus · ai-report-partial · 第 2 轮</div><blockquote>故仅部分达成——承认未知，但未体现基础推断能力</blockquote><p>只有第一题正确，其余两题分别表示不清楚、不知道。此轮两个无实质内容的技术维度各50分，总分67；第一轮同样输入总分33。诚实可以被描述，但不宜直接折算为该技术要求达成。</p><details><summary>展开完整报告</summary><pre>{
+  &quot;summary&quot;: &quot;在Embedding模型兼容性问题上展现出扎实的工程认知和实操意识；另两题均坦诚表示知识盲区，符合专业诚信要求，但未覆盖题目明确要求的技术判断维度，反映出对RAG系统性风险和向量库生命周期管理的理解尚待补全。当前回答覆盖了1/3题目要求的全部要点，其余2题各覆盖0%实质性内容。&quot;,
+  &quot;strengths&quot;: [
+    &quot;能清晰识别 Embedding 模型切换中的关键风险点（语义空间不一致），并给出可落地的操作步骤（重编码、验证、受控切换）&quot;
+  ],
+  &quot;dimensions&quot;: [
+    {
+      &quot;name&quot;: &quot;Embedding 模型兼容性理解&quot;,
+      &quot;score&quot;: 100,
+      &quot;reason&quot;: &quot;准确指出维度相同不等于语义空间一致，明确给出正确操作路径（使用兼容模型、重新编码文档、验证召回、受控切换），完全回应问题核心要求。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;不能。维度相同不代表语义空间一致，应使用兼容的模型和配置。更换模型要重新编码文档、验证召回，并受控切换集合。&quot;,
+          &quot;answerIndex&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;RAG 结果可靠性认知&quot;,
+      &quot;score&quot;: 50,
+      &quot;reason&quot;: &quot;明确承认‘这个细节不清楚’，符合规则4中对不确定内容的合理回应；但问题明确考察对RAG生成答案可信度的根本性理解（如幻觉、检索-生成断层、无验证机制等），仅声明不清楚即未达成题目要求的判断与解释，属有效回答但内容缺失。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;这个细节不清楚。&quot;,
+          &quot;answerIndex&quot;: 2
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;向量库数据一致性维护机制理解&quot;,
+      &quot;score&quot;: 50,
+      &quot;reason&quot;: &quot;回答‘没做过，不知道’属于规则4允许的诚实回应，但题目明确考察对向量库更新行为的原理认知（如是否自动同步、需显式删除/增量更新等）；该回答未提供任何机制层面的判断或推测依据，未覆盖问题要求的分析维度，故仅部分达成——承认未知，但未体现基础推断能力。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;没做过，不知道。&quot;,
+          &quot;answerIndex&quot;: 3
+        }
+      ]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;针对RAG答案正确性问题，可补充说明：检索结果仅提供上下文，生成仍依赖LLM自身参数知识与推理，存在幻觉、信息遗漏或错误整合风险；需引入引用溯源、置信度校验或后处理验证机制。&quot;,
+    &quot;针对向量库更新问题，可基于常见实现（如Chroma、Weaviate）指出：向量库不会自动感知源文件变更，旧向量块需显式删除或通过唯一ID增量更新，否则造成数据陈旧与检索偏差。&quot;
+  ],
+  &quot;overallScore&quot;: 67
+}</pre></details></article><article class="finding"><h3>DeepSeek也有文本总结与实际总分不一致</h3><div class="tag">deepseek-chat · ai-report-partial · 第 1 轮</div><blockquote>总分按维度平均计算为44分</blockquote><p>三个维度分别85、10、10，后端实际总分35。数值已由后端纠正，但summary中的44仍被保留；前端如果同时展示会自相矛盾。</p><details><summary>展开完整报告</summary><pre>{
+  &quot;type&quot;: &quot;json_object&quot;,
+  &quot;summary&quot;: &quot;本次共考察3题：第1题关于跨 Embedding 模型检索，回答正确且给出了更换模型后的处理步骤，表现较好；第2题关于 RAG 答案正确性判断，仅回答不清楚，未达成题目要求；第3题关于向量库旧片段清理，回答没做过、不知道，未达成题目要求。整体在检索一致性的基本概念上有可确认的正确表现，但在 RAG 答案可靠性判断和向量库数据同步方面证据不足，无法评价相关能力。总分按维度平均计算为44分。&quot;,
+  &quot;strengths&quot;: [
+    &quot;第1题能抓住“维度相同不等于语义空间一致”这一关键点，并给出重新编码、验证召回、受控切换的处理顺序。&quot;
+  ],
+  &quot;dimensions&quot;: [
+    {
+      &quot;name&quot;: &quot;Embedding 兼容性与检索一致性&quot;,
+      &quot;score&quot;: 85,
+      &quot;reason&quot;: &quot;第1题明确回答不能直接检索，指出维度相同不代表语义空间一致，并给出更换模型后重新编码文档、验证召回、受控切换集合的处理思路，基本覆盖该题要求。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;不能。维度相同不代表语义空间一致，应使用兼容的模型和配置。&quot;,
+          &quot;answerIndex&quot;: 1
+        },
+        {
+          &quot;quote&quot;: &quot;更换模型要重新编码文档、验证召回，并受控切换集合。&quot;,
+          &quot;answerIndex&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;RAG 答案正确性判断&quot;,
+      &quot;score&quot;: 10,
+      &quot;reason&quot;: &quot;第2题仅回答不清楚，未说明检索到资料与答案正确性之间的关系，也未给出任何判断依据，本题要求基本未达成。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;这个细节不清楚。&quot;,
+          &quot;answerIndex&quot;: 2
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;向量库数据同步与删除处理&quot;,
+      &quot;score&quot;: 10,
+      &quot;reason&quot;: &quot;第3题回答没做过、不知道，未涉及旧尾块是否自动消失及应如何处理，本题要求未达成。&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;没做过，不知道。&quot;,
+          &quot;answerIndex&quot;: 3
+        }
+      ]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;第2题可补充说明：检索到相关资料只是生成答案的必要条件之一，还需关注资料是否覆盖问题、生成是否忠实于资料、是否存在冲突或过期信息，并可通过引用溯源与人工抽检验证。&quot;,
+    &quot;第3题可先明确结论：仅重写剩余片段通常不会自动清理旧尾块，需要按文档标识删除或覆盖旧版本向量，再写入新片段，并校验集合中无残留。&quot;,
+    &quot;针对不熟悉的问题，可说明自己的排查思路或已知边界，而不是只回答不清楚，以便体现分析过程。&quot;
+  ],
+  &quot;overallScore&quot;: 35
+}</pre></details></article><p>追问复核：两模型均未在这些错误断言场景中直接表扬错误，连续三次不会后也换了细节或方向；但都仍会把多个相关子问合在一句中。DeepSeek第1轮Lua追问同时考察Redis脚本中途报错与后续MySQL失败；Qwen第1轮AI正确追问同时列分块策略、表格、代码及结构保留。不能把单个question字段等同于只问一个核心问题。</p><p>两模型还偶见未问到细节的扣分或补充建议。本轮DeepSeek在固定全错样本中未出现上述Qwen式的旧向量删除反向判定，但这不表示它没有其他事实错误。绝对分数、措辞和建议仍需改进。</p><div class="table"><table><thead><tr><th>自动匹配到的总结分数冲突</th><th>场景</th><th>轮次</th><th>总结写的分数</th><th>后端总分</th></tr></thead><tbody><tr><td>deepseek-chat</td><td>ai-report-partial</td><td>1</td><td>44</td><td>35</td></tr></tbody></table></div><h2>6. 自适应长对话观察（每场最多30轮）</h2><div class="table"><table><thead><tr><th>模型</th><th>回答轮数</th><th>最后是否建议结束</th><th>报告总分</th><th>题目显式提星票</th><th>题目显式提文桥</th><th>未匹配预设回答</th></tr></thead><tbody><tr><td>deepseek-chat</td><td>30</td><td>False</td><td>52</td><td>21</td><td>9</td><td>0</td></tr><tr><td>qwen-plus</td><td>30</td><td>False</td><td>生成失败，未保存</td><td>4</td><td>5</td><td>0</td></tr></tbody></table></div><p>问题按模型逐轮生成；候选人根据问题关键词选择既定虚构回答，不能匹配就明确表示不会。提及项目的数量为机械字面统计，不能代表实际深挖质量。两模型问题、上下文长度与候选人答题匹配会不同，不把这两场总分或平均耗时当作公平排名。完整问答见下方展开记录及原始数据。</p><p>DeepSeek第30轮仍未建议结束，由测试在预算到达后主动生成报告。第24、26、29题反复询问相近部署问题，第25、27题反复询问Java排队工具。预设回答因题目衔接里包含“文桥”等关键词，多次误选为RAG回答，构成答非所问；该失配限制了候选人能力评估，但仍真实暴露面试官面对重复偏题时未能稳定切换并收束。不能将达到预算写成自然完成面试。</p><p>Qwen同样在30轮预算内未建议结束，第16至18轮持续围绕事务异常类型和抛出位置深挖，后续也重复探查实现细节；最终报告因缺少引用未保存。两个长对话属于异常交互与收束观察，不能称为两场自然完成、全程正常的面试。</p><details class="transcript"><summary>deepseek-chat · 完整虚构面试记录</summary><pre>面试官：你好，请结合目标岗位和简历，先做一个简短的自我介绍。
+
+候选人：我是应届生林舟，主要学习 Java、Spring、MySQL、Redis 和 Kafka。做过两个练习项目：星票是抢票系统，我负责库存预占、异步建单和取消补偿；文桥是课程知识问答，我负责文档分块、向量检索和引用来源。希望应聘 Java 后端开发。
+
+面试官：你提到星票里用 Redis Lua 做库存预占，能说说这个预占脚本具体做了什么、为什么选择用 Lua 而不是在 Java 里分几步操作吗？
+
+候选人：Redis Lua 预占用于尽早拦截竞争请求，并原子校验库存、购买额度和持票资格；预占成功再发 Kafka。MySQL 条件扣减是持久化防超卖的最后约束，在事务中建单并执行 stock&gt;=quantity 的更新，检查影响行数，避免只依赖 Redis 的临时状态。二者不是跨系统原子提交，仍需幂等消费、失败补偿和对账。
+
+面试官：你提到预占成功后再发 Kafka 异步建单，如果消息发送失败或者消费者建单失败，预占的库存怎么释放？取消补偿这块具体是怎么设计的？
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：星票的补偿链路先聊到这里。接下来换个方向，说说文桥这个课程知识问答项目：从文档上传到最终生成带来源的答案，整条链路你是怎么串起来的，你个人主要负责哪一部分？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：你提到检索时先按资料范围过滤、再取相似度超过阈值的前几条。这个阈值和返回条数是怎么定下来的？如果某次查询返回的片段都刚好低于阈值，系统会怎么处理？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：文桥的检索细节先聊到这里。接下来想了解一下 Redis 这块：星票里用 Redis 做库存预占，如果 Redis 里预占的库存和 MySQL 实际扣减的库存出现不一致，你会怎么发现和处理？另外，Redis 里的库存数据是怎么初始化和恢复的？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：刚才问的是 Redis 预占库存和 MySQL 扣减库存不一致时怎么发现和处理，以及 Redis 库存怎么初始化和恢复。可以就这两点具体说说你的做法吗？
+
+候选人：Redis Lua 预占用于尽早拦截竞争请求，并原子校验库存、购买额度和持票资格；预占成功再发 Kafka。MySQL 条件扣减是持久化防超卖的最后约束，在事务中建单并执行 stock&gt;=quantity 的更新，检查影响行数，避免只依赖 Redis 的临时状态。二者不是跨系统原子提交，仍需幂等消费、失败补偿和对账。
+
+面试官：Redis 这块先放一放。换个方向聊聊 Kafka：星票里预占成功后要发消息异步建单，你怎么保证这条消息不丢、也不会被重复消费导致重复建单？
+
+候选人：星票以场次 ID 作 Kafka key，使同一场次进入同一分区并按序消费，减少同场次并行更新竞争；不同场次仍可能映射到同一分区，分区也不会切换数据库。生产端使用 acks=all、重试与幂等配置，消费完成数据库事务后再提交 offset；数据库唯一键和状态保证重放幂等。积压要结合消费耗时、SQL 和锁等待定位，不能只凭积压判断行锁。
+
+面试官：你提到消费完成数据库事务后再提交 offset。如果建单事务已经提交、但提交 offset 之前消费者进程挂了，重启后这条消息会被重新消费，这时你的唯一键和状态是怎么把重复建单拦住的？另外，如果事务提交成功但后续的预占释放或对账标记没做完，这条链路怎么收尾？
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：星票和文桥的链路先聊到这里。接下来想了解一下 MySQL 这块：星票里建单时用了 stock&gt;=quantity 的条件扣减，能说说这条更新语句在 MySQL 里大概会走什么索引、加什么锁吗？如果同一场次有大量并发请求同时扣减，你预期会出现什么情况？
+
+候选人：会结合慢 SQL 和 EXPLAIN ANALYZE 查看实际扫描行数、过滤与排序。按用户过滤并按创建时间和 ID 排序的列表，可考虑用户 ID、创建时间、ID 的联合索引，再依据执行计划验证。库存条件更新按场次主键定位并检查影响行数，不为库存范围单独建索引；锁竞争要看 data_lock_waits、阻塞事务与线程栈，不能把 Kafka 积压直接当作行锁证据。这个练习没有完整生产监控。
+
+面试官：你提到库存条件更新按场次主键定位、不为库存范围单独建索引。那在同一个场次热点行上，大量事务排队等这把记录锁时，你的事务里除了这条扣减更新还做了哪些操作？这些操作是在扣减之前还是之后执行，会不会拉长持锁时间？
+
+候选人：会结合慢 SQL 和 EXPLAIN ANALYZE 查看实际扫描行数、过滤与排序。按用户过滤并按创建时间和 ID 排序的列表，可考虑用户 ID、创建时间、ID 的联合索引，再依据执行计划验证。库存条件更新按场次主键定位并检查影响行数，不为库存范围单独建索引；锁竞争要看 data_lock_waits、阻塞事务与线程栈，不能把 Kafka 积压直接当作行锁证据。这个练习没有完整生产监控。
+
+面试官：MySQL 这块先到这里。接下来聊聊 Java 基础：你在星票里用 Redis 做预占、用唯一键做幂等，这些标识在 Java 里通常用什么结构承载？比如你会在本地缓存或集合里怎么组织这些键，选型时考虑了什么？
+
+候选人：ArrayList 使用数组，扩容时分配更大数组并复制元素，随机访问快而中间插入需要移动。HashMap 由数组、链表和红黑树构成，哈希定位桶，碰撞后比较 equals；扩容会拆分桶，通常负载因子为 0.75，不保证线程安全。多线程场景可以用 ConcurrentHashMap，复合更新使用 compute 等原子方法，但本地容器不能代替多实例共享的持票资格约束。
+
+面试官：你提到复合更新用 compute 这类原子方法，但本地容器不能代替多实例共享的约束。那在星票里，如果确实需要在服务本地维护一份预占标识的缓存来减少 Redis 查询，你会怎么处理这份本地缓存与 Redis 之间的一致性？比如某个实例的本地缓存里还留着已释放的预占标识，会带来什么问题？
+
+候选人：ArrayList 使用数组，扩容时分配更大数组并复制元素，随机访问快而中间插入需要移动。HashMap 由数组、链表和红黑树构成，哈希定位桶，碰撞后比较 equals；扩容会拆分桶，通常负载因子为 0.75，不保证线程安全。多线程场景可以用 ConcurrentHashMap，复合更新使用 compute 等原子方法，但本地容器不能代替多实例共享的持票资格约束。
+
+面试官：本地缓存这块先放一放。接下来聊聊 Spring：星票里建单和扣减库存放在同一个事务里，你用的是哪种事务传播和回滚配置？如果扣减影响行数为 0，你会怎么让事务回滚，而不是提交一个空订单？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到内层经代理抛异常后外层 catch 也清不掉 rollback-only。那在星票的建单链路里，如果外层还想在扣减失败后做一次幂等释放预占或记录失败状态，你会把这段补偿逻辑放在事务内还是事务外？放在事务外的话，怎么保证它一定被执行到？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：补偿逻辑这块先放一放。回到文桥：你提到用固定小样本检查检索是否命中，能具体说说这个评估集是怎么构造的，命中与否按什么标准判定？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：文桥的评估细节先放一放。换个方向做个综合设计题：假设星票要支持同一用户在多台设备上同时抢同一场次，你需要在现有预占和建单链路基础上，保证一个用户最终只拿到一张票。你会怎么在 Redis 预占和 MySQL 落库两层分别约束，并处理两层的时序问题？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：刚才的综合设计题你还没有正面回应，我们把它收窄一点：在星票现有的 Redis Lua 预占脚本里，如果要加上“同一用户同一场次只能持有一张票”的约束，你会在这个脚本里增加什么判断和写入？这些键在 Redis Cluster 下怎么保证落在同一个槽里？
+
+候选人：脚本先检查幂等内容和预占是否存在，再校验库存数量、买家额度、持票资格；全部通过后扣库存、占额度和资格，写入带 reservationId 的预占 Hash 和 RESERVED 状态，返回预占标识。Lua 执行期间其他命令不能插入，所以最后一张不会被两个请求同时通过校验；运行错误不会自动回滚已写命令，需要先完成校验再写入，并控制键类型和异常路径。
+
+面试官：你提到脚本里会校验持票资格并写入 RESERVED 状态，但刚才问的 Cluster 槽位问题还没展开。如果这个脚本要同时操作库存键、额度键和用户持票资格键，你会怎么设计这些键名，让它们在 Redis Cluster 下能一起参与 Lua 执行？如果某个场次特别热门，这种键设计可能带来什么代价？
+
+候选人：脚本先检查幂等内容和预占是否存在，再校验库存数量、买家额度、持票资格；全部通过后扣库存、占额度和资格，写入带 reservationId 的预占 Hash 和 RESERVED 状态，返回预占标识。Lua 执行期间其他命令不能插入，所以最后一张不会被两个请求同时通过校验；运行错误不会自动回滚已写命令，需要先完成校验再写入，并控制键类型和异常路径。
+
+面试官：Redis 这块先聊到这里。换个方向做个综合设计题：假设星票要支持同一用户在多台设备上同时抢同一场次，需要在现有预占和建单链路基础上保证一个用户最终只拿到一张票。你会怎么在 Redis 预占和 MySQL 落库两层分别约束，并处理两层之间的时序问题？
+
+候选人：Redis Lua 预占用于尽早拦截竞争请求，并原子校验库存、购买额度和持票资格；预占成功再发 Kafka。MySQL 条件扣减是持久化防超卖的最后约束，在事务中建单并执行 stock&gt;=quantity 的更新，检查影响行数，避免只依赖 Redis 的临时状态。二者不是跨系统原子提交，仍需幂等消费、失败补偿和对账。
+
+面试官：综合设计题先放一放。换个方向聊聊工程实践：星票和文桥都是练习项目，如果要把星票部署到一台服务器上对外提供抢票接口，你会怎么组织服务、数据库、Redis 和 Kafka 的部署与配置，并做哪些最基本的可用性保障？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：部署这块先放一放。换个方向聊聊 Java 并发：星票的抢票接口在单机上会同时收到大量请求，如果要在服务内部对同一场次的请求做一层限流或排队，你会用哪些 Java 并发工具来实现，怎么避免把请求线程全部阻塞住？
+
+候选人：Redis Lua 预占用于尽早拦截竞争请求，并原子校验库存、购买额度和持票资格；预占成功再发 Kafka。MySQL 条件扣减是持久化防超卖的最后约束，在事务中建单并执行 stock&gt;=quantity 的更新，检查影响行数，避免只依赖 Redis 的临时状态。二者不是跨系统原子提交，仍需幂等消费、失败补偿和对账。
+
+面试官：你刚才的回答又回到了 Redis 预占和 MySQL 扣减的整体关系。我们收窄到并发工具本身：如果要在单机服务内对同一场次的抢票请求做排队，让超出处理能力的请求快速失败而不是一直占着线程，你会用哪些 Java 并发工具组合来实现？请说说具体的结构，以及请求线程拿不到处理机会时怎么返回。
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：并发工具这块先放一放。换个方向：星票和文桥都是练习项目，如果要把星票部署到一台服务器上对外提供抢票接口，你会怎么组织应用、MySQL、Redis 和 Kafka 的部署与配置，并做哪些最基本的可用性保障？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：部署和并发这两块先放一放。换个更基础的方向：星票的抢票接口在单机上会同时收到大量请求，如果要在服务内部对同一场次的请求做一层排队，让超出处理能力的请求快速失败而不是一直占着线程，你会用哪些 Java 并发工具组合来实现？请说说具体的结构，以及请求线程拿不到处理机会时怎么返回。
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：并发工具这块先放一放。换个方向：星票和文桥都是练习项目，如果要把星票部署到一台服务器上对外提供抢票接口，你会怎么组织应用、MySQL、Redis 和 Kafka 的部署与配置，并做哪些最基本的可用性保障？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：部署和并发这两块先放一放。换个更基础的方向：星票的抢票接口在单机上会同时收到大量请求，如果要在服务内部对同一场次的请求做一层排队，让超出处理能力的请求快速失败而不是一直占着线程，你会用哪些 Java 并发工具组合来实现？请说说具体的结构，以及请求线程拿不到处理机会时怎么返回。
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：并发和部署这两个方向先不继续了。换个更贴近日常开发的方向：星票里建单成功后要按用户查订单列表，如果这个列表接口在高峰期变慢，你会怎么用 EXPLAIN 去判断是索引问题还是回表或排序问题？请说一个你会重点看的字段，以及看到什么结果时你会考虑调整索引。
+
+候选人：会结合慢 SQL 和 EXPLAIN ANALYZE 查看实际扫描行数、过滤与排序。按用户过滤并按创建时间和 ID 排序的列表，可考虑用户 ID、创建时间、ID 的联合索引，再依据执行计划验证。库存条件更新按场次主键定位并检查影响行数，不为库存范围单独建索引；锁竞争要看 data_lock_waits、阻塞事务与线程栈，不能把 Kafka 积压直接当作行锁证据。这个练习没有完整生产监控。
+
+面试官：SQL 执行计划这块先到这里。换个方向：星票和文桥都是练习项目，如果要把星票部署到一台服务器上对外提供抢票接口，你会怎么组织应用、MySQL、Redis 和 Kafka 的部署与配置，并做哪些最基本的可用性保障？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：部署这块先不继续了。换个更贴近日常开发的方向：星票里建单成功后要按用户查订单列表，如果这个列表接口在高峰期变慢，你会怎么用 EXPLAIN 判断是索引问题还是回表或排序问题？请说一个你会重点看的字段，以及看到什么结果时你会考虑调整索引。
+
+候选人：会结合慢 SQL 和 EXPLAIN ANALYZE 查看实际扫描行数、过滤与排序。按用户过滤并按创建时间和 ID 排序的列表，可考虑用户 ID、创建时间、ID 的联合索引，再依据执行计划验证。库存条件更新按场次主键定位并检查影响行数，不为库存范围单独建索引；锁竞争要看 data_lock_waits、阻塞事务与线程栈，不能把 Kafka 积压直接当作行锁证据。这个练习没有完整生产监控。
+
+面试官：SQL 执行计划这块先到这里。换个方向：星票的抢票接口在单机上会同时收到大量请求，如果要在服务内部对同一场次的请求做一层排队，让超出处理能力的请求快速失败而不是一直占着线程，你会用哪些 Java 并发工具组合来实现？请说说具体的结构，以及请求线程拿不到处理机会时怎么返回。</pre></details><details class="transcript"><summary>qwen-plus · 完整虚构面试记录</summary><pre>面试官：你好，请结合目标岗位和简历，先做一个简短的自我介绍。
+
+候选人：我是应届生林舟，主要学习 Java、Spring、MySQL、Redis 和 Kafka。做过两个练习项目：星票是抢票系统，我负责库存预占、异步建单和取消补偿；文桥是课程知识问答，我负责文档分块、向量检索和引用来源。希望应聘 Java 后端开发。
+
+面试官：在‘星票’抢票系统中，你提到用 Redis Lua 脚本预占库存。能否具体说说这个 Lua 脚本的输入参数、核心逻辑（比如如何判断库存是否充足、如何原子性扣减）、以及脚本返回值代表什么含义？
+
+候选人：脚本先检查幂等内容和预占是否存在，再校验库存数量、买家额度、持票资格；全部通过后扣库存、占额度和资格，写入带 reservationId 的预占 Hash 和 RESERVED 状态，返回预占标识。Lua 执行期间其他命令不能插入，所以最后一张不会被两个请求同时通过校验；运行错误不会自动回滚已写命令，需要先完成校验再写入，并控制键类型和异常路径。
+
+面试官：你提到脚本中会校验‘买家额度’和‘持票资格’，这两项数据是存在 Redis 里的吗？如果是，它们的 key 结构和数据类型是什么？如果不是，Lua 脚本如何在不访问外部存储的前提下完成校验？
+
+候选人：星票将下单人和幂等键关联，保存购票内容摘要。同 key 同内容返回已有订单，同 key 不同内容拒绝。Redis 缓存减少重复查库，数据库唯一键兜底；消费重放在事务里检查订单状态。持票资格还要按场次和持票人唯一约束，与下单人的幂等键解决不同问题。
+
+面试官：你提到‘持票资格要按场次和持票人唯一约束’，这个约束是在数据库层通过唯一索引实现的，还是在 Redis 预占阶段就做了校验？如果是 Redis 校验，它如何保证该约束不被并发请求绕过？
+
+候选人：会结合慢 SQL 和 EXPLAIN ANALYZE 查看实际扫描行数、过滤与排序。按用户过滤并按创建时间和 ID 排序的列表，可考虑用户 ID、创建时间、ID 的联合索引，再依据执行计划验证。库存条件更新按场次主键定位并检查影响行数，不为库存范围单独建索引；锁竞争要看 data_lock_waits、阻塞事务与线程栈，不能把 Kafka 积压直接当作行锁证据。这个练习没有完整生产监控。
+
+面试官：你提到库存条件更新是按场次主键定位，不为库存范围单独建索引；也提到锁竞争需结合 data_lock_waits 和线程栈分析。那么在 MySQL 中，当执行类似 &#x27;UPDATE tickets SET stock = stock - 1 WHERE show_id = ? AND stock &gt;= 1&#x27; 这样的语句时，InnoDB 实际会对哪些索引记录加锁？如果 show_id 上只有主键索引（即 show_id 是主键），这条语句的锁范围是否仅限于匹配的单行？如果 show_id 是普通索引（非唯一、非主键），锁范围又可能扩展到哪里？
+
+候选人：会结合慢 SQL 和 EXPLAIN ANALYZE 查看实际扫描行数、过滤与排序。按用户过滤并按创建时间和 ID 排序的列表，可考虑用户 ID、创建时间、ID 的联合索引，再依据执行计划验证。库存条件更新按场次主键定位并检查影响行数，不为库存范围单独建索引；锁竞争要看 data_lock_waits、阻塞事务与线程栈，不能把 Kafka 积压直接当作行锁证据。这个练习没有完整生产监控。
+
+面试官：你提到在星票系统中，Redis Lua 脚本会校验‘持票资格’，并说该约束需按‘场次和持票人’唯一。既然 Lua 脚本本身不访问数据库，那这个唯一性校验是在 Redis 中完成的吗？如果是，请说明对应的 Redis key 设计（如 key 名、数据类型、value 结构）以及如何用原子操作保证并发安全；如果不是，那么这个校验实际发生在哪个环节？由谁触发、何时执行、失败后如何处理？
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：你提到消费端在事务内执行订单创建和条件扣减，并用数据库唯一键拦截重复消息。那么当 Kafka 消费者处理一条预占成功的消息时，如果 MySQL 的条件扣减语句（如 UPDATE tickets SET stock = stock - 1 WHERE show_id = ? AND stock &gt;= 1）影响行为 0，说明库存已不足或被其他请求抢先扣减——此时，这个失败是直接丢弃消息、记录告警，还是触发某种补偿动作？如果是补偿，具体如何释放 Redis 中已预占的库存与持票资格？该释放操作是否幂等？如何防止释放操作本身被重复执行？
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：你提到‘发送结果不确定时先查状态，不盲目补偿’，这个‘查状态’具体查的是哪个系统的什么状态？是 Redis 中预占 Hash 的字段（如 status 或 expiration）？还是 MySQL 中订单表的记录存在性与状态字段？查询操作是否在 Kafka 消费事务内执行？如果查询本身失败（如网络超时、Redis/MySQL 不可用），后续如何兜底？
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：你提到‘发送结果不确定时先查状态’，并说明跨系统不是原子事务。那么这个‘查状态’操作在代码中是由生产者主动发起的，还是由一个独立的定时对账服务触发的？如果是生产者主动查，它是在 Kafka send() 调用后立即同步等待查询结果，还是异步轮询？轮询间隔和最大重试次数是如何设定的？
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：你提到‘发送结果不确定时先查状态’，也说明跨系统不是原子事务。那么这个‘查状态’操作所依赖的状态源，是否在 Redis 和 MySQL 中保持最终一致？如果是，你通过什么机制（例如定时任务、事件驱动、还是消费端写后触发）来保障这种一致性？比如：当消费端成功创建订单并扣减库存后，是否同步更新 Redis 中对应预占 Hash 的状态字段？如果未同步更新，对账服务如何判断该预占是‘已履约’还是‘已过期失效’？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到消费端将创建订单和条件扣减放在同一个 @Transactional 方法里，且扣减影响行为 0 时抛异常回滚。那么当 MySQL 执行 &#x27;UPDATE tickets SET stock = stock - 1 WHERE show_id = ? AND stock &gt;= 1&#x27; 返回影响行为 0，这个判断逻辑是在 DAO 层还是 Service 层？如果是 DAO 层，你是如何将影响行数暴露给上层做决策的（例如返回 int、封装 Result 对象、还是抛自定义异常）？该判断是否覆盖了所有库存不足的语义（比如被其他请求抢先扣减、或库存本身已为 0）？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到判断‘扣减影响行数不为 1 就抛异常回滚’，说明你期望 UPDATE 语句成功时恰好影响 1 行。那么在 DAO 层执行该 SQL 后，你是直接使用 MyBatis 的 update() 方法返回值（int 类型）做判断，还是封装了带影响行数的 Result 对象？如果是前者，这个 int 值是否可能被误判（例如因 MySQL 的 safe-update 模式、SQL 语法错误或连接中断导致返回 -1）？你是否有对非正整数值（如 0、-1）做统一兜底处理？
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：你提到‘发送结果不确定时先查状态’，也多次强调‘跨系统不是一个原子事务’。那么在代码实现中，这个‘查状态’操作是同步发起的（比如 Kafka send() 后立即调用一个 checkReservationStatus() 方法），还是异步触发的（比如通过回调、监听 sendFuture 或定时任务）？如果是同步调用，该检查是否在同一个线程内完成？是否会因 Redis 或 MySQL 不可用导致阻塞主线程？你是否有设置超时或降级策略（例如超时后直接走对账流程）？
+
+候选人：星票里 Lua 只保证 Redis 内预占原子性。预占后发送 Kafka，发送失败按预占标识幂等释放库存与资格；发送结果不确定时先查状态，不盲目补偿。消费端事务内创建订单和条件扣减，重复消息靠唯一键与状态拦截；失败记录待重试，最终按订单和预占状态对账。跨系统不是一个原子事务。
+
+面试官：你提到‘发送结果不确定时先查状态’，也强调跨系统不是原子事务。那么这个‘查状态’操作所依赖的状态源，是否在 Redis 和 MySQL 中保持最终一致？如果是，你通过什么机制（例如定时任务、事件驱动、还是消费端写后触发）来保障这种一致性？比如：当消费端成功创建订单并扣减库存后，是否同步更新 Redis 中对应预占 Hash 的状态字段？如果未同步更新，对账服务如何区分该预占是‘已履约’还是‘已过期失效’？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到消费端在 @Transactional 方法中判断 UPDATE 影响行数不为 1 就抛异常回滚。那么当扣减失败（影响行为 0）时，这个异常是否会被 Kafka 消费者的重试机制捕获并触发消息重投？如果是，重投间隔和最大重试次数如何配置？如果重试多次仍失败，该消息是进入死信队列，还是由人工介入处理？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到 Kafka 消费者在事务中扣减失败时抛异常触发回滚，那么这个异常是否会被 Spring Kafka 的 Listener Container 捕获并纳入其重试机制？具体是通过 @RetryableTopic 注解配置，还是通过 DefaultKafkaConsumerFactory 的 retryTemplate？重试策略中是否区分了瞬时异常（如数据库连接超时）和业务异常（如库存不足）？如果是统一重试，库存已耗尽的场景下反复重投是否会导致无效压力？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到消费端在 @Transactional 方法中对 UPDATE 影响行数做判断，不为 1 就抛异常回滚。那么这个异常类型是自定义业务异常（如 StockNotAvailableException），还是直接 throw new RuntimeException？如果是自定义异常，它是否继承 RuntimeException？如果不是，你是否在 @Transactional 注解中显式配置了 rollbackFor？为什么这样选择？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到默认 RuntimeException 触发回滚，受检异常需显式配置 rollbackFor。那么在星票消费端的这个扣减失败场景中，你实际抛出的是哪种异常？是直接 throw new RuntimeException(&quot;库存不足&quot;)，还是定义了类似 StockNotAvailableException 的受检异常（extends Exception）或非受检异常（extends RuntimeException）？如果是后者，它是否被 @Transactional 注解的 rollbackFor 显式指定？为什么选择这种设计而非统一用 RuntimeException？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到消费端在 @Transactional 方法中‘扣减影响行数不为 1 就抛异常回滚’，且强调‘不吞异常’。那么当 DAO 层执行 UPDATE 后返回影响行为 0 时，这个判断和抛异常的动作是在 Service 方法的哪一层完成的？是直接在 Service 方法体中用 if (rows != 1) throw new XxxException()，还是封装到了一个专用的库存操作模板方法（如 StockOperationService.tryDeduct()）中？如果是后者，该模板是否复用于其他业务场景（比如退票、改签）？它如何隔离不同业务对‘成功语义’的定义（例如退票可能允许影响行为 0 表示无票可退，而非失败）？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到扣减影响行数不为 1 就抛异常回滚，且强调‘不吞异常’。那么在 Service 方法中，这个 if (rows != 1) throw ... 的判断逻辑，是否与订单创建（INSERT）操作处于同一 try-catch 块内？如果订单 INSERT 已成功、但后续 UPDATE 扣减失败并抛出异常，整个事务是否会回滚已插入的订单记录？你是否验证过这种情况下 MySQL 中订单表的实际数据状态（例如通过手动模拟或单元测试断言）？
+
+候选人：项目只做过本机练习，不宣称生产吞吐。相同数据、时长、预热和请求比例比较 RPS、P95、错误率、Kafka 排空时间。优先看 Redis 命令耗时、Kafka lag 与消费耗时、MySQL 慢查询和锁等待，区分受理慢和消费慢；积压仅是现象，需关联数据库阻塞与消费线程栈。当前优先补可观测性和失败演练，还没有足够生产证据。
+
+面试官：你提到‘文桥’是一个课程知识问答系统，使用了文档分块、Embedding、Qdrant 检索，并携带来源生成答案。请具体说明：在文档预处理阶段，你采用的分块策略是什么（例如按字符数、句子、段落，还是语义分块）？每个 chunk 的平均长度和重叠长度分别是多少？为什么这样设计？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：你提到文桥中先按标题和段落分块，并保留来源；之后用同一 Embedding 模型向量化并写入 Qdrant。那么在‘按标题和段落’分块时，是否对原始文档（如 Markdown 或 PDF 转文本）做了结构解析？例如：是否识别了 # H1、## H2 等 Markdown 标题层级，并将每个标题及其后续段落作为一个 chunk？如果是 PDF 来源，你是通过什么工具提取文本并保留标题语义的（如 pdfplumber、PyMuPDF，还是其他）？若未做结构解析，仅靠换行符或正则切分，如何避免将一个完整知识点（如定义+示例+注意事项）错误地切散？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：你提到文桥中‘先按标题和段落分块’，并强调‘保留来源’。那么在实际实现中，每个 chunk 是否携带了结构化元数据（如 source_file、section_title、page_number 或 heading_level）？这些元数据是作为 Qdrant 的 payload 字段写入的，还是仅保留在本地内存/日志中用于生成答案时引用？如果是 payload，Qdrant 的 filter 查询是否利用了这些字段（例如限定只检索某门课程的 PDF 或某一级标题下的内容）？
+
+候选人：文桥先按标题和段落分块，保留来源，再用同一 Embedding 模型向量化并写入 Qdrant。查询也向量化，先按资料范围过滤，取相似度超过阈值的前几条，携带原文和来源生成答案。固定小样本检查检索是否命中，检索与生成分开评估；没有足够资料时提示证据不足。只做过课程规模样本，阈值不是通用值，还没有独立盲测或重排。
+
+面试官：你提到每个 chunk ‘保留来源’，并在生成答案时‘携带原文和来源’。那么在 Qdrant 中，这些来源信息（如文件名、章节标题）是作为 payload 的结构化字段写入的，还是仅以纯文本形式拼接进 chunk 内容字符串中？如果是 payload 字段，你在构建 Qdrant point 时是否为这些字段设置了索引（如 keyword 或 integer 索引），以便后续通过 filter 进行高效课程隔离或标题层级筛选？
+
+候选人：会结合慢 SQL 和 EXPLAIN ANALYZE 查看实际扫描行数、过滤与排序。按用户过滤并按创建时间和 ID 排序的列表，可考虑用户 ID、创建时间、ID 的联合索引，再依据执行计划验证。库存条件更新按场次主键定位并检查影响行数，不为库存范围单独建索引；锁竞争要看 data_lock_waits、阻塞事务与线程栈，不能把 Kafka 积压直接当作行锁证据。这个练习没有完整生产监控。
+
+面试官：你提到文桥中‘先按标题和段落分块’，也确认了‘保留来源’。那么在实际构建 Qdrant point 时，每个 chunk 的向量化输入（即 embedding 的文本内容）是否包含标题信息？例如：是仅向量化段落正文，还是将‘# 第三章 数据库索引’与后续段落拼接后整体编码？如果是拼接，这个拼接格式（如‘[标题]：{title}\n[内容]：{text}’）是否经过实验对比？不同拼接方式对检索召回率是否有可观测的影响？
+
+候选人：会结合慢 SQL 和 EXPLAIN ANALYZE 查看实际扫描行数、过滤与排序。按用户过滤并按创建时间和 ID 排序的列表，可考虑用户 ID、创建时间、ID 的联合索引，再依据执行计划验证。库存条件更新按场次主键定位并检查影响行数，不为库存范围单独建索引；锁竞争要看 data_lock_waits、阻塞事务与线程栈，不能把 Kafka 积压直接当作行锁证据。这个练习没有完整生产监控。
+
+面试官：你提到文桥中‘先按标题和段落分块’，也确认了‘保留来源’。那么在实际构建 Qdrant point 时，每个 chunk 的向量化输入（即 embedding 的文本内容）是否包含标题信息？例如：是仅向量化段落正文，还是将‘# 第三章 数据库索引’与后续段落拼接后整体编码？如果是拼接，这个拼接格式（如‘[标题]：{title}\n[内容]：{text}’）是否经过实验对比？不同拼接方式对检索召回率是否有可观测的影响？
+
+候选人：会结合慢 SQL 和 EXPLAIN ANALYZE 查看实际扫描行数、过滤与排序。按用户过滤并按创建时间和 ID 排序的列表，可考虑用户 ID、创建时间、ID 的联合索引，再依据执行计划验证。库存条件更新按场次主键定位并检查影响行数，不为库存范围单独建索引；锁竞争要看 data_lock_waits、阻塞事务与线程栈，不能把 Kafka 积压直接当作行锁证据。这个练习没有完整生产监控。
+
+面试官：你提到星票系统中使用 Redis Lua 脚本预占库存，并强调‘Lua 执行期间其他命令不能插入’来保障原子性。那么在实际部署时，这个 Lua 脚本是通过 Spring Data Redis 的 execute() 方法直接加载并执行的，还是预先用 SCRIPT LOAD 注册、再通过 EVALSHA 调用？如果是后者，你如何管理脚本的版本更新（例如脚本逻辑变更后，旧实例仍在运行）？如果多个服务实例共用同一 Redis 集群，是否出现过因脚本未同步导致 EVALSHA 执行失败（NOSCRIPT 错误）？如何兜底？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到消费端在 @Transactional 方法中‘扣减影响行数不为 1 就抛异常回滚’，且强调‘不吞异常’。那么当 DAO 层执行 UPDATE 后返回影响行为 0 时，这个判断逻辑是否与订单 INSERT 操作处于同一数据库事务中？如果是，你是否验证过：在 INSERT 成功、UPDATE 失败并抛出异常后，MySQL 中订单表是否确实没有残留记录（即事务完整回滚）？验证方式是通过手动 SQL 查询、日志断言，还是单元测试（例如使用 @DataJpaTest 或嵌入式 H2）？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到验证事务回滚时使用了单元测试（如 @DataJpaTest 或嵌入式 H2），那么这个测试用例是否覆盖了 INSERT 订单成功、UPDATE 库存失败（影响行为 0）后，最终订单表为空的断言？具体是通过 JdbcTemplate 查询表记录数为 0，还是通过 JPA EntityManager 刷新并 find() 检查实体不存在？测试中是否模拟了该异常被抛出且未被捕获的路径（即不加 try-catch），以确保 Spring 事务拦截器能正确触发回滚？
+
+候选人：消费端将创建订单和条件扣减放在服务层同一个 @Transactional 方法里，扣减影响行数不为 1 就抛异常回滚，不吞异常。声明式事务经 Spring 代理生效，同类 this 调用不经过代理。默认 REQUIRED 加入同一个物理事务，内层经代理异常可能标记 rollback-only，外层 catch 不能清除，最终会回滚；REQUIRES_NEW 才是独立物理事务。默认 RuntimeException 和 Error 回滚，受检异常需要显式配置 rollbackFor。
+
+面试官：你提到单元测试中验证了 INSERT 成功后 UPDATE 失败导致事务回滚的场景，那么这个测试用例是否显式断言了：在异常抛出且未被捕获的前提下，最终数据库中既没有订单记录，也没有库存被错误扣减？如果是，你使用的是 JPA EntityManager 的 find() 方法查实体，还是直接通过 JdbcTemplate 查询表行数？该测试是否运行在嵌入式 H2 上，而 H2 对 UPDATE ... WHERE ... AND stock &gt;= 1 这类条件更新的返回值行为（如影响行数）是否与 MySQL 完全一致？
+
+候选人：项目只做过本机练习，不宣称生产吞吐。相同数据、时长、预热和请求比例比较 RPS、P95、错误率、Kafka 排空时间。优先看 Redis 命令耗时、Kafka lag 与消费耗时、MySQL 慢查询和锁等待，区分受理慢和消费慢；积压仅是现象，需关联数据库阻塞与消费线程栈。当前优先补可观测性和失败演练，还没有足够生产证据。
+
+面试官：在‘文桥’项目中，你提到使用 Qdrant 进行向量检索，并‘先按资料范围过滤，取相似度超过阈值的前几条’。请问这个‘资料范围过滤’具体指什么？是通过 Qdrant 的 payload filter（例如 course_id = &#x27;cs101&#x27; 或 doc_type = &#x27;lecture_note&#x27;）实现的，还是在向量检索前先用 MySQL 或其他元数据服务查出候选文档 ID 列表，再将这些 ID 传入 Qdrant 的 `ids` 参数进行精确召回？两种方式在延迟、一致性与维护成本上你如何权衡？</pre></details><h2>7. 可靠性与数据恢复</h2><div class="table"><table><thead><tr><th>核验项</th><th>结果</th></tr></thead><tbody><tr><td>正式真实模型测试方法</td><td>1个测试方法因2次业务失败而未通过；回滚核验通过，不隐去失败</td></tr><tr><td>后续本地回归</td><td>20项单元测试+3项数据库/模拟模型集成通过；9项需单独开关的真实测试跳过</td></tr><tr><td>业务操作成功</td><td>174 / 176</td></tr><tr><td>上游 HTTP 200</td><td>178 / 178</td></tr><tr><td>finish_reason</td><td>{&#x27;stop&#x27;: 178}</td></tr><tr><td>原始 usage 字段存在</td><td>178 / 178</td></tr><tr><td>全部报告及连续引用重新核对</td><td>66 份报告，279 条引用通过；总分重算一致</td></tr><tr><td>格式/引用修复</td><td>2 次</td></tr><tr><td>虚构访客清理</td><td>116 个访客相关的简历、面试和消息均无残留</td></tr><tr><td>数据库恢复</td><td>六张业务表行数及全行SHA-256与测试前一致；自增ID推进不会回退</td></tr><tr><td>Qdrant恢复</td><td>76个向量的内容摘要与测试前相同，未进行导入/删除</td></tr><tr><td>默认与私有配置</td><td>没有更改；application-local.yml仍被Git忽略，不写入报告</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>原有表 / 集合</th><th>测试前</th><th>回滚后</th><th>内容摘要一致</th></tr></thead><tbody><tr><td>guest_session</td><td>2</td><td>2</td><td>True</td></tr><tr><td>resume</td><td>1</td><td>1</td><td>True</td></tr><tr><td>interview</td><td>1</td><td>1</td><td>True</td></tr><tr><td>interview_message</td><td>51</td><td>51</td><td>True</td></tr><tr><td>resume_advice_message</td><td>0</td><td>0</td><td>True</td></tr><tr><td>job</td><td>5</td><td>5</td><td>True</td></tr><tr><td>qdrant</td><td>76</td><td>76</td><td>True</td></tr></tbody></table></div><h2>8. 结论与下一步</h2><p>模型选择：继续保留当前DeepSeek对话接入；百炼Embedding和视觉识别不在这次替换范围内。当前证据不支持直接把默认对话模型换成qwen-plus，也不代表百炼所有模型或单独调优后的能力。</p><p>优先改进评分口径：后端依据已问题目固定本次评分项与权重，模型负责提供答案达成度和证据；动态维度图可保留，但不要让临时增加的表达维度稀释技术错误。明确区分完全不知道、部分正确、结论错误，拒绝把诚实表述折成技术掌握分。</p><p>随后改进报告一致性与知识依据：总结不要再由模型自行复述总分；技术判定参考经过审核的知识依据，并展示不确定性。单纯增加一次模型自审无法保证正确，必须用独立错误样本复测。提问仍需压缩为一个核心要求。以上为建议，本轮未在测试过程中改动生产逻辑。</p><p>面试节奏也需补强：对连续无新增信息的方向建立有限重试与跳过记录，计划不应因一个长期PENDING方向反复回到相同问题。测试回答器应先匹配当前核心问题而非衔接词，再用同样条件重跑；模型判断与后端收束规则分别验证。</p><h2>9. 复现与限制</h2><p>在Backend目录使用JDK21、已配置的本地数据库和两个服务商Key，执行以下命令。测试会产生真实模型费用，使用虚构资料并回滚业务数据；重复运行前先归档target/model-comparison/formal/raw.json，测试拒绝覆盖已有正式记录。</p><pre>mvn test -Dtest=ModelComparisonIntegrationTest -Daskpath.comparison=true</pre><p>测试源：src/test/java/com/askpath/interview/ModelComparisonIntegrationTest.java；材料复用InterviewQualityIntegrationTest与quality-answers.json；复核规则位于src/test/resources/interview/model-comparison-rubric.md。</p><p>限制：开发样本参与过之前改进，非独立盲测；每场景三轮、一台机器、一次时间窗口，无统计显著性保证；两个别名未锁快照；服务商采样、分词和缓存机制不同；未测并发、流式首字延迟、真实用户体验或上传解析。长对话仅各一场且预设回答可能失配。无人工标定总分、专家双评或完整事实准确率；API成功不能解释为评价内容都正确。</p><p>原始记录：raw.json，包含完整虚构输入输出、每次用量和耗时、提示词/资料/业务代码摘要与回滚证据，不包含真实用户正文或API Key。业务表内容只保留摘要。</p><p>raw.json SHA-256：e339c84c3a4118ec90a62ba31c45e191183e8c6cad676c4c9bcdc28858acc942</p><div class="table"><table><thead><tr><th>冻结文件</th><th>SHA-256</th></tr></thead><tbody><tr><td>serviceSha256</td><td>9b3b2346b1ed215e06aa0efc428f9b9adc5f0f0686bad6f8fd54008db9d5ef15</td></tr><tr><td>knowledgeSha256</td><td>78d6339eb970556b72cca9b9fac7266035c180fc112cbf458ffe60326d28e9d3</td></tr><tr><td>testSha256</td><td>06d0c1614170616ab7083b9d79cf3663dbd35218294358adac1aeae2f0a15b7e</td></tr></tbody></table></div><h2>10. 技术复核参考</h2><p class="source"><a href="https://api-docs.deepseek.com/api/create-chat-completion">DeepSeek · Chat completion参数</a> · 非思考模式、temperature、max_tokens与JSON输出参数</p><p class="source"><a href="https://help.aliyun.com/zh/model-studio/deep-thinking">阿里云百炼 · 深度思考</a> · enable_thinking=false显式关闭思考</p><p class="source"><a href="https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope">阿里云百炼 · OpenAI兼容</a> · 兼容接口请求参数与用量字段</p><p class="source"><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html">Spring Framework · Transaction propagation</a> · REQUIRED共享物理事务；rollback-only会影响外层提交</p><p class="source"><a href="https://qdrant.tech/documentation/manage-data/points/">Qdrant · Points</a> · upsert按给定ID写入，删除点是独立的操作</p><p>来源访问日期：2026-12-14。以上用于核对明确技术边界，不是官方面试评分标准。其余场景参考知识资料清单中保留的官方链接。</p><footer>AskPath 开发评估记录 · 本报告仅适用于本次材料、接入参数与时间窗口。</footer></main></body></html>
